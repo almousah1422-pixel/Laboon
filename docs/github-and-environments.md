@@ -6,9 +6,10 @@
 
 - المشروع الرسمي الحالي هو Firebase `laboon-3f859`، ويستضيف الموقع على [laboon-3f859.web.app](https://laboon-3f859.web.app). إعدادات العميل الرسمية محفوظة في `config/production.json`.
 - أنشئت نسخة محلية قبل التهيئة في `C:\Users\Welcome\Documents\Codex\backups\laboon-before-github-2026-11-29`.
-- أُنشئ مستودع Git محلي مع الفرعين `main` و`develop` وعلامة `laboon-local-baseline-2026-11-29` على commit `dc9a66a`.
-- لم يُنشأ مستودع GitHub بعد؛ لم تكن GitHub CLI مثبتة أو جلسة GitHub متاحة عند الإعداد. لذلك لم تُرفع أي ملفات إلى الإنترنت.
-- مشروع Firebase للتطوير لم يُنشأ بعد. ملف `config/development.json` غير مهيأ عمدًا، و`config/workflow.json` مضبوط على `local-only`. بناء أو نشر Development أو Production عبر الأدوات المرفقة يفشل مغلقًا حتى تجهيز Development.
+- أُنشئ مستودع Git محلي مع الفرعين `main` و`develop` وعلامة `laboon-local-baseline-2026-11-29`.
+- رُبط المستودع الخاص `almousah1422-pixel/Laboon` بالـ remote `origin`، والفرعان `main` و`develop` يتتبعان نظيريهما على GitHub. يجب ضبط حماية الفروع وإعدادات GitHub Actions يدويًا/من الواجهة قبل تفعيل النشر الآلي.
+- أُنشئ مشروع Firebase Development باسم Laboon Development ومعرف `laboon-development`، وسُجل تطبيق Web وموقع Hosting الافتراضي. فُعّل Firestore في `europe-west1` على الوضع المغلق، ومزودا Email/Password وAnonymous في Authentication.
+- `config/development.json` يحوي Firebase Web config العام مع `enabled: false`. Storage وApp Check وCloud Functions واعتمادات GitHub Actions لم تجهز بعد، و`config/workflow.json` ما زال `local-only`؛ لذلك لا يزال البناء/النشر السحابي مغلقًا.
 - لا توجد بيانات عملاء أو قواعد بيانات أو أكواد بيع ضمن المستودع. إعداد Web العام لا يتضمن مفتاح Admin.
 
 ## أسماء البيئات والهدف
@@ -16,24 +17,24 @@
 | الاسم | مشروع Firebase | رابط Hosting | الحالة |
 |---|---|---|---|
 | Production | `laboon-3f859` | `laboon-3f859.web.app` | المشروع الحالي، لم يتغير بسبب هذا الإعداد |
-| Development | غير منشأ بعد؛ اختر معرفًا فريدًا مثل `laboon-dev-<suffix>` | ينشأ عند تجهيز Hosting | مغلق حتى الفصل والتحقق |
+| Development | `laboon-development` | [laboon-development.web.app](https://laboon-development.web.app) | المشروع وHosting موجودان؛ لم يُنشر الموقع والخدمات غير مكتملة |
 | Local | `demo-laboon-local` | `localhost` عبر Emulator Suite | مستقل ويستخدم المحاكيات |
 
 ## إنشاء مشروع التطوير
 
-يجب أن ينشئه مالك حساب Google من Firebase Console باسم Laboon Development ومعرّف جديد لا يساوي `laboon-3f859`. لا تفعّل Cloud Functions قبل مراجعة الفوترة: Functions الجيل الثاني تحتاج ربط Billing/Blaze، وقد تنشأ تكاليف استخدام. لم يُربط حساب فوترة أو تُنشأ خدمة مدفوعة ضمن هذه المرحلة.
+تم إنشاء المشروع باسم Laboon Development ومعرّف لا يساوي `laboon-3f859`. لا تفعّل Cloud Functions قبل مراجعة الفوترة: Functions الجيل الثاني تحتاج ربط Billing/Blaze، وقد تنشأ تكاليف استخدام. لم يُربط حساب فوترة أو تُنشأ خدمة مدفوعة ضمن هذه المرحلة.
 
 بعد إنشاء المشروع، جهّز الخدمات على المشروع الجديد فقط:
 
-1. أنشئ تطبيق Web جديدًا وانسخ Firebase Web config إلى `config/development.json`.
-2. أنشئ Firestore في منطقة مستقلة ملائمة، وStorage bucket مستقلًا، وفعّل Authentication بموفري التجربة المطلوبين.
-3. اضبط App Check وreCAPTCHA لهذا المشروع وحده.
-4. أنشئ Firebase Hosting مستقلًا، ولا تربط به `laboon.games`.
-5. إذا تقرر تمكين Functions، راجع خطة Blaze/التكلفة أولًا ثم فعّلها على مشروع التطوير. لا تستخدم بيانات أو حسابات Production.
-6. اختبر حسابات وأكواد وغرف اصطناعية فقط.
-7. بعد التحقق من أن معرف Development يختلف عن `laboon-3f859`، فعّل الإعداد في `config/development.json` واضبط workflow إلى `development-enabled`.
+1. تم تسجيل Web app وHosting مستقل في `laboon-development`، وحُفظت إعدادات العميل في `config/development.json`.
+2. تم إنشاء Firestore في `europe-west1` بالقواعد الافتراضية المغلقة، وتم تفعيل Email/Password وAnonymous فقط.
+3. لا يزال إعداد Storage وApp Check مطلوبًا قبل التشغيل الكامل. لم يُربط حساب فوترة. Google sign-in مؤجل حتى اعتماد عنوان دعم رسمي للمشروع.
+4. لا تربط `laboon.games` ببيئة التطوير.
+5. إذا تقرر تمكين Functions أو Storage بما يتطلب Blaze، راجع التكلفة أولًا ثم احصل على موافقة المالك. لا تستخدم بيانات أو حسابات Production.
+6. لاختبارات البيئة استخدم حسابات وأكواد وغرف اصطناعية فقط.
+7. لا تفعّل الإعداد في `config/development.json` أو تضبط workflow على `development-enabled` حتى نشر القواعد والخدمات اللازمة واختبارها.
 
-إعداد Production مرتبط مباشرة بالمشروع الرسمي الحالي كي لا يعود اسم `staging` القديم يوجه التطوير إلى قواعد العملاء. `.firebaserc` يحتوي alias اسمه `production` ولا يحتوي alias افتراضيًا أو alias للتطوير بعد.
+إعداد Production ما زال مرتبطًا بالمشروع الرسمي `laboon-3f859`. `.firebaserc` يحتوي alias منفصلًا لـ`production` و`development`، وHosting target `web` مربوط بموقعي الويب الصحيحين في كلا المشروعين. لا يوجد alias افتراضي يوجّه الأوامر إلى قواعد العملاء.
 
 ## GitHub والمستودع الخاص
 
@@ -65,7 +66,8 @@ GitHub Actions وFirebase قد يقدمان حصصًا مجانية، لكن ح�
 
 ## خطوات المالك المطلوبة لإكمال الربط الخارجي
 
-- تسجيل الدخول إلى GitHub في المتصفح لإنشاء المستودع الخاص وربطه.
-- إنشاء Firebase Development منفصل. لا تربط حساب الفوترة أو تفعّل Blaze حتى توافق على أثر وتكلفة Functions.
-- بعد اختيار معرف المشروع، إرسال المعرف فقط وإكمال إعداد المشروع من Console؛ لا ترسل كلمات مرور أو service account keys في المحادثة.
+- مراجعة حماية فرعي `main` و`develop` في GitHub قبل تفعيل النشر الآلي.
+- اعتماد عنوان دعم رسمي قبل تفعيل Google sign-in في بيئة التطوير.
+- مراجعة تكلفة Storage وFunctions وApp Check قبل ربط الفوترة أو تفعيل Blaze.
+- إعداد GitHub Environment واعتماد OIDC محدود الصلاحيات؛ لا ترسل كلمات مرور أو مفاتيح service account في المحادثة.
 

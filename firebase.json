@@ -94,7 +94,7 @@
         ]
       }
     ],
-    "site": "laboon-3f859"
+    "target": "web"
   },
   "emulators": {
     "auth": {

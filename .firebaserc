@@ -1,5 +1,18 @@
 {
   "projects": {
-    "production": "laboon-3f859"
+    "production": "laboon-3f859",
+    "development": "laboon-development"
+  },
+  "targets": {
+    "laboon-3f859": {
+      "hosting": {
+        "web": ["laboon-3f859"]
+      }
+    },
+    "laboon-development": {
+      "hosting": {
+        "web": ["laboon-development"]
+      }
+    }
   }
 }
