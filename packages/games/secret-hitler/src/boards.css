@@ -1,0 +1,124 @@
+.policy-board {
+  --plate: #214852;
+  --plate-dark: #112e35;
+  --plate-light: #9dbec1;
+  position: relative;
+  color: #f9e4b6;
+  padding: clamp(.64rem,2vw,1.2rem);
+  border: 4px double #c9a277;
+  border-radius: 3px;
+  box-shadow: 0 4px 0 #100c09, inset 0 0 24px #05050370;
+  background: repeating-linear-gradient(115deg,#f4ddb60a 0 1px,transparent 1px 6px), var(--plate);
+}
+.policy-board.fascist { --plate: #7f342e; --plate-dark: #472017; --plate-light: #ebba96 }
+.policy-board-head { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin-bottom: .6rem }
+.policy-board-head h2 { font-size: clamp(1.45rem,3vw,2.25rem); margin: 0 }
+.policy-board-head b { margin-inline-start: auto; direction: ltr; font-size: .82rem; white-space: nowrap }
+.policy-board-head span { font-size: .73rem }
+.policy-board-head .board-crest { color: #f7d397; font-size: 1.6rem; line-height: 1 }
+.hitler-line {
+  margin: 0 0 .7rem;
+  padding: .28rem .45rem;
+  background: var(--plate-dark);
+  border-block: 1px solid #e2b77582;
+  text-align: center;
+  font-size: clamp(.67rem,1.3vw,.9rem);
+}
+.hitler-line.enabled, .veto-band.enabled { color: #241710; background: #f8d395; font-weight: 800 }
+.policy-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  gap: clamp(.15rem,1vw,.65rem);
+  padding: 0;
+  list-style: none;
+}
+.policy-track li {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto 1fr auto;
+  gap: .22rem;
+  min-height: clamp(83px,12vw,160px);
+  padding: clamp(.12rem,.55vw,.44rem);
+  border: 1px dashed var(--plate-light);
+  background: #1005033b;
+  text-align: center;
+}
+.policy-track li.placed { border-style: solid }
+.slot-count { font: 700 .73rem/1 sans-serif; color: #f3d7ac; opacity: .85; justify-self: start }
+.slot-inscription { display: grid; align-content: center; justify-items: center; min-height: 46px }
+.slot-inscription b { font-size: clamp(1.04rem,3.1vw,2.4rem); line-height: 1.05 }
+.slot-inscription small, .slot-caption, .veto-band { font-size: clamp(.49rem,1vw,.72rem); line-height: 1.35 }
+.slot-caption, .veto-band { display: block }
+.veto-band { border-top: 1px solid #e2b775; color: #ffdb9c; padding-top: .18rem }
+.policy-board .tracker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .6rem;
+  border-top: 1px solid #e2b77582;
+  padding-top: .5rem;
+  margin-top: .7rem;
+  font-size: clamp(.67rem,1.35vw,.9rem);
+}
+.policy-board .tracker i {
+  display: grid;
+  place-items: center;
+  color: #f9e4b6;
+  font: normal 700 .68rem/1 sans-serif;
+  width: 1.22rem;
+  height: 1.22rem;
+}
+.policy-board .tracker i.marked { color: #20160d }
+.policy-face, .policy-back {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  border: 3px double #e2b775;
+  aspect-ratio: 4 / 5;
+  max-height: 132px;
+  color: #ffe6b5;
+}
+.policy-face {
+  gap: .3rem;
+  width: 100%;
+  padding: .22rem;
+  background-image: repeating-linear-gradient(25deg,#fff3c010 0 1px,transparent 1px 5px), radial-gradient(ellipse at 50% 25%,#fff5d330,transparent 80%);
+}
+.policy-emblem { font-size: clamp(.75rem,3vw,2rem); line-height: 1 }
+.policy-face strong { font-size: clamp(.48rem,1.55vw,.87rem); line-height: 1.32 }
+.print-lines { width: 65%; height: 7px; background: repeating-linear-gradient(to bottom,#f5d9959c 0 1px,transparent 1px 3px) }
+.policy-back { background: repeating-linear-gradient(45deg,#bda27a19 0 2px,transparent 2px 5px),#42301e; width: 2rem; min-width: 0 }
+.policy-back span { font-size: .85rem }
+.government .decks { display: flex; align-items: center; justify-content: center; gap: .5rem }
+.cards .policy-face, .cards .policy-back { width: clamp(65px,21vw,102px); min-height: 88px }
+.cards .policy-card { min-width: 0; min-height: 0; padding: 0; border: 0; box-shadow: none; background: transparent }
+.cards .policy-card span { font-size: inherit }
+.cards .policy-card .policy-emblem, .rule-cards .policy-back span { font-size: 1.6rem }
+.rules-boards { display: grid; gap: .85rem; margin: .8rem 0 }
+.rules-boards .policy-board h2 { margin: 0 }
+.rule-cards { margin-top: .65rem }
+.public-board { display: grid; gap: .45rem }
+.public-board summary {
+  padding: .55rem .75rem;
+  margin-bottom: .5rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fbe2b0;
+  border: 1px solid #9e7449;
+  background: #34271d;
+}
+.public-events { display: grid; gap: .5rem }
+.public-events:empty { display: none }
+.room-grid.personal-only { grid-template-columns: minmax(0,1fr); max-width: 720px; margin-inline: auto }
+@media(max-width: 540px) {
+  .policy-track .policy-face { padding: .14rem; gap: .16rem }
+  .policy-track .print-lines { height: 5px }
+  .policy-track .policy-board { padding: .44rem }
+  .government .decks { flex-wrap: wrap }
+  .policy-board-head .board-crest { font-size: 1.08rem }
+  .mast .plain { min-height: 39px }
+}
+

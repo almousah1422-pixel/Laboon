@@ -1,0 +1,10 @@
+import {authController} from '../auth';
+import type {GameSessionView,GameSessionPage} from '../../shared-types/game-sessions';
+export const createGameSession=(gameId:string,operationId:string)=>authController.request<GameSessionView>('createGameSession',{gameId,operationId});
+export const getGameSession=(sessionId:string)=>authController.request<GameSessionView>('getGameSession',{sessionId});
+export const listMyGameSessions=(cursor?:string)=>authController.request<GameSessionPage>('listMyGameSessions',cursor?{cursor}:{});
+export const joinGameRoom=(inviteCode:string,gameId:string)=>authController.request<GameSessionView>('joinGameRoom',{inviteCode,gameId});
+export const startGameRoom=(sessionId:string)=>authController.request<GameSessionView>('startGameRoom',{sessionId});
+export const assignGameSessionTeam=(sessionId:string,participantUid:string,team:number|null)=>authController.request<GameSessionView>('assignGameSessionTeam',{sessionId,participantUid,team});
+export const finishGameSession=(sessionId:string,action:'complete'|'close')=>authController.request<GameSessionView>('finishGameSession',{sessionId,action});
+export const leaveGameRoom=(sessionId:string)=>authController.request<{left:true}>('leaveGameRoom',{sessionId});

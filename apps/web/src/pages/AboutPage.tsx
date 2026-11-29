@@ -1,0 +1,4 @@
+import {Navigate} from 'react-router';
+import {Alert,Button,LinkButton,LoadingState} from '../../../../packages/design-system';
+import {useSiteContent} from '../app/SiteContentProvider';
+export function AboutPage(){const {content,error,refresh}=useSiteContent();if(content?.hiddenSections.includes('about'))return <Navigate to="/" replace/>;return <section className="page">{!content?(error?<Alert tone="error">{error}<Button onClick={()=>void refresh()}>إعادة المحاولة</Button></Alert>:<LoadingState/>):<><div className="page-heading"><p className="eyebrow">عن {content.name}</p>{content.aboutTitle&&<h1>{content.aboutTitle}</h1>}</div><div className="prose">{content.aboutText&&<p className="preserve-lines">{content.aboutText}</p>}<LinkButton to="/games">عرض الألعاب</LinkButton></div></>}</section>;}

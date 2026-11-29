@@ -1,0 +1,13 @@
+import {spawn} from 'node:child_process';
+import {build} from 'vite';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const mode=process.argv[2]||'local';
+const gameRoot=resolve(root,'packages/games/secret-hitler');
+await build({root:gameRoot,mode:mode==='local'?'emulator':mode,configLoader:'native'});
+const vite=resolve(root,'node_modules/vite/bin/vite.js');
+const args=[vite,'apps/web','--configLoader','native','--mode',mode==='local'?'emulator':mode,'--host','127.0.0.1'];
+const child=spawn(process.execPath,args,{cwd:root,stdio:'inherit',windowsHide:true});
+child.once('exit',(code,signal)=>process.exit(code??(signal==='SIGINT'?130:1)));
+child.once('error',error=>{console.error(error);process.exitCode=1;});

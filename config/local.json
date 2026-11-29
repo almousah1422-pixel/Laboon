@@ -1,0 +1,11 @@
+{
+  "environment":"local",
+  "projectId":"demo-laboon-local",
+  "firebase":{"projectId":"demo-laboon-local","apiKey":"local-emulator-only","authDomain":"demo-laboon-local.firebaseapp.com","appId":"local-emulator-only","storageBucket":"demo-laboon-local.appspot.com"},
+  "functionsRegion":"europe-west1",
+  "emulators":true,
+  "providers":{"google":true,"apple":false},
+  "appCheckSiteKey":null,
+  "accountsEnabled":true,
+  "explicitAccountLinkingConfirmed":true
+}

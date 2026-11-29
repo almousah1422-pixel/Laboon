@@ -1,0 +1,37 @@
+{
+  "الرئيسية 360": {
+    "width": 345,
+    "scrollWidth": 345,
+    "rtl": true,
+    "menuVisible": true,
+    "heading": "اجمع أحبابك.والباقي على لعبون."
+  },
+  "الرئيسية 768": {
+    "width": 753,
+    "scrollWidth": 753,
+    "rtl": true,
+    "menuVisible": false,
+    "heading": "اجمع أحبابك.والباقي على لعبون."
+  },
+  "الرئيسية 1440": {
+    "width": 1425,
+    "scrollWidth": 1425,
+    "rtl": true,
+    "menuVisible": false,
+    "heading": "اجمع أحبابك.والباقي على لعبون."
+  },
+  "التصميم 360": {
+    "width": 345,
+    "scrollWidth": 345,
+    "rtl": true,
+    "menuVisible": true,
+    "heading": "هوية واحدة، وتجارب متّسقة."
+  },
+  "التصميم 1440": {
+    "width": 1425,
+    "scrollWidth": 1425,
+    "rtl": true,
+    "menuVisible": false,
+    "heading": "هوية واحدة، وتجارب متّسقة."
+  }
+}

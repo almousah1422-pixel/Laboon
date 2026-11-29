@@ -1,0 +1,127 @@
+{
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "runtime": "nodejs22",
+      "predeploy": [
+        "npm --prefix functions run build"
+      ]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "hosting": {
+    "public": "apps/web/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/robots.txt",
+        "function": {
+          "functionId": "seoRobots",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/sitemap.xml",
+        "function": {
+          "functionId": "seoSitemap",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/admin",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "/admin/**",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "/account",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "/account/**",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "/auth",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "/activate",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "/my-games",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "/sessions/**",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "/play/**",
+        "destination": "/noindex.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      }
+    ],
+    "site": "laboon-3f859"
+  },
+  "emulators": {
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8080
+    },
+    "functions": {
+      "host": "127.0.0.1",
+      "port": 5001
+    },
+    "hosting": {
+      "host": "127.0.0.1",
+      "port": 5000
+    },
+    "storage": {
+      "host": "127.0.0.1",
+      "port": 9199
+    },
+    "ui": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 4000
+    },
+    "singleProjectMode": true
+  }
+}

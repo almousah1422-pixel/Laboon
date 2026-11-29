@@ -1,0 +1,10 @@
+import { build } from 'vite';
+import { copyFile, readFile, writeFile } from 'node:fs/promises';
+import { loadConfig, root } from './environment.mjs';
+const mode = process.argv[2];
+loadConfig(mode);
+await build({ root: `${root}/packages/games/secret-hitler`, mode: mode === 'local' ? 'emulator' : mode, configLoader: 'native' });
+await build({ root: `${root}/apps/web`, mode: mode === 'local' ? 'emulator' : mode, configLoader: 'native' });
+const webDist=`${root}/apps/web/dist`;
+const html=await readFile(`${webDist}/index.html`,'utf8');
+await writeFile(`${webDist}/noindex.html`,html.replace('<meta name="robots" content="index,follow"/>','<meta name="robots" content="noindex,nofollow"/>'));

@@ -1,0 +1,44 @@
+{
+  "name": "laboon-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/web",
+    "functions"
+  ],
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs local",
+    "dev:development": "node scripts/dev.mjs development",
+    "build": "node scripts/build.mjs local",
+    "build:development": "node scripts/build.mjs development",
+    "typecheck": "tsc --noEmit -p apps/web && npm run build --workspace functions",
+    "test": "node --test --experimental-test-isolation=none tests/*.test.mjs",
+    "check": "npm run test && npm run typecheck && npm run build",
+    "emulators": "npm run build --workspace functions && firebase emulators:start --project demo-laboon-local",
+    "test:rules": "firebase emulators:exec --only firestore,storage --project demo-laboon-local \"node --test --experimental-test-isolation=none tests/emulator/firestore.test.mjs tests/emulator/storage.test.mjs\"",
+    "test:accounts": "node --test --experimental-test-isolation=none tests/emulator/accounts.test.mjs tests/emulator/providers.test.mjs",
+    "test:permissions": "node --test --experimental-test-isolation=none tests/emulator/permissions.test.mjs",
+    "test:subscriptions": "node --test --experimental-test-isolation=none tests/emulator/subscriptions.test.mjs",
+    "test:sessions": "node --test --experimental-test-isolation=none tests/emulator/game-sessions.test.mjs",
+    "test:games": "node --test --experimental-test-isolation=none tests/emulator/game-catalogue.test.mjs",
+    "local:services": "npm run build --workspace functions && node scripts/local-services.mjs",
+    "deploy:development": "node scripts/deploy.mjs development",
+    "deploy:production": "node scripts/deploy.mjs production",
+    "test:admin": "node --test --experimental-test-isolation=none tests/emulator/admin-accounts.test.mjs tests/emulator/site-content.test.mjs tests/emulator/admin-codes.test.mjs tests/emulator/admin-only.test.mjs",
+    "try:local": "pwsh -NoProfile -File scripts/start-local.ps1",
+    "local:admin": "node scripts/local-admin.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "firebase-tools": "15.34.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "express": "4.22.3"
+  }
+}

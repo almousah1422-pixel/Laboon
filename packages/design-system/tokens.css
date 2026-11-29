@@ -1,0 +1,37 @@
+:root {
+  /* Brand primitives are taken from the approved Laboon identity guide. */
+  --coral:#F27A5E; --ivory:#F3EDE1; --lime:#D9F36A; --petrol:#123B3A;
+  --white:#fffdf8; --ink-muted:#526562; --border:#cbd2c7;
+  --danger:#9b302b; --danger-surface:#fff0ed;
+  --success:#245338; --success-surface:#e9f4e6; --info-surface:#e5eeea;
+  --overlay:rgb(18 59 58 / 55%); --shadow-color:rgb(18 59 58 / 8%);
+  --color-background:var(--ivory); --color-surface:var(--white);
+  --color-text:var(--petrol); --color-text-muted:var(--ink-muted);
+  --color-action:var(--coral); --color-action-text:var(--petrol);
+  --color-highlight:var(--lime); --color-border:var(--border);
+  --font-arabic:"IBM Plex Sans Arabic"; --font-latin:"IBM Plex Sans";
+  --font-body:var(--font-latin),var(--font-arabic); --font-heading:var(--font-latin),var(--font-arabic);
+  --font-size-small:.8125rem; --font-size-body:1rem;
+  --font-size-lead:clamp(1.06rem,1.8vw,1.2rem);
+  --font-size-h1:clamp(2.25rem,4.8vw,4.25rem);
+  --font-size-h2:clamp(1.5rem,3vw,2.25rem); --font-size-h3:1.125rem;
+  --line-height-body:1.85; --line-height-heading:1.4;
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+  --space-5:1.5rem; --space-6:2rem; --space-7:3rem; --space-8:4.5rem;
+  --radius-control:.625rem; --radius-card:1rem; --radius-pill:100rem;
+  --border-width:1px; --control-height:3rem; --content-width:76rem;
+  --page-gutter:clamp(1.125rem,4vw,3rem);
+  --shadow-card:0 8px 30px var(--shadow-color);
+  --focus-width:3px; --focus-offset:4px; --motion-fast:160ms;
+  --theme-header-bg:var(--color-background); --theme-header-text:var(--color-text);
+  --theme-footer-bg:var(--color-background); --theme-footer-text:var(--color-text);
+  --theme-heading:var(--color-text); --theme-text:var(--color-text); --theme-muted:var(--color-text-muted);
+  --theme-link:var(--color-text); --theme-primary-bg:var(--color-action); --theme-primary-text:var(--color-action-text);
+  --theme-secondary-bg:var(--color-background); --theme-secondary-text:var(--color-text);
+  --theme-card-bg:var(--color-surface); --theme-card-text:var(--color-text); --theme-card-border:var(--color-border);
+  --theme-section-bg:var(--color-background); --theme-field-bg:var(--color-surface); --theme-field-text:var(--color-text);
+  --theme-field-border:var(--color-border); --theme-decoration:var(--lime); --theme-game-frame:var(--color-background);
+  --theme-decoration-text:var(--petrol);
+  --z-header:20; --z-skip:100;
+}
+@media(prefers-reduced-motion:reduce){:root{--motion-fast:0ms}}

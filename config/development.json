@@ -1,0 +1,12 @@
+{
+  "environment": "development",
+  "enabled": false,
+  "projectId": null,
+  "firebase": null,
+  "functionsRegion": null,
+  "emulators": false,
+  "providers": { "google": false, "apple": false },
+  "appCheckSiteKey": null,
+  "accountsEnabled": false,
+  "explicitAccountLinkingConfirmed": false
+}

@@ -1,0 +1,11 @@
+import {parseArgs} from 'node:util';
+import {loadConfig} from './environment.mjs';
+const {values}=parseArgs({options:{email:{type:'string'}}});
+if(!values.email||values.email.length>254)throw Error('حدد بريد حساب محلي أنشأته: npm run local:admin -- --email EMAIL');
+const config=loadConfig('local');
+Object.assign(process.env,{GCLOUD_PROJECT:config.projectId,GOOGLE_CLOUD_PROJECT:config.projectId,FIRESTORE_EMULATOR_HOST:'127.0.0.1:8080',FIREBASE_AUTH_EMULATOR_HOST:'127.0.0.1:9099',FIREBASE_CONFIG:JSON.stringify({projectId:config.projectId})});
+const {bootstrapSuperAdmin}=await import('../functions/lib/permission-service.js');
+const {getAuth}=await import('firebase-admin/auth');
+const user=await getAuth().getUserByEmail(values.email);
+console.log(`تهيئة الحساب المحدد صراحةً في demo-laboon-local: ${user.uid}`);
+console.log(await bootstrapSuperAdmin(user.uid));

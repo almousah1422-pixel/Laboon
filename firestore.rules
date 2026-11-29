@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Signals contain no session secret or private profile fields.
+    match /sessionSignals/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+    // Secret Hitler publishes only the public board and presence timestamps.
+    // All writes and private role/hand state stay behind callable functions.
+    match /secretHitlerRooms/{code} {
+      allow get: if request.auth != null
+        && exists(/databases/$(database)/documents/secretHitlerRooms/$(code)/access/$(request.auth.uid))
+        && resource.data.readUntil > request.time.toMillis();
+      allow list, create, update, delete: if false;
+      match /presence/{seat} {
+        allow get, list: if request.auth != null
+          && exists(/databases/$(database)/documents/secretHitlerRooms/$(code)/access/$(request.auth.uid))
+          && get(/databases/$(database)/documents/secretHitlerRooms/$(code)).data.readUntil > request.time.toMillis();
+        allow create, update, delete: if false;
+      }
+    }
+    // Sensitive data is accessed through Functions with server session validation.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

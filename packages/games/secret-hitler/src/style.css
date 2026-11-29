@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@500;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap');
+
+:root {
+  font-family: "Noto Kufi Arabic", Tahoma, sans-serif;
+  color: #f6e6c4; background: #211b17;
+  --ink: #2b2018; --paper: #e9d4a9; --gold: #d9ad68; --gold-dark: #9e7449;
+  --red: #802e2b; --blue: #244a57;
+  --headline: "Noto Naskh Arabic", Georgia, serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box }
+body { margin: 0; min-width: 280px; min-height: 100vh; background:
+  repeating-linear-gradient(115deg, transparent 0 4px, #f5d1a505 4px 5px),
+  radial-gradient(ellipse at 50% 20%, #412d21, #211b17 65%) }
+button, input, .button { font: inherit }
+button, .button { cursor: pointer; text-decoration: none; min-height: 44px; font-size: .85rem; font-weight: 800;
+  color: #fff3da; background: #812e2a; border: 1px solid #af6e5e; border-radius: 3px; padding: .65rem 1rem; display: inline-flex;
+  align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px #1e100c33; transition: background-color .15s, transform .15s }
+button:hover:not(:disabled), .button:hover { filter: brightness(1.14); transform: translateY(-1px) }
+button:disabled { opacity: .56; cursor: default }
+:focus-visible { outline: 3px solid #db9854; outline-offset: 3px }
+a { color: inherit }
+button.outline { color: inherit; border-color: #a17e54; background: #18110c19; box-shadow: none }
+button.plain { color: inherit; background: transparent; border-color: transparent; box-shadow: none; padding: .45rem .65rem }
+button.danger { color: #741d19; background: #f0ddba; border-color: #a3473d }
+button.compact { min-height: 36px; padding: .2rem .5rem; font-size: .75rem }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { font-family: var(--headline); font-weight: 700; line-height: 1.2 }
+h3 { font-size: 1.4rem }
+p { line-height: 1.95 }
+figure, ol, ul { margin: 0 }
+img { display: block; max-width: 100%; height: auto }
+.app { margin: 0 auto; max-width: 1640px; padding-inline: clamp(1rem,4vw,4rem) }
+.mast { display: flex; justify-content: space-between; align-items: center; min-height: 72px; margin-bottom: 1.3rem;
+  border-bottom: 1px solid #d9ad6850; gap: .6rem }
+.mast nav { display: flex; flex-wrap: wrap; justify-content: end; gap: .25rem }
+.wordmark { font: 700 clamp(1.3rem,3vw,2rem)/1.1 var(--headline); color: var(--gold); text-decoration: none; white-space: nowrap }
+.wordmark span { color: #ad5e4a; margin-inline-end: .2em }
+main { min-height: 60vh }
+.landing { display: grid; grid-template-columns: 1fr 1.25fr; min-height: min(680px,72vh);
+  background: var(--paper); color: var(--ink); border: 1px solid #c89558; padding: 7px; box-shadow: 0 16px 45px #0006 }
+.hero-content { padding: clamp(1.5rem,4vw,5rem); display: flex; justify-content: center; flex-direction: column; gap: 1.1rem;
+  background: radial-gradient(ellipse at 15% 0%, #fff2cf, transparent), repeating-linear-gradient(112deg,#55351f09 0 1px, transparent 1px 6px);
+  border: 1px solid #98744e; grid-row: 1; grid-column: 1 }
+.hero-content h1 { font-size: clamp(4.3rem,10vw,9.8rem); letter-spacing: 0; line-height: 1.03 }
+.hero-content em { font-style: normal; color: var(--red) }
+.hero-content p { max-width: 28rem; font-size: 1rem }
+.edition { font-size: .78rem; letter-spacing: .02em; font-weight: 700; color: inherit; opacity: .88 }
+.hero-art { display: flex; direction: ltr; align-items: stretch; overflow: hidden; background: #2b241c;
+  grid-row: 1; grid-column: 2 }
+.hero-art div, .portrait div { background: url('/secret-hitler/portraits.png') no-repeat; background-size: 300% 100% }
+.hero-art div { flex: 1; border-inline-end: 1px solid #c8955880 }
+.hero-art div:nth-child(2), .portrait.fascist div { background-position: center }
+.hero-art div:nth-child(3), .portrait.hitler div { background-position: right }
+.choices { display: flex; flex-wrap: wrap; gap: .6rem; align-items: stretch }
+.entry { display: grid; gap: .8rem; max-width: 34rem }
+.entry h2 { font-size: 2rem }
+label { display: grid; gap: .3rem; font-size: .85rem; font-weight: 700 }
+input:not([type=radio]) { color: var(--ink); border: 1px solid #936c47; background: #fff4d9; border-radius: 2px;
+  padding: .65rem; min-height: 44px; width: 100% }
+input[type=radio] { accent-color: var(--red); width: 1.2rem; height: 1.2rem }
+fieldset { display: flex; gap: 0 .9rem; flex-wrap: wrap; border: 1px solid #a88663; margin: 0; padding: .4rem .65rem }
+fieldset label { display: flex; align-items: center; min-height: 38px }
+legend { font-size: .8rem }
+.room-heading { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; padding: .5rem 0 1.3rem }
+.room-heading h1 { font-size: clamp(2.5rem,5vw,4.4rem); color: #f2d49b }
+.room-heading .edition b { letter-spacing: .12em; margin-inline: .3rem }
+.tabs { display: flex; gap: .35rem; flex-wrap: wrap }
+.tabs button[aria-pressed=true] { background: var(--gold); color: var(--ink) }
+.room-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(255px,29%); gap: 1rem; align-items: start }
+.main-column, .side-column, .table, .summary { display: grid; gap: 1rem; min-width: 0 }
+.room-grid.lobby .side-column { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); grid-column: 1/-1 }
+.room-grid.lobby .main-column { grid-column: 1/-1 }
+.room-grid.lobby .main-column:empty { display: none }
+.paper, dialog { background: radial-gradient(ellipse at 20% 10%, #f5e7c8, var(--paper)); color: var(--ink);
+  border: 1px solid #b68b56; border-radius: 2px; box-shadow: inset 0 0 0 4px #61411a14,0 6px 20px #100a0744;
+  padding: clamp(.85rem,2vw,1.5rem) }
+.paper h2 { font-size: clamp(1.55rem,2.7vw,2.3rem); margin-bottom: .35rem }
+.notice { background: #4a2920; border: 1px solid #c0885a; margin: .6rem 0 1rem; color: #ffebcb; padding: .7rem .9rem }
+.join-code { text-align: center; display: grid; justify-items: center; gap: .75rem }
+.room-code { font-family: "Kantumruy Pro", monospace; font-size: clamp(2.3rem,6vw,4.4rem); letter-spacing: .16em; line-height: 1.1 }
+.join-code img { border: 1px solid #9d7752 }
+.join-link { max-width: 28rem; text-align: center; font-size: .75rem }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem }
+.roster ul { list-style: none; padding: 0 }
+.roster li { border-top: 1px solid #9d755755; min-height: 45px; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding: .4rem 0 }
+.roster li b { overflow-wrap: anywhere }
+.roster li small { font-size: .69rem }
+.roster .eliminated b { text-decoration: line-through }
+.presence { display: inline-block; background: #9c584f; width: .58rem; height: .58rem; border-radius: 50% }
+.presence.online { background: #3b6950 }
+.seat-label { margin-inline-start: auto; font-size: .75rem; color: #643824 }
+.government { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: .55rem }
+.government div { background: #392a20; border: 1px solid #97683d; padding: .65rem; display: grid; gap: .3rem }
+.government strong { font-family: var(--headline); font-size: clamp(1.35rem,2.6vw,2.5rem); line-height: 1; overflow-wrap: anywhere }
+.tracker span { display: flex; gap: .45rem; align-items: center }
+.tracker i { display: block; border-radius: 50%; border: 1px solid #e3af6c; width: 1rem; height: 1rem }
+.tracker i.marked { background: #e4a55d }
+.tally div { display: flex; flex-wrap: wrap; gap: .45rem }
+.tally div span { padding: .3rem .55rem; border: 1px solid; border-radius: 2px; font-size: .85rem }
+.yes { color: #214e48 }.no { color: #7a302b }
+.event { padding: .6rem .85rem; border: 1px solid #b28a5e; background: #3c2a20; color: #fce6c3; font-weight: 700 }
+.liberal:not(.portrait) { background-color: var(--blue) }
+.fascist:not(.portrait) { background-color: var(--red) }
+.event, .tally, .verdict, .player-action, .role-reveal, .policy-card { animation: reveal .3s ease both }
+@keyframes reveal { from { opacity: 0; transform: translateY(5px) } to { opacity: 1; transform: none } }
+.player, .host-controls { display: grid; gap: .65rem }
+.host-toolbar { padding: .85rem 1rem; border-top: 3px solid var(--gold-dark) }
+.host-toolbar .host-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem }
+.host-toolbar .host-heading h2 { font-size: 1.55rem; margin: 0 }
+.host-toolbar .host-heading p { font-size: .8rem; overflow-wrap: anywhere }
+.host-toolbar .choices { gap: .45rem }
+.host-toolbar button { padding: .5rem .7rem; font-size: .8rem; max-width: 100%; overflow-wrap: anywhere }
+.player-action { display: grid; justify-items: start; gap: .7rem }
+.player-action:empty { display: none }
+.role-control { display: grid; justify-items: start; gap: .4rem }
+.role-reveal { display: grid; gap: .5rem }
+.hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.vote button[aria-pressed=true] { outline: 3px solid #ad763b; outline-offset: 2px }
+.cards { display: flex; flex-wrap: wrap; gap: .55rem }
+.policy-card { color: #fff2d4; border: 3px double #f7d398; min-width: 80px; padding: .5rem; min-height: 106px; text-align: center;
+  display: grid; gap: .3rem; align-content: center; font-size: .88rem }
+.policy-card span { font-size: 1.45rem }
+.portrait { padding: 4px; width: min(100%,155px); background: #1f1b16; border: 1px solid #bb9057; color: #fbe5b6; text-align: center }
+.portrait div { aspect-ratio: 1/1.38 }
+.portrait strong { display: block; padding: .25rem; font-size: .8rem }
+.reveals { display: grid; grid-template-columns: repeat(auto-fit,minmax(86px,1fr)); gap: .6rem }
+.reveals article { display: grid; gap: .4rem; justify-items: center; text-align: center; overflow-wrap: anywhere }
+.verdict { padding: clamp(1rem,4vw,3rem); border: 4px double var(--gold); background: #493322 }
+.verdict h2 { font-size: clamp(2rem,6vw,4.5rem); color: #fae2b4 }
+.history ol, .history ul, .rules ul { padding-inline-start: 1.35rem; line-height: 2 }
+.history h3, .rules h3 { margin-top: .85rem }
+.rules { font-synthesis: weight; line-height: 2 }
+.rules h3 { font-size: clamp(1.5rem, 3vw, 1.75rem); font-weight: 800; line-height: 1.5;
+  color: var(--red); margin-block: 1.2rem .45rem }
+.rules strong { font-weight: 800; font-size: 1.05em }
+.rules ol { padding-inline-start: 1.35rem }
+.scroll-title .dialog-head h2 { font-synthesis: weight; font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.1rem) }
+dialog { width: min(640px,calc(100% - 1.5rem)); max-height: 88vh; padding: clamp(1rem,4vw,2.1rem); overflow: auto }
+dialog::backdrop { background: #0a0705be }
+dialog.scroll-title { overflow: hidden; padding: 0; max-height: 88dvh }
+.scroll-title .dialog-content { max-height: calc(88dvh - 2px); overflow: auto; overscroll-behavior: contain; padding: clamp(1rem,4vw,2.1rem) }
+dialog.scroll-title .dialog-head { position: static; background: none }
+dialog .dialog-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .5rem; justify-content: space-between;
+  background: #f1e1be; border-bottom: 1px solid #b68b56; padding: .4rem 0; margin-bottom: .65rem }
+dialog .dialog-head h2 { font-size: clamp(1.55rem,4vw,2rem); margin: 0 }
+dialog .close { font: 600 1.5rem/1 sans-serif; min-width: 44px }
+dialog .choices { margin-top: .9rem }
+.app { padding-bottom: 1.5rem }
+.display .room-grid:not(.lobby) { grid-template-columns: minmax(0,1fr) minmax(255px,25%) }
+.display .roster li { font-size: clamp(.9rem,1.35vw,1.35rem) }
+.display .event, .display .tally { font-size: clamp(.9rem,1.4vw,1.35rem) }
+@media(max-width: 820px) {
+  .landing { grid-template-columns: 1fr 1fr }
+  .room-grid, .display .room-grid:not(.lobby) { grid-template-columns: minmax(0,1fr) }
+}
+@media(max-width: 540px) {
+  .app { padding-inline: .65rem }
+  .mast { min-height: 60px }
+  .mast .plain { font-size: .7rem; padding-inline: .35rem }
+  .mast nav { gap: 0; min-width: 0 }
+  .landing { grid-template-columns: minmax(0,1fr) }
+  .hero-content { grid-column: 1; grid-row: 1; padding: 1.15rem 1rem }
+  .hero-art { grid-column: 1; grid-row: 2; width: 100%; aspect-ratio: 1.5 }
+  .hero-content h1 { font-size: clamp(3.7rem,16vw,6.5rem) }
+  .room-grid.lobby .side-column { grid-template-columns: minmax(0,1fr) }
+  .government small { font-size: .64rem }
+  .government div { padding: .4rem }
+  .choices button { flex-grow: 1 }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important }
+}
+
