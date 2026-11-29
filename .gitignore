@@ -12,8 +12,11 @@ lib/
 *.jks
 service-account*.json
 *-service-account*.json
+*service*account*.json
 credentials*.json
+*credentials*.json
 firebase-adminsdk*.json
+*firebase-adminsdk*.json
 *.local.json
 .local/
 tmp/

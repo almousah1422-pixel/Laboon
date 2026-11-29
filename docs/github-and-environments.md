@@ -6,7 +6,7 @@
 
 - المشروع الرسمي الحالي هو Firebase `laboon-3f859`، ويستضيف الموقع على [laboon-3f859.web.app](https://laboon-3f859.web.app). إعدادات العميل الرسمية محفوظة في `config/production.json`.
 - أنشئت نسخة محلية قبل التهيئة في `C:\Users\Welcome\Documents\Codex\backups\laboon-before-github-2026-11-29`.
-- بدأ مسار المشروع دون مستودع Git؛ سيُنشأ الآن مستودع محلي مع `main` و`develop` وعلامة baseline محلية بعد مراجعة الملفات والاختبارات.
+- أُنشئ مستودع Git محلي مع الفرعين `main` و`develop` وعلامة `laboon-local-baseline-2026-11-29` على commit `dc9a66a`.
 - لم يُنشأ مستودع GitHub بعد؛ لم تكن GitHub CLI مثبتة أو جلسة GitHub متاحة عند الإعداد. لذلك لم تُرفع أي ملفات إلى الإنترنت.
 - مشروع Firebase للتطوير لم يُنشأ بعد. ملف `config/development.json` غير مهيأ عمدًا، و`config/workflow.json` مضبوط على `local-only`. بناء أو نشر Development أو Production عبر الأدوات المرفقة يفشل مغلقًا حتى تجهيز Development.
 - لا توجد بيانات عملاء أو قواعد بيانات أو أكواد بيع ضمن المستودع. إعداد Web العام لا يتضمن مفتاح Admin.
@@ -46,7 +46,7 @@
 5. يفضّل إعداد Google Workload Identity Federation لـGitHub Actions. إذا تعذر ذلك، خزّن service account محدود الصلاحيات في GitHub Secret اسمه `FIREBASE_DEVELOPMENT_SERVICE_ACCOUNT`; لا تضع ملف JSON في المستودع.
 6. لا تفعّل Environment النشر الرسمي إلا عند الحاجة. سير عمل Production يدوي على `main` ويطلب إدخال `DEPLOY laboon-3f859` كما يستخدم credential من Secret أو OIDC.
 
-مجلد المشروع لم يكن يحتوي `.git`، ولم تكن GitHub CLI أو هوية commit عامة مضبوطة. ستُنشأ commits محلية بهوية أتمتة `Codex` فقط، لا بوصفها هوية المالك.
+مجلد المشروع لم يكن يحتوي `.git`، ولم تكن GitHub CLI أو هوية commit عامة مضبوطة. استُخدمت هوية commit محلية `Codex`، لا بوصفها هوية المالك.
 
 ## سير التطوير بعد إكمال الدخول
 
