@@ -1,6 +1,6 @@
 {
   "environment": "development",
-  "enabled": false,
+  "enabled": true,
   "projectId": "laboon-development",
   "firebase": {
     "apiKey": "AIzaSyA3bMv3QIwlQ6ZkNpHU4tJ4p7TmvEVCsKc",
@@ -12,8 +12,8 @@
   },
   "functionsRegion": "europe-west1",
   "emulators": false,
-  "providers": { "google": false, "apple": false },
-  "appCheckSiteKey": null,
+  "providers": { "google": true, "apple": false },
+  "appCheckSiteKey": "6Le_0zkuAAAAAHbHufSFxT29bMIYBZE8tqIphG50",
   "accountsEnabled": false,
   "explicitAccountLinkingConfirmed": false
 }

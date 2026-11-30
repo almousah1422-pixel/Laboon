@@ -1,6 +1,6 @@
 # إعداد GitHub والبيئات — الحالة الحالية
 
-تاريخ المراجعة والإعداد المحلي: 29 نوفمبر 2026.
+تاريخ المراجعة: 30 نوفمبر 2026.
 
 ## الحالة
 
@@ -8,8 +8,9 @@
 - أنشئت نسخة محلية قبل التهيئة في `C:\Users\Welcome\Documents\Codex\backups\laboon-before-github-2026-11-29`.
 - أُنشئ مستودع Git محلي مع الفرعين `main` و`develop` وعلامة `laboon-local-baseline-2026-11-29`.
 - رُبط المستودع الخاص `almousah1422-pixel/Laboon` بالـ remote `origin`، والفرعان `main` و`develop` يتتبعان نظيريهما على GitHub. يجب ضبط حماية الفروع وإعدادات GitHub Actions يدويًا/من الواجهة قبل تفعيل النشر الآلي.
-- أُنشئ مشروع Firebase Development باسم Laboon Development ومعرف `laboon-development`، وسُجل تطبيق Web وموقع Hosting الافتراضي. فُعّل Firestore في `europe-west1` على الوضع المغلق، ومزودا Email/Password وAnonymous في Authentication.
-- `config/development.json` يحوي Firebase Web config العام مع `enabled: false`. Storage وApp Check وCloud Functions واعتمادات GitHub Actions لم تجهز بعد، و`config/workflow.json` ما زال `local-only`؛ لذلك لا يزال البناء/النشر السحابي مغلقًا.
+- أُنشئ مشروع Firebase Development باسم Laboon Development ومعرف `laboon-development`، وسُجل تطبيق Web وموقع Hosting الافتراضي. Firestore في `europe-west1`، وStorage في `us-east1`، ومزودو Authentication تشمل Email/Password وAnonymous وGoogle. نُشرت قواعد Firestore وStorage والفهارس إلى مشروع Development فقط.
+- فُعّل Firebase App Check لموقع Development عبر reCAPTCHA Enterprise، ومفتاح الموقع العام مضبوط في `config/development.json`. تم تسجيل التطبيق في App Check. لا يحتوي المستودع على مفتاح Admin.
+- `config/development.json` مفعّل على المشروع المستقل. `config/workflow.json` مضبوط على `development-only`: يسمح بأوامر التطوير والنشر إلى Development، ويرفض Production. لم تُعدّ اعتمادات GitHub Actions أو OIDC بعد، لذلك النشر الآلي عبر GitHub ما زال معطلاً.
 - لا توجد بيانات عملاء أو قواعد بيانات أو أكواد بيع ضمن المستودع. إعداد Web العام لا يتضمن مفتاح Admin.
 
 ## أسماء البيئات والهدف
@@ -17,24 +18,28 @@
 | الاسم | مشروع Firebase | رابط Hosting | الحالة |
 |---|---|---|---|
 | Production | `laboon-3f859` | `laboon-3f859.web.app` | المشروع الحالي، لم يتغير بسبب هذا الإعداد |
-| Development | `laboon-development` | [laboon-development.web.app](https://laboon-development.web.app) | المشروع وHosting موجودان؛ لم يُنشر الموقع والخدمات غير مكتملة |
+| Development | `laboon-development` | [laboon-development.web.app](https://laboon-development.web.app) | Hosting وFunctions وقواعد Firestore/Storage منشورة؛ واجهة الحسابات مغلقة بانتظار اختبار OAuth |
 | Local | `demo-laboon-local` | `localhost` عبر Emulator Suite | مستقل ويستخدم المحاكيات |
 
 ## إنشاء مشروع التطوير
 
-تم إنشاء المشروع باسم Laboon Development ومعرّف لا يساوي `laboon-3f859`. لا تفعّل Cloud Functions قبل مراجعة الفوترة: Functions الجيل الثاني تحتاج ربط Billing/Blaze، وقد تنشأ تكاليف استخدام. لم يُربط حساب فوترة أو تُنشأ خدمة مدفوعة ضمن هذه المرحلة.
+تم إنشاء المشروع باسم Laboon Development ومعرّف لا يساوي `laboon-3f859`. رُبط حساب الفوترة وفعّلت Blaze بموافقة المالك. Functions الجيل الثاني وreCAPTCHA Enterprise تحاسبان حسب الاستخدام بعد الحصص المجانية؛ راجع لوحات Billing وApp Check دوريًا. لم ينجح إنشاء تنبيه الميزانية، لذلك لا يوجد تنبيه مؤكد.
 
 بعد إنشاء المشروع، جهّز الخدمات على المشروع الجديد فقط:
 
 1. تم تسجيل Web app وHosting مستقل في `laboon-development`، وحُفظت إعدادات العميل في `config/development.json`.
-2. تم إنشاء Firestore في `europe-west1` بالقواعد الافتراضية المغلقة، وتم تفعيل موفري Email/Password وAnonymous وGoogle.
-3. لا يزال إعداد Storage وApp Check مطلوبًا قبل التشغيل الكامل. لم يُربط حساب فوترة. Google sign-in مفعّل على مستوى Firebase باستخدام بريد الدعم `almousa.h1422@gmail.com`، لكنه غير متاح في التطبيق حتى استكمال الإعدادات والاختبارات.
+2. تم إنشاء Firestore في `europe-west1` ونشر قواعد Firestore والفهارس إليه، وStorage في `us-east1` ونشر قواعده المغلقة.
+3. App Check مسجل على Web app بمفتاح reCAPTCHA Enterprise، وGoogle sign-in مفعّل على Firebase باستخدام بريد الدعم `almousa.h1422@gmail.com`.
 4. لا تربط `laboon.games` ببيئة التطوير.
-5. إذا تقرر تمكين Functions أو Storage بما يتطلب Blaze، راجع التكلفة أولًا ثم احصل على موافقة المالك. لا تستخدم بيانات أو حسابات Production.
+5. لا تستخدم بيانات أو حسابات Production. اختبارات التطوير يجب أن تستخدم بيانات اصطناعية فقط.
 6. لاختبارات البيئة استخدم حسابات وأكواد وغرف اصطناعية فقط.
-7. لا تفعّل الإعداد في `config/development.json` أو تضبط workflow على `development-enabled` حتى نشر القواعد والخدمات اللازمة واختبارها.
+7. `development-only` يسمح بنشر Development فقط؛ يمنع نشر Production حتى تغيير منفصل وموافقة صريحة.
 
 إعداد Production ما زال مرتبطًا بالمشروع الرسمي `laboon-3f859`. `.firebaserc` يحتوي alias منفصلًا لـ`production` و`development`، وHosting target `web` مربوط بموقعي الويب الصحيحين في كلا المشروعين. لا يوجد alias افتراضي يوجّه الأوامر إلى قواعد العملاء.
+
+تم نشر Hosting وFunctions وقواعد Firestore وStorage والفهارس إلى Development فقط، ويعيد [رابط التطوير](https://laboon-development.web.app) HTTP 200. تعمل الوظائف في `europe-west1`، وتزيل Artifact Registry صور الوظائف الأقدم من 30 يومًا. لم يتم أي نشر إلى `laboon-3f859`.
+
+تبقى واجهة الحسابات مغلقة في Development (`accountsEnabled: false`) حتى اختبار OAuth وربط البريد/كلمة المرور مع Google في المتصفح. القواعد نُشرت بعد نجاح الترجمة لدى Firebase؛ لم تعمل اختبارات Emulator للقواعد بسبب غياب Java. كما لم ينجح إنشاء تنبيه الميزانية، لذا يلزم مراقبة Billing يدويًا حتى ينجح إعداده.
 
 ## GitHub والمستودع الخاص
 
@@ -64,9 +69,10 @@
 
 GitHub Actions وFirebase قد يقدمان حصصًا مجانية، لكن حدود GitHub تعتمد الخطة والاستخدام. Firebase Hosting/Firestore/Auth/Storage/Functions وApp Check تخضع لخطة المشروع وحجم الاستخدام؛ Functions تتطلب إعداد فوترة. لم يُفحص حساب الفوترة أو تقدير الاستهلاك، ولا ينبغي اعتبار أي سعر ثابتًا من ملفات الكود.
 
-## خطوات المالك المطلوبة لإكمال الربط الخارجي
+## خطوات المالك لإكمال النشر الآلي والتحقق من الحسابات
 
 - مراجعة حماية فرعي `main` و`develop` في GitHub قبل تفعيل النشر الآلي.
-- استكمال إعداد تطبيق Google sign-in واختباره في بيئة التطوير بعد تهيئة المتطلبات الأمنية.
-- مراجعة تكلفة Storage وFunctions وApp Check قبل ربط الفوترة أو تفعيل Blaze.
+- اختبار Google sign-in وربط حساب بريد/كلمة مرور موجود بحساب Google ذي البريد نفسه في Development، ثم تفعيل `accountsEnabled` بعد نجاح الاختبار.
+- إعداد تنبيه ميزانية من وحدة Google Cloud Billing؛ المحاولة السابقة لم تنجح.
+- إعداد GitHub Environment واعتماد OIDC محدود الصلاحيات قبل تفعيل النشر التلقائي. النشر اليدوي إلى Development متاح حاليًا.
 - إعداد GitHub Environment واعتماد OIDC محدود الصلاحيات؛ لا ترسل كلمات مرور أو مفاتيح service account في المحادثة.

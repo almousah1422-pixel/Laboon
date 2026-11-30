@@ -21,6 +21,7 @@ export function validateConfig(mode, config, otherProjectId) {
 export function loadConfig(mode) {
   const workflow=JSON.parse(readFileSync(new URL('../config/workflow.json',import.meta.url),'utf8'));
   if(workflow.mode==='local-only'&&mode!=='local')throw Error('وضع التجربة المحلية مفعّل. البناء والتشغيل والنشر السحابي مؤجلة بقرار المالك.');
+  if(workflow.mode==='development-only'&&mode==='production')throw Error('النشر الرسمي محظور في وضع التطوير فقط.');
   const read = name => JSON.parse(readFileSync(new URL(`../config/${name}.json`, import.meta.url), 'utf8'));
   const other = mode === 'development' ? 'production' : 'development';
   return validateConfig(mode, read(mode), read(other).projectId);

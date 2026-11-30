@@ -12,10 +12,9 @@ const development = () => ({
 });
 
 test('local uses demo project and emulators only', () => assert.equal(loadConfig('local').emulators, true));
-test('development without its own project fails closed', () => assert.throws(() => loadConfig('development')));
-test('production and cloud deploys remain disabled by local-only workflow', () => {
-  assert.throws(() => loadConfig('production'), /مؤجلة بقرار المالك/);
-  assert.throws(() => loadConfig('development'), /مؤجلة بقرار المالك/);
+test('development is enabled only after its isolated Firebase services are provisioned', () => assert.equal(loadConfig('development').projectId,'laboon-development'));
+test('development-only workflow rejects production deploys', () => {
+  assert.throws(() => loadConfig('production'), /محظور في وضع التطوير فقط/);
 });
 test('reject unknown mode', () => assert.throws(() => validateConfig('test', development())));
 test('reject cross-environment mode', () => assert.throws(() => validateConfig('production', development())));
@@ -24,14 +23,18 @@ test('reject mismatched SDK project', () => { const c=development(); c.firebase.
 test('reject foreign auth domain and bucket', () => { for (const key of ['authDomain','storageBucket']) { const c=development(); c.firebase[key]='example-prod.appspot.com'; assert.throws(() => validateConfig('development',c)); } });
 test('reject local fallback to cloud', () => { const c=structuredClone(loadConfig('local')); c.emulators=false; assert.throws(() => validateConfig('local',c)); });
 test('valid independent development config accepted', () => assert.equal(validateConfig('development',development(),'example-prod').projectId,'example-dev'));
-test('official config uses the current live Firebase project and dev remains unconfigured', () => {
+test('official config targets production and the separate development project is independently configured', () => {
   const prod=JSON.parse(readFileSync('config/production.json','utf8'));
   const dev=JSON.parse(readFileSync('config/development.json','utf8'));
   assert.equal(validateConfig('production',prod,null).projectId,'laboon-3f859');
   assert.equal(dev.environment,'development');
-  assert.equal(dev.enabled,false);
-  assert.equal(dev.projectId,null);
-  assert.equal(dev.firebase,null);
+  assert.equal(dev.enabled,true);
+  assert.equal(dev.projectId,'laboon-development');
+  assert.equal(dev.firebase.projectId,'laboon-development');
+  assert.equal(dev.firebase.storageBucket,'laboon-development.firebasestorage.app');
+  assert.equal(dev.providers.google,true);
+  assert.ok(dev.appCheckSiteKey);
+  assert.equal(dev.accountsEnabled,false);
 });
 test('cloud accounts require App Check configuration',()=>{const c=development();c.accountsEnabled=true;c.appCheckSiteKey=null;assert.throws(()=>validateConfig('development',c),/App Check/);});
 test('available OAuth requires explicit account-linking policy confirmation',()=>{const c=development();c.accountsEnabled=true;c.providers={google:true,apple:false};assert.throws(()=>validateConfig('development',c),/الربط التلقائي/);});

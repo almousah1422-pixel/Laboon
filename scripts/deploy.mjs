@@ -28,6 +28,9 @@ run('--test', ['--experimental-test-isolation=none', 'tests/environment.test.mjs
 run('node_modules/typescript/bin/tsc', ['--noEmit', '-p', 'apps/web']);
 run('node_modules/typescript/bin/tsc', ['-p', 'functions']);
 run('scripts/build.mjs', [mode]);
-// URL-based images need no Storage bucket. This explicit flag skips only Storage.
-const services=process.argv.includes('--without-storage')?'hosting,firestore,functions':'hosting,firestore,storage,functions';
+// Keep deployments routed through this guard while allowing a narrow retry of a failed resource.
+const selected=process.argv.find(arg=>arg.startsWith('--only='))?.slice('--only='.length);
+const allowed=new Set(['hosting','firestore','storage','functions']);
+if(selected&&(!selected.split(',').length||selected.split(',').some(name=>!allowed.has(name))))throw Error('نطاق نشر غير صالح');
+const services=selected|| (process.argv.includes('--without-storage')?'hosting,firestore,functions':'hosting,firestore,storage,functions');
 run('node_modules/firebase-tools/lib/bin/firebase.js', ['deploy', '--project', config.projectId, '--only', services, '--non-interactive']);
