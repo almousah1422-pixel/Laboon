@@ -7,7 +7,7 @@
 - `npm run dev` و`npm run build`: يعملان على `demo-laboon-local` عبر المحاكيات أو بناء محلي آمن.
 - `npm test` و`npm run typecheck` و`npm run build`: فحوص محلية لا تتصل بمشروع Firebase الحي.
 - `dev:development` و`build:development` و`deploy:development`: تستهدف `laboon-development` فقط بعد تهيئته.
-- `deploy:production`: يتطلب الإعداد والاعتماد الصريح، ولا يعمل أثناء وضع `local-only`.
+- `deploy:production`: يتطلب الإعداد والاعتماد الصريح، ومحجوب حاليًا في وضع `development-only`.
 
 `config/workflow.json` مضبوط على `development-only`: يسمح ببيئة التطوير ويحجب Production. المشروع `laboon-3f859` هو Production الحالي ولا تستخدم بياناته للاختبار. تحقق من `git diff` قبل النشر؛ أمر `npm run deploy:development` ينشر إلى المشروع التجريبي المحدد فقط.
 
