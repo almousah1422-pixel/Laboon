@@ -18,7 +18,7 @@
 | الاسم | مشروع Firebase | رابط Hosting | الحالة |
 |---|---|---|---|
 | Production | `laboon-3f859` | `laboon-3f859.web.app` | المشروع الحالي، لم يتغير بسبب هذا الإعداد |
-| Development | `laboon-development` | [laboon-development.web.app](https://laboon-development.web.app) | Hosting وFunctions وقواعد Firestore/Storage منشورة؛ واجهة الحسابات مغلقة بانتظار اختبار OAuth |
+| Development | `laboon-development` | [laboon-development.web.app](https://laboon-development.web.app) | Hosting وFunctions وقواعد Firestore/Storage منشورة؛ واجهة الحسابات مفعّلة لاختبار OAuth |
 | Local | `demo-laboon-local` | `localhost` عبر Emulator Suite | مستقل ويستخدم المحاكيات |
 
 ## إنشاء مشروع التطوير
@@ -39,7 +39,7 @@
 
 تم نشر Hosting وFunctions وقواعد Firestore وStorage والفهارس إلى Development فقط، ويعيد [رابط التطوير](https://laboon-development.web.app) HTTP 200. تعمل الوظائف في `europe-west1`، وتزيل Artifact Registry صور الوظائف الأقدم من 30 يومًا. لم يتم أي نشر إلى `laboon-3f859`.
 
-تبقى واجهة الحسابات مغلقة في Development (`accountsEnabled: false`) حتى اختبار OAuth وربط البريد/كلمة المرور مع Google في المتصفح. القواعد نُشرت بعد نجاح الترجمة لدى Firebase؛ لم تعمل اختبارات Emulator للقواعد بسبب غياب Java. كما لم ينجح إنشاء تنبيه الميزانية، لذا يلزم مراقبة Billing يدويًا حتى ينجح إعداده.
+فُعّلت واجهة الحسابات في Development (`accountsEnabled: true`) بعد تهيئة App Check وGoogle. يتعامل مسار الربط مع تعارض البريد بطلب كلمة مرور الحساب القائم لإلحاق Google بمعرف الحساب نفسه؛ يجب اختبار هذا التدفق عمليًا عند استخدام النسخة. القواعد نُشرت بعد نجاح الترجمة لدى Firebase؛ لم تعمل اختبارات Emulator للقواعد بسبب غياب Java. كما لم ينجح إنشاء تنبيه الميزانية، لذا يلزم مراقبة Billing يدويًا حتى ينجح إعداده.
 
 ## GitHub والمستودع الخاص
 
@@ -72,7 +72,7 @@ GitHub Actions وFirebase قد يقدمان حصصًا مجانية، لكن ح�
 ## خطوات المالك لإكمال النشر الآلي والتحقق من الحسابات
 
 - مراجعة حماية فرعي `main` و`develop` في GitHub قبل تفعيل النشر الآلي.
-- اختبار Google sign-in وربط حساب بريد/كلمة مرور موجود بحساب Google ذي البريد نفسه في Development، ثم تفعيل `accountsEnabled` بعد نجاح الاختبار.
+- اختبار تسجيل الدخول بالبريد وGoogle، ثم اختبار إلحاق Google بحساب بريد/كلمة مرور قائم عبر تأكيد كلمة المرور عند تعارض البريد.
 - إعداد تنبيه ميزانية من وحدة Google Cloud Billing؛ المحاولة السابقة لم تنجح.
 - إعداد GitHub Environment واعتماد OIDC محدود الصلاحيات قبل تفعيل النشر التلقائي. النشر اليدوي إلى Development متاح حاليًا.
 - إعداد GitHub Environment واعتماد OIDC محدود الصلاحيات؛ لا ترسل كلمات مرور أو مفاتيح service account في المحادثة.

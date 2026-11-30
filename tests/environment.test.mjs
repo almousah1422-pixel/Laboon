@@ -34,9 +34,10 @@ test('official config targets production and the separate development project is
   assert.equal(dev.firebase.storageBucket,'laboon-development.firebasestorage.app');
   assert.equal(dev.providers.google,true);
   assert.ok(dev.appCheckSiteKey);
-  assert.equal(dev.accountsEnabled,false);
+  assert.equal(dev.accountsEnabled,true);
+  assert.equal(dev.explicitAccountLinkingConfirmed,true);
 });
 test('cloud accounts require App Check configuration',()=>{const c=development();c.accountsEnabled=true;c.appCheckSiteKey=null;assert.throws(()=>validateConfig('development',c),/App Check/);});
 test('available OAuth requires explicit account-linking policy confirmation',()=>{const c=development();c.accountsEnabled=true;c.providers={google:true,apple:false};assert.throws(()=>validateConfig('development',c),/الربط التلقائي/);});
-test('prepared Google configuration is allowed while cloud accounts remain unavailable',()=>{const c=development();c.providers={google:true,apple:false};assert.equal(validateConfig('development',c).accountsEnabled,false);});
+test('cloud accounts require App Check and an explicit safe Google-linking policy',()=>{const c=development();c.providers={google:true,apple:false};c.accountsEnabled=true;c.explicitAccountLinkingConfirmed=true;assert.equal(validateConfig('development',c).accountsEnabled,true);});
 test('reject unsafe project IDs and regions', () => { const c=development(); c.projectId=c.firebase.projectId='../unsafe'; assert.throws(()=>validateConfig('development',c)); const d=development(); d.functionsRegion='europe-west1\nUNSAFE=true'; assert.throws(()=>validateConfig('development',d)); });

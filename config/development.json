@@ -14,6 +14,6 @@
   "emulators": false,
   "providers": { "google": true, "apple": false },
   "appCheckSiteKey": "6Le_0zkuAAAAAHbHufSFxT29bMIYBZE8tqIphG50",
-  "accountsEnabled": false,
-  "explicitAccountLinkingConfirmed": false
+  "accountsEnabled": true,
+  "explicitAccountLinkingConfirmed": true
 }
