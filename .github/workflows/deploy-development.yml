@@ -1,5 +1,5 @@
 name: Deploy Development
-on:
+"on":
   push:
     branches: [develop]
   workflow_dispatch:
