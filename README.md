@@ -4,11 +4,11 @@
 
 ## البيئات
 
-- **Production:** مشروع Firebase الحالي `laboon-3f859` ورابطه [laboon-3f859.web.app](https://laboon-3f859.web.app).
-- **Development:** لم يُنشأ مشروع Firebase مستقل لها بعد. إعدادها مغلق افتراضيًا، ولا يمكن لأوامر التطوير أو النشر السحابي استخدامها حتى تُجهّز بياناتها المنفصلة.
+- **Production:** المشروع الجديد `laboon-prod-dmm-2026` يعرض [صفحة ترقبوا فقط](https://laboon-prod-dmm-2026.web.app)، مع الاحتفاظ بمصدر المنصة الكامل للإطلاق المعتمد مستقبلًا.
+- **Development:** التطبيق الكامل على المشروع المستقل `laboon-dev-dmm-2026` ورابطه [موقع التطوير](https://laboon-dev-dmm-2026.web.app).
 - **Local:** يستخدم محاكيات Firebase ومشروعًا وهميًا `demo-laboon-local`.
 
-إعداد البيئات وآلية GitHub موجودة في [دليل GitHub والبيئات](docs/github-and-environments.md). الالتزام المستقبلي للعمل على `develop` فقط موضح في [AGENTS.md](AGENTS.md). لا يُنشر `main` أو Production تلقائيًا.
+إعداد البيئات وآلية GitHub موجودة في [دليل GitHub والبيئات](docs/github-and-environments.md). الالتزام المستقبلي للعمل على `develop` فقط موضح في [AGENTS.md](AGENTS.md). النشر من `main` مقتصر على صفحة ترقبوا؛ الإطلاق الكامل يحتاج موافقة مستقلة. Firestore الجديد في الدمام، وStorage وFunctions في الدوحة.
 
 ## التشغيل المحلي
 
@@ -31,15 +31,16 @@ npm run try:local
 - `packages/design-system`: المكونات والهوية ومتغيرات التصميم.
 - `packages/games`: مصدر الألعاب المدمجة. السجل المركزي في `packages/core/game-registry/manifest.json`.
 - `functions/src`: منطق الخادم والتحقق والمعاملات.
-- `config`: إعدادات local وdevelopment وproduction. إعداد التطوير لا يحتوي على Firebase config حتى إنشاء مشروع مستقل.
+- `config`: إعدادات local وdevelopment وproduction المعتمدة؛ الإعدادات القديمة في archive للتوثيق فقط.
 - `scripts`: التشغيل والبناء وحواجز البيئات والنشر.
 
 ## أوامر البناء
 
 ```sh
 npm run build             # بناء محلي للمحاكيات
-npm run build:development # متاح بعد تجهيز مشروع التطوير المستقل
-npm run build:production  # مقيد بموافقة صريحة وإعداد سير العمل
+npm run build:development # المنصة الكاملة للتطوير الجديد
+npm run build:production  # فحص كامل المصدر بإعداد الإنتاج الجديد، دون نشر
+npm run build:coming-soon # صفحة الانتظار المستقلة
 ```
 
 لا تضع مفاتيح خدمة أو كلمات مرور أو بيانات عملاء في المستودع. إعداد Firebase Web الظاهر في المتصفح ليس بديلًا عن مفاتيح Admin؛ مفاتيح Admin تبقى خارج GitHub. راجع [دليل البيئات](docs/github-and-environments.md) قبل أي اتصال سحابي.

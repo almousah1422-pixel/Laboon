@@ -25,7 +25,7 @@ function Wait-LocalPort($port){
 try {
   Push-Location $projectRoot
   $workflow=Get-Content -LiteralPath (Join-Path $projectRoot 'config/workflow.json') -Raw | ConvertFrom-Json
-  if($workflow.mode -notin @('local-only','development-enabled','development-only')){throw 'Unsupported workflow mode.'}
+  if($workflow.mode -notin @('local-only','development-enabled','development-only','adopted-environments')){throw 'Unsupported workflow mode.'}
   $node=(Get-Command node -ErrorAction Stop).Source
   & $node scripts/check-local-config.mjs
   if($LASTEXITCODE -ne 0){throw 'Local environment check failed.'}
