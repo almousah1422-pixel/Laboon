@@ -1,6 +1,7 @@
 export interface EnvironmentConfig {
   environment: 'local' | 'development' | 'production';
   deploymentReady?: boolean;
+  preventIndexing?: boolean;
   projectId: string;
   firebase: { projectId: string; apiKey: string; authDomain: string; appId: string; storageBucket: string; messagingSenderId?: string };
   functionsRegion: string;

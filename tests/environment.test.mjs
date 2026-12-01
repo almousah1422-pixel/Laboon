@@ -13,8 +13,8 @@ const development = () => ({
 
 test('local uses demo project and emulators only', () => assert.equal(loadConfig('local').emulators, true));
 test('development build targets the new isolated project', () => assert.equal(loadConfig('development').projectId,'laboon-dev-dmm-2026'));
-test('development-only workflow rejects production deploys', () => {
-  assert.throws(() => loadConfig('production'), /محظور في وضع التطوير فقط/);
+test('protected production stays blocked during isolated production setup', () => {
+  assert.throws(() => loadConfig('production'), /الإنتاج الحالي محظور/);
 });
 test('reject unknown mode', () => assert.throws(() => validateConfig('test', development())));
 test('reject cross-environment mode', () => assert.throws(() => validateConfig('production', development())));

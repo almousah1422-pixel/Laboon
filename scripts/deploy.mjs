@@ -5,10 +5,10 @@ import { writeFileSync } from 'node:fs';
 import { loadConfig, root } from './environment.mjs';
 import { assertDeploymentReady, deploymentConfig } from './deployment-config.mjs';
 const mode = process.argv[2];
-if (!['development', 'production'].includes(mode)) throw Error('حدد بيئة نشر صريحة');
+if (!['development', 'production', 'production-next'].includes(mode)) throw Error('حدد بيئة نشر صريحة');
 const config = loadConfig(mode);
 assertDeploymentReady(config);
-if (mode === 'production') {
+if (mode === 'production' || mode === 'production-next') {
   const expected = `DEPLOY ${config.projectId}`;
   if (stdin.isTTY) {
     const prompt = createInterface({ input: stdin, output: stdout });
@@ -26,7 +26,7 @@ function run(file, args) {
 console.log(`الهدف المعتمد: ${mode} / ${config.projectId}`);
 writeFileSync(`${root}/functions/.env.${config.projectId}`, `LABOON_FUNCTIONS_REGION=${config.functionsRegion}\nLABOON_STORAGE_BUCKET=${config.firebase.storageBucket}\nLABOON_ENFORCE_APP_CHECK=${config.appCheckEnforcement!==false}\n`);
 run('scripts/game-registry.mjs', []);
-run('--test', ['--experimental-test-isolation=none', 'tests/environment.test.mjs', 'tests/design-system.test.mjs', 'tests/entitlement.test.mjs', 'tests/game-registry.test.mjs', 'tests/game-data-policy.test.mjs']);
+run('--test', ['--experimental-test-isolation=none', 'tests/environment.test.mjs', 'tests/design-system.test.mjs', 'tests/entitlement.test.mjs', 'tests/game-registry.test.mjs', 'tests/game-data-policy.test.mjs', 'tests/deployment-readiness.test.mjs', 'tests/production-candidate.test.mjs']);
 run('node_modules/typescript/bin/tsc', ['--noEmit', '-p', 'apps/web']);
 run('node_modules/typescript/bin/tsc', ['-p', 'functions']);
 run('scripts/build.mjs', [mode]);

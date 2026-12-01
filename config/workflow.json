@@ -1,1 +1,4 @@
-{"mode":"development-only"}
+{
+  "mode": "isolated-production-setup",
+  "productionCandidateProjectId": "laboon-prod-dmm-2026"
+}

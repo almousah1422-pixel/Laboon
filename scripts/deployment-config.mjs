@@ -7,5 +7,9 @@ export function deploymentConfig(config){
   for(const rewrite of value.hosting?.rewrites||[]){
     if(rewrite.function && typeof rewrite.function==='object')rewrite.function.region=config.functionsRegion;
   }
+  if(config.preventIndexing){
+    value.hosting.headers??=[];
+    value.hosting.headers.push({source:'**',headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]});
+  }
   return value;
 }

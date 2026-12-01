@@ -1,7 +1,7 @@
 {
   "environment": "production",
-  "enabled": false,
-  "deploymentReady": false,
+  "enabled": true,
+  "deploymentReady": true,
   "projectId": "laboon-prod-dmm-2026",
   "firebase": {
     "apiKey": "AIzaSyDtrzXqRkVxddE-Vbna9r-SP6_iYAay0R4",
@@ -11,14 +11,15 @@
     "messagingSenderId": "170416464230",
     "appId": "1:170416464230:web:62c4f8e23a42752260a8a7"
   },
-  "functionsRegion": "me-central2",
+  "functionsRegion": "me-central1",
   "emulators": false,
   "providers": {
     "google": true,
     "apple": false
   },
   "appCheckSiteKey": "6Lc4sTsuAAAAAF8j6Allk_hAOPzgcJOn3uGFZrNJ",
-  "accountsEnabled": false,
+  "accountsEnabled": true,
   "explicitAccountLinkingConfirmed": true,
-  "appCheckEnforcement": true
+  "appCheckEnforcement": true,
+  "preventIndexing": true
 }

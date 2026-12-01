@@ -29,7 +29,9 @@
     "deploy:production": "node scripts/deploy.mjs production",
     "test:admin": "node --test --experimental-test-isolation=none tests/emulator/admin-accounts.test.mjs tests/emulator/site-content.test.mjs tests/emulator/admin-codes.test.mjs tests/emulator/admin-only.test.mjs",
     "try:local": "pwsh -NoProfile -File scripts/start-local.ps1",
-    "local:admin": "node scripts/local-admin.mjs"
+    "local:admin": "node scripts/local-admin.mjs",
+    "build:production-next": "node scripts/build.mjs production-next",
+    "deploy:production-next": "node scripts/deploy.mjs production-next"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
