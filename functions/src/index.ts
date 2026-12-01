@@ -1,5 +1,5 @@
 import { onCall, HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
-import { defineString } from 'firebase-functions/params';
+import { defineString, defineBoolean } from 'firebase-functions/params';
 import { startSession, readAccount, endSession } from './session-service';
 import { getMyAccess as readAccess, setAdminRole as writeAdminRole } from './permission-service';
 import {previewActivationCode as previewCode,redeemActivationCode as redeemCode,listMySubscriptions as readSubscriptions} from './subscription-service';
@@ -16,7 +16,8 @@ import {onRequest} from 'firebase-functions/v2/https';
 import * as secretHitler from './secret-hitler/service';
 const region=defineString('LABOON_FUNCTIONS_REGION',{default:'europe-west1'});
 const local=process.env.FUNCTIONS_EMULATOR==='true' && process.env.GCLOUD_PROJECT==='demo-laboon-local' && process.env.FIRESTORE_EMULATOR_HOST==='127.0.0.1:8080' && process.env.FIREBASE_AUTH_EMULATOR_HOST==='127.0.0.1:9099';
-const options={region,enforceAppCheck:!local,maxInstances:5};
+const enforceAppCheck=defineBoolean('LABOON_ENFORCE_APP_CHECK',{default:true});
+const options={region,enforceAppCheck:local?false:enforceAppCheck,maxInstances:5};
 function identity(request: CallableRequest) {
   if (!request.auth || request.auth.token.firebase?.sign_in_provider==='anonymous') throw new HttpsError('unauthenticated','سجّل الدخول أولًا.');
   return request.auth.uid;

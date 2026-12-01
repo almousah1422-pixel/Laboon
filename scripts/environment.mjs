@@ -12,6 +12,7 @@ export function validateConfig(mode, config, otherProjectId) {
   if (mode !== 'local' && config.projectId === otherProjectId) throw Error('يجب فصل مشروعي التجريبي والإنتاج');
   for (const key of ['apiKey', 'authDomain', 'appId', 'storageBucket']) if (!config.firebase[key]) throw Error(`إعداد Firebase ناقص: ${key}`);
   if (!config.functionsRegion || !/^[a-z]+-[a-z]+[0-9]$/.test(config.functionsRegion)) throw Error('حدد منطقة Cloud Functions صالحة');
+  if (config.appCheckEnforcement === false && mode !== 'development') throw Error('مراقبة App Check دون فرض مسموحة للتطوير فقط');
   if (mode !== 'local' && config.accountsEnabled && !config.appCheckSiteKey) throw Error('جهّز App Check قبل إتاحة الحسابات السحابية');
   if (config.accountsEnabled && (config.providers?.google || config.providers?.apple) && !config.explicitAccountLinkingConfirmed) throw Error('تحقق من سياسة منع الربط التلقائي بالبريد قبل إتاحة مزودي OAuth');
   if (mode !== 'local' && config.firebase.authDomain !== `${config.projectId}.firebaseapp.com`) throw Error('استخدم نطاق Firebase الافتراضي المطابق للمشروع في مرحلة التأسيس');

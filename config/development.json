@@ -1,19 +1,24 @@
 {
   "environment": "development",
   "enabled": true,
-  "projectId": "laboon-development",
+  "deploymentReady": true,
+  "projectId": "laboon-dev-dmm-2026",
   "firebase": {
-    "apiKey": "AIzaSyA3bMv3QIwlQ6ZkNpHU4tJ4p7TmvEVCsKc",
-    "authDomain": "laboon-development.firebaseapp.com",
-    "projectId": "laboon-development",
-    "storageBucket": "laboon-development.firebasestorage.app",
-    "messagingSenderId": "660649479633",
-    "appId": "1:660649479633:web:f456df709acfffa14124f0"
+    "apiKey": "AIzaSyDFon_7x7fm3vbXQFGd11PxN1m1nIMkqiI",
+    "authDomain": "laboon-dev-dmm-2026.firebaseapp.com",
+    "projectId": "laboon-dev-dmm-2026",
+    "storageBucket": "laboon-dev-dmm-2026.firebasestorage.app",
+    "messagingSenderId": "877470340233",
+    "appId": "1:877470340233:web:26951099c49fc293d52258"
   },
-  "functionsRegion": "europe-west1",
+  "functionsRegion": "me-central1",
   "emulators": false,
-  "providers": { "google": true, "apple": false },
-  "appCheckSiteKey": "6Le_0zkuAAAAAHbHufSFxT29bMIYBZE8tqIphG50",
+  "providers": {
+    "google": true,
+    "apple": false
+  },
+  "appCheckSiteKey": "6LdnmTsuAAAAAJh0BqVBPJCrP_q_zxQkjSXyt0Sw",
   "accountsEnabled": true,
-  "explicitAccountLinkingConfirmed": true
+  "explicitAccountLinkingConfirmed": true,
+  "appCheckEnforcement": false
 }

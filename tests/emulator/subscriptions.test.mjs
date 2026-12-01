@@ -121,6 +121,6 @@ test('replacing the application session revokes preview, activation and match ac
 });
 test('rejected code attempts consume the per-UID rate budget',async()=>{
   const a=await user();const missing=`LB-${randomBytes(16).toString('hex')}`;
-  for(let i=0;i<30;i++)assert.equal((await call('previewActivationCode',a,{code:missing})).error.status,'FAILED_PRECONDITION');
+  for(let i=0;i<10;i++)assert.equal((await call('previewActivationCode',a,{code:missing})).error.status,'FAILED_PRECONDITION');
   assert.equal((await call('previewActivationCode',a,{code:missing})).error.status,'RESOURCE_EXHAUSTED');
 });

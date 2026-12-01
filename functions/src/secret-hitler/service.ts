@@ -5,6 +5,7 @@ import { getFirestore } from "firebase-admin/firestore";
 import type { DocumentReference, Transaction } from "firebase-admin/firestore";
 import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
+import { defineString, defineBoolean } from "firebase-functions/params";
 import { logger } from "firebase-functions";
 import { z } from "zod";
 import { addSeat, check, close, decide, GameError, newGame, personal } from "./engine.js";
@@ -17,10 +18,11 @@ import { validatePlayerSessionInTransaction } from "../session-service";
 
 if (!getApps().some(app => app.name === "[DEFAULT]")) initializeApp();
 const db = getFirestore();
-const region = "europe-west1";
+const region = defineString("LABOON_FUNCTIONS_REGION", { default: "europe-west1" });
 // Callable endpoints must be reachable at the Cloud Run layer; Firebase Auth
 // and App Check are still enforced by the callable runtime and our handlers.
-const options = { region, enforceAppCheck: process.env.FUNCTIONS_EMULATOR !== "true", maxInstances: 15, invoker: "public" as const };
+const enforceAppCheck = defineBoolean("LABOON_ENFORCE_APP_CHECK", { default: true });
+const options = { region, enforceAppCheck: process.env.FUNCTIONS_EMULATOR === "true" ? false : enforceAppCheck, maxInstances: 15, invoker: "public" as const };
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const codeSchema = z.string().regex(/^[A-HJ-NP-Z2-9]{6}$/);
 const deviceSchema = z.string().regex(/^[0-9a-f]{64}$/);

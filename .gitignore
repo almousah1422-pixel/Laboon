@@ -21,3 +21,5 @@ firebase-adminsdk*.json
 .local/
 tmp/
 apps/web/public/secret-hitler/
+
+/firebase.deploy.generated.json

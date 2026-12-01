@@ -12,7 +12,7 @@ const development = () => ({
 });
 
 test('local uses demo project and emulators only', () => assert.equal(loadConfig('local').emulators, true));
-test('development is enabled only after its isolated Firebase services are provisioned', () => assert.equal(loadConfig('development').projectId,'laboon-development'));
+test('development build targets the new isolated project', () => assert.equal(loadConfig('development').projectId,'laboon-dev-dmm-2026'));
 test('development-only workflow rejects production deploys', () => {
   assert.throws(() => loadConfig('production'), /محظور في وضع التطوير فقط/);
 });
@@ -29,9 +29,9 @@ test('official config targets production and the separate development project is
   assert.equal(validateConfig('production',prod,null).projectId,'laboon-3f859');
   assert.equal(dev.environment,'development');
   assert.equal(dev.enabled,true);
-  assert.equal(dev.projectId,'laboon-development');
-  assert.equal(dev.firebase.projectId,'laboon-development');
-  assert.equal(dev.firebase.storageBucket,'laboon-development.firebasestorage.app');
+  assert.equal(dev.projectId,'laboon-dev-dmm-2026');
+  assert.equal(dev.firebase.projectId,'laboon-dev-dmm-2026');
+  assert.equal(dev.firebase.storageBucket,'laboon-dev-dmm-2026.firebasestorage.app');
   assert.equal(dev.providers.google,true);
   assert.ok(dev.appCheckSiteKey);
   assert.equal(dev.accountsEnabled,true);
@@ -41,3 +41,8 @@ test('cloud accounts require App Check configuration',()=>{const c=development()
 test('available OAuth requires explicit account-linking policy confirmation',()=>{const c=development();c.accountsEnabled=true;c.providers={google:true,apple:false};assert.throws(()=>validateConfig('development',c),/الربط التلقائي/);});
 test('cloud accounts require App Check and an explicit safe Google-linking policy',()=>{const c=development();c.providers={google:true,apple:false};c.accountsEnabled=true;c.explicitAccountLinkingConfirmed=true;assert.equal(validateConfig('development',c).accountsEnabled,true);});
 test('reject unsafe project IDs and regions', () => { const c=development(); c.projectId=c.firebase.projectId='../unsafe'; assert.throws(()=>validateConfig('development',c)); const d=development(); d.functionsRegion='europe-west1\nUNSAFE=true'; assert.throws(()=>validateConfig('development',d)); });
+
+test('App Check monitoring is allowed for development and rejected for production',()=>{
+ const config=development();config.appCheckEnforcement=false;assert.equal(validateConfig('development',config).appCheckEnforcement,false);
+ const prod={...config,environment:'production'};assert.throws(()=>validateConfig('production',prod),/App Check/);
+});
