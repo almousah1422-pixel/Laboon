@@ -1,0 +1,19 @@
+{
+  "environment": "production",
+  "enabled": true,
+  "projectId": "laboon-3f859",
+  "firebase": {
+    "apiKey": "AIzaSyAWJQoMPDwmzJAKz1B-x2z6iakdB2JLNUY",
+    "authDomain": "laboon-3f859.firebaseapp.com",
+    "projectId": "laboon-3f859",
+    "storageBucket": "laboon-3f859.firebasestorage.app",
+    "messagingSenderId": "650766260740",
+    "appId": "1:650766260740:web:6bb870015415c8e539b351"
+  },
+  "functionsRegion": "europe-west1",
+  "emulators": false,
+  "providers": { "google": true, "apple": false },
+  "appCheckSiteKey": "6LdAzQEuAAAAAEqMQRLT7IN8bep6rWmyxlKa_moE",
+  "accountsEnabled": true,
+  "explicitAccountLinkingConfirmed": true
+}

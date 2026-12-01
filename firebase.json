@@ -17,63 +17,14 @@
     "rules": "storage.rules"
   },
   "hosting": {
-    "public": "apps/web/dist",
+    "target": "web",
+    "public": "apps/coming-soon/dist",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
     "rewrites": [
-      {
-        "source": "/robots.txt",
-        "function": {
-          "functionId": "seoRobots",
-          "region": "europe-west1"
-        }
-      },
-      {
-        "source": "/sitemap.xml",
-        "function": {
-          "functionId": "seoSitemap",
-          "region": "europe-west1"
-        }
-      },
-      {
-        "source": "/admin",
-        "destination": "/noindex.html"
-      },
-      {
-        "source": "/admin/**",
-        "destination": "/noindex.html"
-      },
-      {
-        "source": "/account",
-        "destination": "/noindex.html"
-      },
-      {
-        "source": "/account/**",
-        "destination": "/noindex.html"
-      },
-      {
-        "source": "/auth",
-        "destination": "/noindex.html"
-      },
-      {
-        "source": "/activate",
-        "destination": "/noindex.html"
-      },
-      {
-        "source": "/my-games",
-        "destination": "/noindex.html"
-      },
-      {
-        "source": "/sessions/**",
-        "destination": "/noindex.html"
-      },
-      {
-        "source": "/play/**",
-        "destination": "/noindex.html"
-      },
       {
         "source": "**",
         "destination": "/index.html"
@@ -84,17 +35,24 @@
         "source": "**",
         "headers": [
           {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          },
+          {
             "key": "X-Content-Type-Options",
             "value": "nosniff"
           },
           {
             "key": "Referrer-Policy",
-            "value": "strict-origin-when-cross-origin"
+            "value": "no-referrer"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'"
           }
         ]
       }
-    ],
-    "target": "web"
+    ]
   },
   "emulators": {
     "auth": {

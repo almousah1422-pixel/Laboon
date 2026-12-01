@@ -1,0 +1,80 @@
+{
+  "public": "apps/web/dist",
+  "ignore": [
+    "firebase.json",
+    "**/.*",
+    "**/node_modules/**"
+  ],
+  "rewrites": [
+    {
+      "source": "/robots.txt",
+      "function": {
+        "functionId": "seoRobots",
+        "region": "europe-west1"
+      }
+    },
+    {
+      "source": "/sitemap.xml",
+      "function": {
+        "functionId": "seoSitemap",
+        "region": "europe-west1"
+      }
+    },
+    {
+      "source": "/admin",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "/admin/**",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "/account/**",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "/auth",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "/activate",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "/my-games",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "/sessions/**",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "/play/**",
+      "destination": "/noindex.html"
+    },
+    {
+      "source": "**",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "**",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "target": "web"
+}

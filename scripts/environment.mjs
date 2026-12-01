@@ -19,18 +19,11 @@ export function validateConfig(mode, config, otherProjectId) {
   if (mode !== 'local' && ![`${config.projectId}.appspot.com`, `${config.projectId}.firebasestorage.app`].includes(config.firebase.storageBucket)) throw Error('حاوية Storage لا تطابق المشروع');
   return config;
 }
-export function validateCandidateConfig(config,workflow,currentProjectId,developmentProjectId){
-  if(workflow.mode!=='isolated-production-setup'||!workflow.productionCandidateProjectId||config.projectId!==workflow.productionCandidateProjectId)throw Error('الإنتاج المرشح غير معتمد في إعداد سير العمل.');
-  if(config.projectId===currentProjectId||config.projectId===developmentProjectId)throw Error('الإنتاج المرشح يجب أن يكون مستقلًا عن المشروع الحالي والتطوير.');
-  return validateConfig('production',config,developmentProjectId);
-}
 export function loadConfig(mode) {
-  if(!['local','development','production','production-next'].includes(mode))throw Error('بيئة غير معروفة');
-  const workflow=JSON.parse(readFileSync(new URL('../config/workflow.json',import.meta.url),'utf8'));
-  if(workflow.mode==='local-only'&&mode!=='local')throw Error('وضع التجربة المحلية مفعّل. البناء والتشغيل والنشر السحابي مؤجلة بقرار المالك.');
-  if(['development-only','isolated-production-setup'].includes(workflow.mode)&&mode==='production')throw Error('النشر إلى الإنتاج الحالي محظور خلال تهيئة بيئة مستقلة.');
-  const read = name => JSON.parse(readFileSync(new URL(`../config/${name}.json`, import.meta.url), 'utf8'));
-  if(mode==='production-next')return validateCandidateConfig(read(mode),workflow,read('production').projectId,read('development').projectId);
-  const other = mode === 'development' ? 'production' : 'development';
-  return validateConfig(mode, read(mode), read(other).projectId);
+  if (!['local','development','production'].includes(mode)) throw Error('بيئة غير معروفة أو متقاعدة');
+  const read = name => JSON.parse(readFileSync(new URL('../config/'+name+'.json',import.meta.url),'utf8'));
+  const config=read(mode);
+  const expected={local:'demo-laboon-local',development:'laboon-dev-dmm-2026',production:'laboon-prod-dmm-2026'};
+  if(config.projectId!==expected[mode])throw Error('معرف المشروع غير معتمد للنشر');
+  return validateConfig(mode,config,read(mode==='development'?'production':'development').projectId);
 }

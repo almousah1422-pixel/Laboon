@@ -1,4 +1,5 @@
 {
-  "mode": "isolated-production-setup",
-  "productionCandidateProjectId": "laboon-prod-dmm-2026"
+  "mode": "adopted-environments",
+  "productionHosting": "coming-soon-only",
+  "fullProductionLaunchApproved": false
 }

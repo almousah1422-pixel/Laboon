@@ -1,41 +1,34 @@
-name: Deploy Production
-
+name: Deploy Production Coming Soon
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      approval:
-        description: Type DEPLOY laboon-3f859 to confirm this production release
-        required: true
-        type: string
-
 permissions:
   contents: read
-
 concurrency:
   group: firebase-production
   cancel-in-progress: false
-
 jobs:
   deploy:
-    if: ${{ github.ref == 'refs/heads/main' && inputs.approval == 'DEPLOY laboon-3f859' }}
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm test
       - run: npm run typecheck
-      - uses: google-github-actions/auth@v2
+      - run: npm run build:production
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          project_id: laboon-prod-dmm-2026
+          workload_identity_provider: projects/170416464230/locations/global/workloadIdentityPools/laboon-github/providers/github
+          service_account: laboon-github-hosting@laboon-prod-dmm-2026.iam.gserviceaccount.com
       - run: npm run deploy:production
-        env:
-          LABOON_PRODUCTION_APPROVAL: ${{ inputs.approval }}

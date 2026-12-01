@@ -4,6 +4,7 @@ export function assertDeploymentReady(config){
 }
 export function deploymentConfig(config){
   const value=JSON.parse(readFileSync(new URL('../firebase.json',import.meta.url),'utf8'));
+  if(config.environment !== 'production')value.hosting=JSON.parse(readFileSync(new URL('../config/hosting-full.json',import.meta.url),'utf8'));
   for(const rewrite of value.hosting?.rewrites||[]){
     if(rewrite.function && typeof rewrite.function==='object')rewrite.function.region=config.functionsRegion;
   }

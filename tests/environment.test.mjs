@@ -13,8 +13,8 @@ const development = () => ({
 
 test('local uses demo project and emulators only', () => assert.equal(loadConfig('local').emulators, true));
 test('development build targets the new isolated project', () => assert.equal(loadConfig('development').projectId,'laboon-dev-dmm-2026'));
-test('protected production stays blocked during isolated production setup', () => {
-  assert.throws(() => loadConfig('production'), /الإنتاج الحالي محظور/);
+test('production selects the adopted new project', () => {
+  assert.equal(loadConfig('production').projectId,'laboon-prod-dmm-2026');
 });
 test('reject unknown mode', () => assert.throws(() => validateConfig('test', development())));
 test('reject cross-environment mode', () => assert.throws(() => validateConfig('production', development())));
@@ -26,7 +26,7 @@ test('valid independent development config accepted', () => assert.equal(validat
 test('official config targets production and the separate development project is independently configured', () => {
   const prod=JSON.parse(readFileSync('config/production.json','utf8'));
   const dev=JSON.parse(readFileSync('config/development.json','utf8'));
-  assert.equal(validateConfig('production',prod,null).projectId,'laboon-3f859');
+  assert.equal(validateConfig('production',prod,null).projectId,'laboon-prod-dmm-2026');
   assert.equal(dev.environment,'development');
   assert.equal(dev.enabled,true);
   assert.equal(dev.projectId,'laboon-dev-dmm-2026');

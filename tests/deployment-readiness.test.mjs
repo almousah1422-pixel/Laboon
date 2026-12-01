@@ -15,9 +15,9 @@ test('SEO rewrites follow the selected region without changing the legacy Fireba
   assert.equal(readFileSync('firebase.json','utf8'),before);
 });
 test('new development identity is isolated and legacy settings remain available',()=>{
-  const current=read('development'),legacy=read('development-legacy'),production=read('production');
+  const current=read('development'),legacy=read('archive/development-legacy'),production=read('production');
   assert.equal(current.deploymentReady,true);assert.equal(current.accountsEnabled,true);assert.equal(current.functionsRegion,'me-central1');
   assert.equal(legacy.projectId,'laboon-development');assert.notEqual(current.projectId,legacy.projectId);assert.notEqual(current.projectId,production.projectId);
   const aliases=JSON.parse(readFileSync('.firebaserc','utf8'));
-  assert.equal(aliases.projects.development,current.projectId);assert.equal(aliases.projects['development-legacy'],legacy.projectId);
+  assert.equal(aliases.projects.development,current.projectId);assert.equal(aliases.projects['development-legacy'],undefined);
 });

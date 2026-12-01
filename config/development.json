@@ -20,5 +20,6 @@
   "appCheckSiteKey": "6LdnmTsuAAAAAJh0BqVBPJCrP_q_zxQkjSXyt0Sw",
   "accountsEnabled": true,
   "explicitAccountLinkingConfirmed": true,
-  "appCheckEnforcement": true
+  "appCheckEnforcement": true,
+  "preventIndexing": true
 }
