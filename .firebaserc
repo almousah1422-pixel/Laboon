@@ -2,7 +2,8 @@
   "projects": {
     "production": "laboon-3f859",
     "development": "laboon-dev-dmm-2026",
-    "development-legacy": "laboon-development"
+    "development-legacy": "laboon-development",
+    "production-next": "laboon-prod-dmm-2026"
   },
   "targets": {
     "laboon-3f859": {
@@ -23,6 +24,13 @@
       "hosting": {
         "web": [
           "laboon-dev-dmm-2026"
+        ]
+      }
+    },
+    "laboon-prod-dmm-2026": {
+      "hosting": {
+        "web": [
+          "laboon-prod-dmm-2026"
         ]
       }
     }
