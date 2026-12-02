@@ -1,0 +1,2 @@
+# Preserve supplied identity files byte-for-byte, including SVG line endings.
+apps/web/public/brand/2026/** -text
