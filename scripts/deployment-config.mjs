@@ -30,5 +30,12 @@ export function deploymentConfig(config){
     value.hosting.headers??=[];
     value.hosting.headers.push({source:'**',headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]});
   }
+  if(config.environment==='development'){
+    // Includes old compatibility entry URLs and game files. New navigations
+    // always consult Hosting; sensitive data is never handled by the worker.
+    value.hosting.headers??=[];
+    value.hosting.headers.push({source:'**',headers:[{key:'Cache-Control',value:'no-store'}]});
+    value.hosting.headers.push({source:'/sw.js',headers:[{key:'Service-Worker-Allowed',value:'/'}]});
+  }
   return value;
 }

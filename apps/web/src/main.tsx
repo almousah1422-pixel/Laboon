@@ -9,8 +9,11 @@ import '../../../packages/design-system/components.css';
 import './styles/global.css';
 import './styles/site-brand.css';
 import './styles/platform-chrome.css';
+import './styles/pwa.css';
+import {registerPwa} from './pwa/register';
 import {primeSiteVisuals} from './styles/site-visual-cache';
 primeSiteVisuals(location.pathname);
+registerPwa();
 
 try {
   for (let index = localStorage.length - 1; index >= 0; index--) {
