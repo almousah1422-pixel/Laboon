@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_04_Icons_الأيقونات" data-name="04 Icons | الأيقونات" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 96">
+  <defs>
+    <symbol id="Icon_-_compete_-_Ivory" data-name="Icon - compete - Ivory" viewBox="0 0 96 96">
+      <g>
+        <rect id="Icon_frame_96_invisible_" data-name="Icon frame 96 (invisible)" width="96" height="96" style="fill: none;"/>
+        <rect x="36" y="46" width="24" height="38" style="fill: none; stroke: #f3ede1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"/>
+        <rect x="12" y="60" width="24" height="24" style="fill: none; stroke: #f3ede1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"/>
+        <rect x="60" y="68" width="24" height="16" style="fill: none; stroke: #f3ede1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"/>
+        <polygon points="48 16 58 26 48 36 38 26 48 16" style="fill: #d9f36a;"/>
+      </g>
+    </symbol>
+  </defs>
+  <g id="ASSET_Icon_-_compete_Ivory" data-name="ASSET Icon - compete_Ivory">
+    <use id="Icon_-_compete_-_Ivory-2" data-name="Icon - compete - Ivory" width="96" height="96" xlink:href="#Icon_-_compete_-_Ivory"/>
+  </g>
+</svg>

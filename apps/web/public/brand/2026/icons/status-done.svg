@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 96">
+  <defs>
+    <symbol id="Status_-_done" data-name="Status - done" viewBox="0 0 96 96">
+      <g>
+        <circle cx="48" cy="48" r="48" style="fill: #d9f36a;"/>
+        <polyline points="29 49 43 63 68 35" style="fill: none; stroke: #123b3a; stroke-linecap: round; stroke-linejoin: round; stroke-width: 8px;"/>
+      </g>
+    </symbol>
+    <clipPath id="clippath">
+      <rect x="136" width="480" height="40" style="fill: none;"/>
+    </clipPath>
+  </defs>
+  <g id="_02_Shapes_Patterns_الأشكال_والزخارف" data-name="02 Shapes &amp;amp; Patterns | الأشكال والزخارف">
+    <g id="ASSET_Pattern_-_Sadu_Band" data-name="ASSET Pattern - Sadu Band">
+      <g id="Pattern:_Sadu_Band" data-name="Pattern: Sadu Band">
+        <g style="clip-path: url(#clippath);">
+          <polygon points="88 0 136 0 112 20 88 0" style="fill: #d9c39a;"/>
+          <polygon points="88 40 136 40 112 20 88 40" style="fill: #d9c39a;"/>
+          <rect x="83.47" y="15.47" width="9.05" height="9.05" transform="translate(11.63 68.08) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="_04_Icons_الأيقونات" data-name="04 Icons | الأيقونات">
+    <g id="ASSET_Status_-_done" data-name="ASSET Status - done">
+      <use id="Status_-_done-2" data-name="Status - done" width="96" height="96" xlink:href="#Status_-_done"/>
+    </g>
+  </g>
+</svg>

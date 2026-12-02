@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_03_Logos_الشعارات" data-name="03 Logos | الشعارات" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300">
+  <defs>
+    <symbol id="Logo_-_Compact_Die_-_Mono_Teal" data-name="Logo - Compact Die - Mono Teal" viewBox="0 0 559 559">
+      <g id="Die">
+        <path d="M120.19,0h315.83l122.98,122.98v315.84c0,74.51-45.67,120.18-120.18,120.18H120.19c-74.52,0-120.19-45.67-120.19-120.18V120.19C0,45.67,45.67,0,120.19,0ZM165,122.5l-53,53,53,53,53-53L165,122.5ZM277,234.5l-53,53,53,53,53-53L277,234.5ZM389,346.5l-53,53,53,53,53-53L389,346.5Z" style="fill: #123b3a; fill-rule: evenodd;"/>
+      </g>
+    </symbol>
+  </defs>
+  <g id="ASSET_Logo_-_CompactDie_MonoTeal" data-name="ASSET Logo - CompactDie_MonoTeal">
+    <use id="Logo_-_Compact_Die_-_Mono_Teal-2" data-name="Logo - Compact Die - Mono Teal" width="559" height="559" transform="scale(.54)" xlink:href="#Logo_-_Compact_Die_-_Mono_Teal"/>
+  </g>
+</svg>

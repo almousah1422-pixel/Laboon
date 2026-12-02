@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_02_Shapes_Patterns_الأشكال_والزخارف" data-name="02 Shapes &amp;amp; Patterns | الأشكال والزخارف" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 40">
+  <defs>
+    <clipPath id="clippath">
+      <rect x="-540" width="480" height="40" style="fill: none;"/>
+    </clipPath>
+    <clipPath id="clippath-1">
+      <rect width="480" height="40" style="fill: none;"/>
+    </clipPath>
+  </defs>
+  <g id="ASSET_Pattern_-_Sadu_Band" data-name="ASSET Pattern - Sadu Band">
+    <g id="Pattern:_Sadu_Band" data-name="Pattern: Sadu Band">
+      <g style="clip-path: url(#clippath);">
+        <polygon points="-12 0 36 0 12 20 -12 0" style="fill: #d9c39a;"/>
+        <polygon points="-12 40 36 40 12 20 -12 40" style="fill: #d9c39a;"/>
+      </g>
+    </g>
+  </g>
+  <g id="ASSET_Pattern_-_Sadu_Band_Teal" data-name="ASSET Pattern - Sadu Band Teal">
+    <g id="Pattern:_Sadu_Band-2" data-name="Pattern: Sadu Band">
+      <g style="clip-path: url(#clippath-1);">
+        <polygon points="0 0 48 0 24 20 0 0" style="fill: #123b3a;"/>
+        <polygon points="0 40 48 40 24 20 0 40" style="fill: #123b3a;"/>
+        <rect x="-4.53" y="15.47" width="9.05" height="9.05" transform="translate(-14.14 5.86) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="48 0 96 0 72 20 48 0" style="fill: #123b3a;"/>
+        <polygon points="48 40 96 40 72 20 48 40" style="fill: #123b3a;"/>
+        <rect x="43.47" y="15.47" width="9.05" height="9.05" transform="translate(-.08 39.8) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="96 0 144 0 120 20 96 0" style="fill: #123b3a;"/>
+        <polygon points="96 40 144 40 120 20 96 40" style="fill: #123b3a;"/>
+        <rect x="91.47" y="15.47" width="9.05" height="9.05" transform="translate(13.98 73.74) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="144 0 192 0 168 20 144 0" style="fill: #123b3a;"/>
+        <polygon points="144 40 192 40 168 20 144 40" style="fill: #123b3a;"/>
+        <rect x="139.47" y="15.47" width="9.05" height="9.05" transform="translate(28.03 107.68) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="192 0 240 0 216 20 192 0" style="fill: #123b3a;"/>
+        <polygon points="192 40 240 40 216 20 192 40" style="fill: #123b3a;"/>
+        <rect x="187.47" y="15.47" width="9.05" height="9.05" transform="translate(42.09 141.62) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="240 0 288 0 264 20 240 0" style="fill: #123b3a;"/>
+        <polygon points="240 40 288 40 264 20 240 40" style="fill: #123b3a;"/>
+        <rect x="235.47" y="15.47" width="9.05" height="9.05" transform="translate(56.15 175.56) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="288 0 336 0 312 20 288 0" style="fill: #123b3a;"/>
+        <polygon points="288 40 336 40 312 20 288 40" style="fill: #123b3a;"/>
+        <rect x="283.47" y="15.47" width="9.05" height="9.05" transform="translate(70.21 209.5) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="336 0 384 0 360 20 336 0" style="fill: #123b3a;"/>
+        <polygon points="336 40 384 40 360 20 336 40" style="fill: #123b3a;"/>
+        <rect x="331.47" y="15.47" width="9.05" height="9.05" transform="translate(84.27 243.45) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="384 0 432 0 408 20 384 0" style="fill: #123b3a;"/>
+        <polygon points="384 40 432 40 408 20 384 40" style="fill: #123b3a;"/>
+        <rect x="379.47" y="15.47" width="9.05" height="9.05" transform="translate(98.33 277.39) rotate(-45)" style="fill: #d9f36a;"/>
+        <polygon points="432 0 480 0 456 20 432 0" style="fill: #123b3a;"/>
+        <polygon points="432 40 480 40 456 20 432 40" style="fill: #123b3a;"/>
+        <rect x="427.47" y="15.47" width="9.05" height="9.05" transform="translate(112.39 311.33) rotate(-45)" style="fill: #d9f36a;"/>
+        <rect x="475.47" y="15.47" width="9.05" height="9.05" transform="translate(126.45 345.27) rotate(-45)" style="fill: #d9f36a;"/>
+      </g>
+    </g>
+  </g>
+</svg>

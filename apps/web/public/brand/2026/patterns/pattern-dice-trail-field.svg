@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_02_Shapes_Patterns_الأشكال_والزخارف" data-name="02 Shapes &amp;amp; Patterns | الأشكال والزخارف" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="clippath">
+      <rect x="-460" width="400" height="400" style="fill: none;"/>
+    </clipPath>
+    <clipPath id="clippath-1">
+      <rect width="400" height="400" style="fill: none;"/>
+    </clipPath>
+  </defs>
+  <g id="ASSET_Pattern_-_Diamond_Lattice" data-name="ASSET Pattern - Diamond Lattice">
+    <g id="Pattern:_Diamond_Lattice" data-name="Pattern: Diamond Lattice">
+      <g style="clip-path: url(#clippath);">
+        <rect x="-2.83" y="17.17" width="5.66" height="5.66" transform="translate(-14.14 5.86) rotate(-45)" style="fill: #d9c39a;"/>
+        <rect x="-2.83" y="57.17" width="5.66" height="5.66" transform="translate(-42.43 17.57) rotate(-45)" style="fill: #d9c39a;"/>
+        <rect x="-2.83" y="97.17" width="5.66" height="5.66" transform="translate(-70.71 29.29) rotate(-45)" style="fill: #d9c39a;"/>
+        <rect x="-2.83" y="137.17" width="5.66" height="5.66" transform="translate(-98.99 41.01) rotate(-45)" style="fill: #d9c39a;"/>
+        <rect x="-3.54" y="176.46" width="7.07" height="7.07" transform="translate(-127.28 52.72) rotate(-45)" style="fill: #f27a5e;"/>
+        <rect x="-2.83" y="217.17" width="5.66" height="5.66" transform="translate(-155.56 64.44) rotate(-45)" style="fill: #d9c39a;"/>
+        <rect x="-2.83" y="257.17" width="5.66" height="5.66" transform="translate(-183.85 76.15) rotate(-45)" style="fill: #d9c39a;"/>
+        <rect x="-2.83" y="297.17" width="5.66" height="5.66" transform="translate(-212.13 87.87) rotate(-45)" style="fill: #d9c39a;"/>
+        <rect x="-2.83" y="337.17" width="5.66" height="5.66" transform="translate(-240.42 99.58) rotate(-45)" style="fill: #d9c39a;"/>
+        <rect x="-2.83" y="377.17" width="5.66" height="5.66" transform="translate(-268.7 111.3) rotate(-45)" style="fill: #d9c39a;"/>
+      </g>
+    </g>
+  </g>
+  <g id="ASSET_Pattern_-_Dice_Trail_Field" data-name="ASSET Pattern - Dice Trail Field">
+    <g id="Pattern:_Dice_Trail_Field" data-name="Pattern: Dice Trail Field">
+      <g style="clip-path: url(#clippath-1);">
+        <g id="Pattern:_Dice_Trail" data-name="Pattern: Dice Trail">
+          <rect x="-5.66" y="-5.66" width="11.31" height="11.31" transform="rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="11.3" y="11.3" width="11.31" height="11.31" transform="translate(-7.03 16.96) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-2" data-name="Pattern: Dice Trail">
+          <rect x="66.34" y="-5.66" width="11.31" height="11.31" transform="translate(21.09 50.91) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="83.3" y="11.3" width="11.31" height="11.31" transform="translate(14.06 67.87) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-3" data-name="Pattern: Dice Trail">
+          <rect x="138.34" y="-5.66" width="11.31" height="11.31" transform="translate(42.18 101.82) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="155.3" y="11.3" width="11.31" height="11.31" transform="translate(35.15 118.78) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-4" data-name="Pattern: Dice Trail">
+          <rect x="210.34" y="-5.66" width="11.31" height="11.31" transform="translate(63.26 152.74) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="227.3" y="11.3" width="11.31" height="11.31" transform="translate(56.24 169.7) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-5" data-name="Pattern: Dice Trail">
+          <rect x="282.34" y="-5.66" width="11.31" height="11.31" transform="translate(84.35 203.65) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="299.3" y="11.3" width="11.31" height="11.31" transform="translate(77.33 220.61) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-6" data-name="Pattern: Dice Trail">
+          <rect x="354.34" y="-5.66" width="11.31" height="11.31" transform="translate(105.44 254.56) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="371.3" y="11.3" width="11.31" height="11.31" transform="translate(98.42 271.52) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-7" data-name="Pattern: Dice Trail">
+          <rect x="13.38" y="49.38" width="11.31" height="11.31" transform="translate(-33.34 29.58) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="30.34" y="66.34" width="11.31" height="11.31" transform="translate(-40.37 46.54) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="47.3" y="83.3" width="11.31" height="11.31" transform="translate(-47.39 63.5) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-8" data-name="Pattern: Dice Trail">
+          <rect x="85.38" y="49.38" width="11.31" height="11.31" transform="translate(-12.25 80.5) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="102.34" y="66.34" width="11.31" height="11.31" transform="translate(-19.28 97.46) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="119.3" y="83.3" width="11.31" height="11.31" transform="translate(-26.3 114.42) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-9" data-name="Pattern: Dice Trail">
+          <rect x="157.38" y="49.38" width="11.31" height="11.31" transform="translate(8.83 131.41) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="174.34" y="66.34" width="11.31" height="11.31" transform="translate(1.81 148.37) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="191.3" y="83.3" width="11.31" height="11.31" transform="translate(-5.22 165.33) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-10" data-name="Pattern: Dice Trail">
+          <rect x="229.38" y="49.38" width="11.31" height="11.31" transform="translate(29.92 182.32) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="246.34" y="66.34" width="11.31" height="11.31" transform="translate(22.9 199.28) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="263.3" y="83.3" width="11.31" height="11.31" transform="translate(15.87 216.24) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-11" data-name="Pattern: Dice Trail">
+          <rect x="301.38" y="49.38" width="11.31" height="11.31" transform="translate(51.01 233.23) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="318.34" y="66.34" width="11.31" height="11.31" transform="translate(43.99 250.19) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="335.3" y="83.3" width="11.31" height="11.31" transform="translate(36.96 267.15) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-12" data-name="Pattern: Dice Trail">
+          <rect x="373.38" y="49.38" width="11.31" height="11.31" transform="translate(72.1 284.14) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="390.34" y="66.34" width="11.31" height="11.31" transform="translate(65.07 301.1) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-13" data-name="Pattern: Dice Trail">
+          <rect x="-5.66" y="138.34" width="11.31" height="11.31" transform="translate(-101.82 42.18) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="11.3" y="155.3" width="11.31" height="11.31" transform="translate(-108.85 59.14) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-14" data-name="Pattern: Dice Trail">
+          <rect x="49.38" y="121.38" width="11.31" height="11.31" transform="translate(-73.71 76.13) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="66.34" y="138.34" width="11.31" height="11.31" transform="translate(-80.74 93.09) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="83.3" y="155.3" width="11.31" height="11.31" transform="translate(-87.76 110.05) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-15" data-name="Pattern: Dice Trail">
+          <rect x="121.38" y="121.38" width="11.31" height="11.31" transform="translate(-52.62 127.04) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="138.34" y="138.34" width="11.31" height="11.31" transform="translate(-59.65 144) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="155.3" y="155.3" width="11.31" height="11.31" transform="translate(-66.67 160.96) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-16" data-name="Pattern: Dice Trail">
+          <rect x="193.38" y="121.38" width="11.31" height="11.31" transform="translate(-31.53 177.95) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="210.34" y="138.34" width="11.31" height="11.31" transform="translate(-38.56 194.91) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="227.3" y="155.3" width="11.31" height="11.31" transform="translate(-45.58 211.87) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-17" data-name="Pattern: Dice Trail">
+          <rect x="265.38" y="121.38" width="11.31" height="11.31" transform="translate(-10.45 228.86) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="282.34" y="138.34" width="11.31" height="11.31" transform="translate(-17.47 245.82) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="299.3" y="155.3" width="11.31" height="11.31" transform="translate(-24.5 262.78) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-18" data-name="Pattern: Dice Trail">
+          <rect x="337.38" y="121.38" width="11.31" height="11.31" transform="translate(10.64 279.78) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="354.34" y="138.34" width="11.31" height="11.31" transform="translate(3.62 296.74) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="371.3" y="155.3" width="11.31" height="11.31" transform="translate(-3.41 313.7) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-19" data-name="Pattern: Dice Trail">
+          <rect x="13.38" y="193.38" width="11.31" height="11.31" transform="translate(-135.17 71.76) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="30.34" y="210.34" width="11.31" height="11.31" transform="translate(-142.19 88.72) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="47.3" y="227.3" width="11.31" height="11.31" transform="translate(-149.22 105.68) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-20" data-name="Pattern: Dice Trail">
+          <rect x="85.38" y="193.38" width="11.31" height="11.31" transform="translate(-114.08 122.67) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="102.34" y="210.34" width="11.31" height="11.31" transform="translate(-121.1 139.63) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="119.3" y="227.3" width="11.31" height="11.31" transform="translate(-128.13 156.59) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-21" data-name="Pattern: Dice Trail">
+          <rect x="157.38" y="193.38" width="11.31" height="11.31" transform="translate(-92.99 173.58) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="174.34" y="210.34" width="11.31" height="11.31" transform="translate(-100.01 190.54) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="191.3" y="227.3" width="11.31" height="11.31" transform="translate(-107.04 207.5) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-22" data-name="Pattern: Dice Trail">
+          <rect x="229.38" y="193.38" width="11.31" height="11.31" transform="translate(-71.9 224.5) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="246.34" y="210.34" width="11.31" height="11.31" transform="translate(-78.93 241.46) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="263.3" y="227.3" width="11.31" height="11.31" transform="translate(-85.95 258.42) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-23" data-name="Pattern: Dice Trail">
+          <rect x="301.38" y="193.38" width="11.31" height="11.31" transform="translate(-50.81 275.41) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="318.34" y="210.34" width="11.31" height="11.31" transform="translate(-57.84 292.37) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="335.3" y="227.3" width="11.31" height="11.31" transform="translate(-64.86 309.33) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-24" data-name="Pattern: Dice Trail">
+          <rect x="373.38" y="193.38" width="11.31" height="11.31" transform="translate(-29.72 326.32) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="390.34" y="210.34" width="11.31" height="11.31" transform="translate(-36.75 343.28) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-25" data-name="Pattern: Dice Trail">
+          <rect x="-5.66" y="282.34" width="11.31" height="11.31" transform="translate(-203.65 84.35) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="11.3" y="299.3" width="11.31" height="11.31" transform="translate(-210.67 101.31) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-26" data-name="Pattern: Dice Trail">
+          <rect x="49.38" y="265.38" width="11.31" height="11.31" transform="translate(-175.53 118.3) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="66.34" y="282.34" width="11.31" height="11.31" transform="translate(-182.56 135.26) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="83.3" y="299.3" width="11.31" height="11.31" transform="translate(-189.58 152.22) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-27" data-name="Pattern: Dice Trail">
+          <rect x="121.38" y="265.38" width="11.31" height="11.31" transform="translate(-154.45 169.22) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="138.34" y="282.34" width="11.31" height="11.31" transform="translate(-161.47 186.18) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="155.3" y="299.3" width="11.31" height="11.31" transform="translate(-168.5 203.14) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-28" data-name="Pattern: Dice Trail">
+          <rect x="193.38" y="265.38" width="11.31" height="11.31" transform="translate(-133.36 220.13) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="210.34" y="282.34" width="11.31" height="11.31" transform="translate(-140.38 237.09) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="227.3" y="299.3" width="11.31" height="11.31" transform="translate(-147.41 254.05) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-29" data-name="Pattern: Dice Trail">
+          <rect x="265.38" y="265.38" width="11.31" height="11.31" transform="translate(-112.27 271.04) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="282.34" y="282.34" width="11.31" height="11.31" transform="translate(-119.29 288) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="299.3" y="299.3" width="11.31" height="11.31" transform="translate(-126.32 304.96) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-30" data-name="Pattern: Dice Trail">
+          <rect x="337.38" y="265.38" width="11.31" height="11.31" transform="translate(-91.18 321.95) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="354.34" y="282.34" width="11.31" height="11.31" transform="translate(-98.21 338.91) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="371.3" y="299.3" width="11.31" height="11.31" transform="translate(-105.23 355.87) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-31" data-name="Pattern: Dice Trail">
+          <rect x="13.38" y="337.38" width="11.31" height="11.31" transform="translate(-236.99 113.94) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="30.34" y="354.34" width="11.31" height="11.31" transform="translate(-244.01 130.9) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="47.3" y="371.3" width="11.31" height="11.31" transform="translate(-251.04 147.86) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-32" data-name="Pattern: Dice Trail">
+          <rect x="85.38" y="337.38" width="11.31" height="11.31" transform="translate(-215.9 164.85) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="102.34" y="354.34" width="11.31" height="11.31" transform="translate(-222.93 181.81) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="119.3" y="371.3" width="11.31" height="11.31" transform="translate(-229.95 198.77) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-33" data-name="Pattern: Dice Trail">
+          <rect x="157.38" y="337.38" width="11.31" height="11.31" transform="translate(-194.81 215.76) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="174.34" y="354.34" width="11.31" height="11.31" transform="translate(-201.84 232.72) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="191.3" y="371.3" width="11.31" height="11.31" transform="translate(-208.86 249.68) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-34" data-name="Pattern: Dice Trail">
+          <rect x="229.38" y="337.38" width="11.31" height="11.31" transform="translate(-173.72 266.67) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="246.34" y="354.34" width="11.31" height="11.31" transform="translate(-180.75 283.63) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="263.3" y="371.3" width="11.31" height="11.31" transform="translate(-187.77 300.59) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-35" data-name="Pattern: Dice Trail">
+          <rect x="301.38" y="337.38" width="11.31" height="11.31" transform="translate(-152.64 317.58) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="318.34" y="354.34" width="11.31" height="11.31" transform="translate(-159.66 334.54) rotate(-45)" style="fill: #f27a5e;"/>
+          <rect x="335.3" y="371.3" width="11.31" height="11.31" transform="translate(-166.69 351.5) rotate(-45)" style="fill: #f27a5e;"/>
+        </g>
+        <g id="Pattern:_Dice_Trail-36" data-name="Pattern: Dice Trail">
+          <rect x="373.38" y="337.38" width="11.31" height="11.31" transform="translate(-131.55 368.5) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="390.34" y="354.34" width="11.31" height="11.31" transform="translate(-138.57 385.46) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

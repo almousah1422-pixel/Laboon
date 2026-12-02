@@ -1,3 +1,4 @@
+import {isGameSurface} from '../styles/site-brand';
 import {environment} from '../../../../packages/core/firebase';
 import {useEffect} from 'react';
 import {useLocation} from 'react-router';
@@ -75,12 +76,12 @@ export function SeoHead(){
     meta('meta[property="og:site_name"]',{'property':'og:site_name'},settings.siteName);
     meta('meta[property="og:title"]',{'property':'og:title'},title);
     meta('meta[property="og:description"]',{'property':'og:description'},description);
-    const image=settings.seoEnabled?(entry?.image||settings.ogImage):null;
+    const image=(settings.seoEnabled?(entry?.image||settings.ogImage):null)||(!isGameSurface(pathname)?new URL('/brand/2026/logos/logo-primary-color.png',location.origin).href:null);
     if(image)meta('meta[property="og:image"]',{'property':'og:image'},image);else document.head.querySelector('meta[property="og:image"]')?.remove();
     meta('meta[name="twitter:card"]',{name:'twitter:card'},image?'summary_large_image':'summary');
     meta('meta[name="twitter:title"]',{name:'twitter:title'},title);
     meta('meta[name="twitter:description"]',{name:'twitter:description'},description);
-    link('icon',settings.seoEnabled?settings.favicon:null);
+    link('icon',(settings.seoEnabled?settings.favicon:null)||(!isGameSurface(pathname)?'/brand/2026/logos/logo-compactdie-color.svg':null));
     if(settings.seoEnabled&&settings.googleVerification)meta('meta[name="google-site-verification"]',{name:'google-site-verification'},settings.googleVerification);
     else document.head.querySelector('meta[name="google-site-verification"]')?.remove();
     const canonicalBase=settings.seoEnabled&&settings.canonical?settings.canonical:undefined;
@@ -109,7 +110,7 @@ export function SeoHead(){
     document.title=defaultTitle;
     meta('meta[name="description"]',{name:'description'},defaultDescription);
     meta('meta[name="robots"]',{name:'robots'},'noindex,nofollow');
-    link('canonical',null);link('icon',null);
+    link('canonical',null);link('icon',!isGameSurface(pathname)?'/brand/2026/logos/logo-compactdie-color.svg':null);
     document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]').forEach(e=>e.remove());
     document.head.querySelector('meta[name="google-site-verification"]')?.remove();
    }

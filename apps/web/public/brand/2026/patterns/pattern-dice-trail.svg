@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_02_Shapes_Patterns_الأشكال_والزخارف" data-name="02 Shapes &amp;amp; Patterns | الأشكال والزخارف" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160">
+  <defs>
+    <clipPath id="clippath">
+      <rect x="-460" width="400" height="400" style="fill: none;"/>
+    </clipPath>
+  </defs>
+  <g id="ASSET_Pattern_-_Dice_Trail_Field" data-name="ASSET Pattern - Dice Trail Field">
+    <g id="Pattern:_Dice_Trail_Field" data-name="Pattern: Dice Trail Field">
+      <g style="clip-path: url(#clippath);">
+        <g id="Pattern:_Dice_Trail" data-name="Pattern: Dice Trail">
+          <rect x="2.34" y="66.34" width="11.31" height="11.31" transform="translate(-48.57 26.75) rotate(-45)" style="fill: #123b3a;"/>
+          <rect x="19.3" y="83.3" width="11.31" height="11.31" transform="translate(-55.59 43.71) rotate(-45)" style="fill: #123b3a;"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="ASSET_Pattern_-_Dice_Trail" data-name="ASSET Pattern - Dice Trail">
+    <g id="Pattern:_Dice_Trail-2" data-name="Pattern: Dice Trail">
+      <rect x="12.15" y="12.15" width="33.94" height="33.94" transform="translate(-12.06 29.12) rotate(-45)" style="fill: #f27a5e;"/>
+      <rect x="63.03" y="63.03" width="33.94" height="33.94" transform="translate(-33.14 80) rotate(-45)" style="fill: #d9f36a;"/>
+      <rect x="113.91" y="113.91" width="33.94" height="33.94" transform="translate(-54.21 130.88) rotate(-45)" style="fill: #123b3a;"/>
+    </g>
+  </g>
+</svg>

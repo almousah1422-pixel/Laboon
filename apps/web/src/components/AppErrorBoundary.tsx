@@ -5,7 +5,7 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, { faile
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch(_error: Error, _info: ErrorInfo) { /* No user data or credentials are logged. */ }
   render() {
-    if (this.state.failed) return <main className="site-shell page"><h1>تعذّر عرض الصفحة</h1><Alert tone="error">حدث خطأ أثناء تحميل الواجهة. أعد تحميل الصفحة للمحاولة مجددًا.</Alert><div className="actions"><Button onClick={() => window.location.reload()}>إعادة تحميل الصفحة</Button></div></main>;
+    if (this.state.failed) return <main className="site-shell page" data-site-brand="2026"><h1>تعذّر عرض الصفحة</h1><Alert tone="error">حدث خطأ أثناء تحميل الواجهة. أعد تحميل الصفحة للمحاولة مجددًا.</Alert><div className="actions"><Button onClick={() => window.location.reload()}>إعادة تحميل الصفحة</Button></div></main>;
     return this.props.children;
   }
 }

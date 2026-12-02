@@ -1,11 +1,17 @@
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
+import {prepareVisualHosting} from './visual-hosting.mjs';
 import { loadConfig, root } from './environment.mjs';
 import { assertDeploymentReady, deploymentConfig, validateDeploymentSelection, pairedSeoDeployment } from './deployment-config.mjs';
 const mode = process.argv[2];
 if (!['development', 'production'].includes(mode)) throw Error('حدد بيئة نشر صريحة');
 const config = loadConfig(mode);
 assertDeploymentReady(config);
+const visualHosting=process.argv.includes('--visual-hosting-only');
+if(visualHosting&&(mode!=='development'||!process.argv.includes('--project=laboon-dev-dmm-2026')))throw Error('Visual deployment requires development and --project=laboon-dev-dmm-2026.');
+if(visualHosting&&process.argv.some(arg=>arg.startsWith('--only=')&&arg!=='--only=hosting'))throw Error('Visual deployment only permits Hosting.');
+// Read before building. Failure or an unexpected shell stops the deployment.
+const previousHtml=visualHosting?await fetch('https://laboon-dev-dmm-2026.web.app/',{headers:{'Cache-Control':'no-cache'}}).then(async response=>{if(!response.ok)throw Error('Cannot read the current development shell.');return response.text();}):null;
 const selected=process.argv.find(arg=>arg.startsWith('--only='))?.slice('--only='.length);
 validateDeploymentSelection(mode,selected);
 function run(file, args) {
@@ -13,7 +19,7 @@ function run(file, args) {
   if (result.status !== 0) process.exit(result.status || 1);
 }
 console.log(`الهدف المعتمد: ${mode} / ${config.projectId}`);
-writeFileSync(`${root}/functions/.env.${config.projectId}`, `LABOON_FUNCTIONS_REGION=${config.functionsRegion}\nLABOON_STORAGE_BUCKET=${config.firebase.storageBucket}\nLABOON_PREVENT_INDEXING=${config.preventIndexing!==false}\nLABOON_ENFORCE_APP_CHECK=${config.appCheckEnforcement!==false}\n`);
+if(!visualHosting)writeFileSync(`${root}/functions/.env.${config.projectId}`, `LABOON_FUNCTIONS_REGION=${config.functionsRegion}\nLABOON_STORAGE_BUCKET=${config.firebase.storageBucket}\nLABOON_PREVENT_INDEXING=${config.preventIndexing!==false}\nLABOON_ENFORCE_APP_CHECK=${config.appCheckEnforcement!==false}\n`);
 run('scripts/game-registry.mjs', []);
 run('--test', ['--experimental-test-isolation=none', 'tests/environment.test.mjs', 'tests/design-system.test.mjs', 'tests/entitlement.test.mjs', 'tests/game-registry.test.mjs', 'tests/game-data-policy.test.mjs', 'tests/deployment-readiness.test.mjs', 'tests/production-candidate.test.mjs']);
 run('node_modules/typescript/bin/tsc', ['--noEmit', '-p', 'apps/web']);
@@ -21,7 +27,14 @@ run('node_modules/typescript/bin/tsc', ['-p', 'functions']);
 if(mode==='production')run('scripts/build-coming-soon.mjs', []);
 else run('scripts/build.mjs', [mode]);
 // Keep deployments routed through this guard while allowing a narrow retry of a failed resource.
-const services=mode==='production'?'hosting':pairedSeoDeployment(mode,selected)|| (process.argv.includes('--without-storage')?'hosting,firestore,functions':'hosting,firestore,storage,functions');
+const services=visualHosting?'hosting':mode==='production'?'hosting':pairedSeoDeployment(mode,selected)|| (process.argv.includes('--without-storage')?'hosting,firestore,functions':'hosting,firestore,storage,functions');
 const deploymentFile=`${root}/firebase.deploy.generated.json`;
-writeFileSync(deploymentFile,JSON.stringify(deploymentConfig(config),null,2)+'\n');
+const deployment=deploymentConfig(config);
+if(visualHosting){
+ const aliases=prepareVisualHosting(config,root,previousHtml);
+ deployment.hosting.headers??=[];
+ for(const source of aliases)deployment.hosting.headers.push({source,headers:[{key:'Cache-Control',value:'no-store'}]});
+ console.log('Visual-only Hosting aliases:',aliases.join(', '));
+}
+writeFileSync(deploymentFile,JSON.stringify(deployment,null,2)+'\n');
 run('node_modules/firebase-tools/lib/bin/firebase.js', ['deploy', '--config', deploymentFile, '--project', config.projectId, '--only', services, '--non-interactive']);

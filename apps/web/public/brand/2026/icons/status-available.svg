@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_04_Icons_الأيقونات" data-name="04 Icons | الأيقونات" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 96">
+  <defs>
+    <symbol id="Status_-_available" data-name="Status - available" viewBox="0 0 96 96">
+      <g>
+        <circle cx="48" cy="48" r="48" style="fill: #123b3a;"/>
+        <polygon points="40 31 40 65 67 48 40 31" style="fill: #d9f36a; stroke: #d9f36a; stroke-linecap: round; stroke-linejoin: round; stroke-width: 4px;"/>
+      </g>
+    </symbol>
+  </defs>
+  <g id="ASSET_Status_-_available" data-name="ASSET Status - available">
+    <use id="Status_-_available-2" data-name="Status - available" width="96" height="96" xlink:href="#Status_-_available"/>
+  </g>
+</svg>

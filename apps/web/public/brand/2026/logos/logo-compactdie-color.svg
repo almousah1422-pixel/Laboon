@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_03_Logos_الشعارات" data-name="03 Logos | الشعارات" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300">
+  <defs>
+    <symbol id="Logo_-_Compact_Die_-_Color" data-name="Logo - Compact Die - Color" viewBox="0 0 559 559">
+      <g id="Die">
+        <path d="M120.19,0h315.83l122.98,122.98v315.84c0,74.51-45.67,120.18-120.18,120.18H120.19c-74.52,0-120.19-45.67-120.19-120.18V120.19C0,45.67,45.67,0,120.19,0Z" style="fill: #123b3a;"/>
+        <polygon points="165 122.5 218 175.5 165 228.5 112 175.5 165 122.5" style="fill: #d9f36a;"/>
+        <polygon points="277 234.5 330 287.5 277 340.5 224 287.5 277 234.5" style="fill: #d9f36a;"/>
+        <polygon points="389 346.5 442 399.5 389 452.5 336 399.5 389 346.5" style="fill: #d9f36a;"/>
+      </g>
+    </symbol>
+  </defs>
+  <g id="ASSET_Logo_-_CompactDie_Color" data-name="ASSET Logo - CompactDie_Color">
+    <use id="Logo_-_Compact_Die_-_Color-2" data-name="Logo - Compact Die - Color" width="559" height="559" transform="scale(.54)" xlink:href="#Logo_-_Compact_Die_-_Color"/>
+  </g>
+</svg>

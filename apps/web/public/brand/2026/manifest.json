@@ -1,0 +1,452 @@
+[
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - ArabicWordmark_Color.svg",
+    "path": "logos/logo-arabicwordmark-color.svg",
+    "sha256": "46f2098da4b03268c329b54852b41fe98c8e4205a23cf5cb4144cc083bd2fe33"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - ArabicWordmark_Reverse.svg",
+    "path": "logos/logo-arabicwordmark-reverse.svg",
+    "sha256": "e7bfac3c8e80ae6fafc415c227d5e799342fc4e9e3815e66c41171086593b336"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - CompactDie_Color.svg",
+    "path": "logos/logo-compactdie-color.svg",
+    "sha256": "31a15a191ebcbabd098f99beba90bc7fb30630c04c2b3fed9fa5297e630681c0"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - CompactDie_MonoBlack.svg",
+    "path": "logos/logo-compactdie-monoblack.svg",
+    "sha256": "f8751110a081ce2b7ecda3ea033fa55f661fe644b72226956813c212ffb3f3d6"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - CompactDie_MonoIvory.svg",
+    "path": "logos/logo-compactdie-monoivory.svg",
+    "sha256": "c34a290bb61443d414ff20a4c8bed576436106afe01cac41173d0e29bb994eba"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - CompactDie_MonoTeal.svg",
+    "path": "logos/logo-compactdie-monoteal.svg",
+    "sha256": "acd37d4c497a35d93f3d313d7b03bf13621dca1f04f4ae21d438ec72e2f1d626"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - CompactDie_Reverse.svg",
+    "path": "logos/logo-compactdie-reverse.svg",
+    "sha256": "74ce3c9bf14210647b1c2d6668d4bf402a51b0d242c0ace1f628138dc1fd6833"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Horizontal_Color.svg",
+    "path": "logos/logo-horizontal-color.svg",
+    "sha256": "593af80fe55cf7ab6af7046c81bbe6d43c4c5e579369b2a268a25c856da0b773"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Horizontal_MonoBlack.svg",
+    "path": "logos/logo-horizontal-monoblack.svg",
+    "sha256": "8dc0d211b19f3cf160a3ebb4839e1a1a513a8d43d2808bec67d211087ad977cf"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Horizontal_MonoIvory.svg",
+    "path": "logos/logo-horizontal-monoivory.svg",
+    "sha256": "bb70f755ca083e0ce56f9bfac0457c9acf248a541067f98c569fa2f4b729bf9c"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Horizontal_MonoTeal.svg",
+    "path": "logos/logo-horizontal-monoteal.svg",
+    "sha256": "98343e1cb8c17033ac31de3cd73a35d9a7a84198c1d82add39a2cbb24122a90b"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Horizontal_Reverse.svg",
+    "path": "logos/logo-horizontal-reverse.svg",
+    "sha256": "ea293cf551f8d4142c11cf099f060e27fe17b9b7f4da9e6a923866d8940e7904"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Primary_Color.svg",
+    "path": "logos/logo-primary-color.svg",
+    "sha256": "41c1eb66b21dbc138010e1f929ca17c76e2d117bb7ef13c4221613d0610c4efa"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Primary_MonoBlack.svg",
+    "path": "logos/logo-primary-monoblack.svg",
+    "sha256": "5a0bb84472b637b0609ebb8a7f8a308f103df81eb2bb1a8ab575b22d6ea07c76"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Primary_MonoIvory.svg",
+    "path": "logos/logo-primary-monoivory.svg",
+    "sha256": "653fdfe838c2ac9d9f70b781de9a6648dcb7ac7c0d1b1833c588791bbed7aaa9"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Primary_MonoTeal.svg",
+    "path": "logos/logo-primary-monoteal.svg",
+    "sha256": "27bd58cb756d45fc465ff0cb9581b1d84978e8aa025ad346d503d02167e1d43f"
+  },
+  {
+    "source": "03_SVG/Logos/SVG/ASSET Logo - Primary_Reverse.svg",
+    "path": "logos/logo-primary-reverse.svg",
+    "sha256": "ae6f2ae10d99fc67ba1e6ad17e620b7f53fb479c44431a42bd88e77da55d12d7"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - achieve_Ivory.svg",
+    "path": "icons/icon-achieve-ivory.svg",
+    "sha256": "3b2f9281313807bb47a79546881c138d139130822e65cfd82d16261d5a4191f8"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - achieve_Teal.svg",
+    "path": "icons/icon-achieve-teal.svg",
+    "sha256": "7f67e1bfb7e451a4081e467b6e03445ab9a3bd25a4898cced4c2bc2a42cef332"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - activate_Ivory.svg",
+    "path": "icons/icon-activate-ivory.svg",
+    "sha256": "cc442ebb7b1686b2f4842dfb17560c27d11b563bd06d127ff1beef3148afc69b"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - activate_Teal.svg",
+    "path": "icons/icon-activate-teal.svg",
+    "sha256": "fa981077dd3b3845556e532839c18bbcd247f28c180093d494599a452501843c"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - challenge_Ivory.svg",
+    "path": "icons/icon-challenge-ivory.svg",
+    "sha256": "4edb94778c1121eca1ec4bf7f81c58426c7cad5175d4357c6b22555fb4654b82"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - challenge_Teal.svg",
+    "path": "icons/icon-challenge-teal.svg",
+    "sha256": "f06a94fe394e22610a49c0017287d2c1c2e7ca185eb82033496bd8d742c3a6f1"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - compete_Ivory.svg",
+    "path": "icons/icon-compete-ivory.svg",
+    "sha256": "b189df33d138b43661ac34aacf5f8e8199dc2d25071fc960e4ee6a03a74d14b8"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - compete_Teal.svg",
+    "path": "icons/icon-compete-teal.svg",
+    "sha256": "eaa0987d86d5776d64d66057d7ea048d5f8a50d63231f4af3e63b47a0970b910"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - dialogue_Ivory.svg",
+    "path": "icons/icon-dialogue-ivory.svg",
+    "sha256": "9ee383dcd28a289b8959fb37c58f8d8bc0f4936be93a4655f933b6c6beefbe34"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - dialogue_Teal.svg",
+    "path": "icons/icon-dialogue-teal.svg",
+    "sha256": "d0cedb56b3bb88887d1caf72a7d3dd45f43e6b459fbc6fcdb10c19165982ce14"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - gather_Ivory.svg",
+    "path": "icons/icon-gather-ivory.svg",
+    "sha256": "a3fb4258ab26c18d9c126344b4c065150ce9dd2c17129215cc70d706d1e9b85d"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - gather_Teal.svg",
+    "path": "icons/icon-gather-teal.svg",
+    "sha256": "cb4c46020fb5df6291d0b69e8a65ad6218cb99ece03d1b7f8f897b9645f72357"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - packages_Ivory.svg",
+    "path": "icons/icon-packages-ivory.svg",
+    "sha256": "855012c4b0a0d4ee82edaeeed0a18f7ad890a5379fa610a9ab78f640dbeff343"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - packages_Teal.svg",
+    "path": "icons/icon-packages-teal.svg",
+    "sha256": "6f1a0f1ca481bf649435d7c7f1e70840259e4d6176b5609499495f03442a5a6c"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - play_Ivory.svg",
+    "path": "icons/icon-play-ivory.svg",
+    "sha256": "ae86d02fcd5a56c5f3d9cdc911989004c71e9b802f1d33ae0d95122bbb2e5fac"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - play_Teal.svg",
+    "path": "icons/icon-play-teal.svg",
+    "sha256": "2cb2f8ef22544e11fea307a3bd6e184b3b3f4d4a100f241930999c89e36e3c07"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - think_Ivory.svg",
+    "path": "icons/icon-think-ivory.svg",
+    "sha256": "96ec15b22780764b4d98a8c2e9998e55ebb2304037ba6a528871b9f08da9ca0c"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Icon - think_Teal.svg",
+    "path": "icons/icon-think-teal.svg",
+    "sha256": "1c27bacdab506be9bf5cd7ba1636813e9aa322c14d8864047d5eec8141eef653"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Status - available.svg",
+    "path": "icons/status-available.svg",
+    "sha256": "662fca521af474e5db6432f07d31ad1e54bf209f3cef961b2c368c22f746c412"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Status - done.svg",
+    "path": "icons/status-done.svg",
+    "sha256": "7d23c6ccc5854d971c488788df25e6722428824eaa76497afa356f46901ef1dc"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Status - new.svg",
+    "path": "icons/status-new.svg",
+    "sha256": "71dcc8d26396a561c6a1cbe74d032b5c5c33514bdc8bbef1926a9386ee179b5d"
+  },
+  {
+    "source": "03_SVG/Icons/SVG/ASSET Status - soon.svg",
+    "path": "icons/status-soon.svg",
+    "sha256": "34ec0d985338ab51cfab205a22b2265d36c94ce7cb97b2f12fd64e20548856c4"
+  },
+  {
+    "source": "03_SVG/Patterns/SVG/ASSET Die Cluster.svg",
+    "path": "patterns/die-cluster.svg",
+    "sha256": "e09f5de50e2144eb6b65f4738c97d0bc40f0f3b7586db321fb2ab6192c73748a"
+  },
+  {
+    "source": "03_SVG/Patterns/SVG/ASSET Pattern - Diamond Lattice.svg",
+    "path": "patterns/pattern-diamond-lattice.svg",
+    "sha256": "53c1cc8cf4486496b7cb1877fdb546dbe91a3d38a4993b3559c1833c3536a6fc"
+  },
+  {
+    "source": "03_SVG/Patterns/SVG/ASSET Pattern - Dice Trail Field.svg",
+    "path": "patterns/pattern-dice-trail-field.svg",
+    "sha256": "0e9e504c96f098babac71e4091b76e8cb7495c40542f7cf9aec95c56bac9ad99"
+  },
+  {
+    "source": "03_SVG/Patterns/SVG/ASSET Pattern - Dice Trail.svg",
+    "path": "patterns/pattern-dice-trail.svg",
+    "sha256": "cd1df0642ea0cc0cea9fe8e11daddfcb9979ea41a4221baa0359882cb15fd84f"
+  },
+  {
+    "source": "03_SVG/Patterns/SVG/ASSET Pattern - Sadu Band Teal.svg",
+    "path": "patterns/pattern-sadu-band-teal.svg",
+    "sha256": "70a44283734ca8ecf22317518f7b1a2566aae046d750595faced229200baa1c3"
+  },
+  {
+    "source": "03_SVG/Patterns/SVG/ASSET Pattern - Sadu Band.svg",
+    "path": "patterns/pattern-sadu-band.svg",
+    "sha256": "2e6d3c6e1a985025ae38f12ecf4273dde96bf239c3c08733e9692063dbe9110e"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - ArabicWordmark_Color.png",
+    "path": "logos/logo-arabicwordmark-color.png",
+    "sha256": "ad0982856760247867fc08f3c1296fc4ce641083e1edbe649165928e6a3a3b3b"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - ArabicWordmark_Reverse.png",
+    "path": "logos/logo-arabicwordmark-reverse.png",
+    "sha256": "e14ce0e0938e940a401c0cd9d960e6c6420d6721ead6d68af99eaa4de172d593"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - CompactDie_Color.png",
+    "path": "logos/logo-compactdie-color.png",
+    "sha256": "1e13f8f6ecc6852b2f9ca24866e3badfc16df9cddb062c717940988788a33920"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - CompactDie_MonoBlack.png",
+    "path": "logos/logo-compactdie-monoblack.png",
+    "sha256": "f7e58f6588ffa18a5ccd5a33e0074336b3b225be23fbd8c949def2c7fdce0f33"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - CompactDie_MonoIvory.png",
+    "path": "logos/logo-compactdie-monoivory.png",
+    "sha256": "04509b1d49010e0cbb18c36f317eeeb0109f842d5ce8e05026b1bd11e231231a"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - CompactDie_MonoTeal.png",
+    "path": "logos/logo-compactdie-monoteal.png",
+    "sha256": "657d7a86c8c8e49d596464d51d47b9f0c485b02ab8c3485426e7399d5bfc267e"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - CompactDie_Reverse.png",
+    "path": "logos/logo-compactdie-reverse.png",
+    "sha256": "5f8ce59714f2b755603bf42e7ab5543046832ae057adff6386f39f92b4f99ef5"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Horizontal_Color.png",
+    "path": "logos/logo-horizontal-color.png",
+    "sha256": "18f0014005f2ae2e8e4f5a925ff8468cc8b9e5332f04e19040746bf1180f3922"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Horizontal_MonoBlack.png",
+    "path": "logos/logo-horizontal-monoblack.png",
+    "sha256": "7a0f2692807bd6ae4d4dfc4d2d3ba0d734a05328c917e684bc9e33a5fb00c100"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Horizontal_MonoIvory.png",
+    "path": "logos/logo-horizontal-monoivory.png",
+    "sha256": "6cfc9c1eba142bce600a5c328da44a088118d60c425a476b81d5e78ffb2a33f3"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Horizontal_MonoTeal.png",
+    "path": "logos/logo-horizontal-monoteal.png",
+    "sha256": "9872e0cb52b29b4cd3e55b761a4bf15d75fa3ca5a0972c1964533aa896955540"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Horizontal_Reverse.png",
+    "path": "logos/logo-horizontal-reverse.png",
+    "sha256": "33eae46b4f1197c5f53bc00b26b3731cbc9c2b68d9ef132c2617813132f60c4e"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Primary_Color.png",
+    "path": "logos/logo-primary-color.png",
+    "sha256": "3dda245a617da2f4ad67ec09d5d92941ecb1abffb83776f715aa652800b51a68"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Primary_MonoBlack.png",
+    "path": "logos/logo-primary-monoblack.png",
+    "sha256": "61ec40f2015b831c4080e79e921a2ef6dfd8a4741d6f356254c6b8a09e14be71"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Primary_MonoIvory.png",
+    "path": "logos/logo-primary-monoivory.png",
+    "sha256": "d4b64e967e2dca76622f92691fa26392a4309aeb990025c0f2ed280af2e6d8c4"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Primary_MonoTeal.png",
+    "path": "logos/logo-primary-monoteal.png",
+    "sha256": "25db02f22a7b6871aa747f48b1910d01ba99af1ddc6043447a3fd0984e443751"
+  },
+  {
+    "source": "04_PNG/Logos/2x/ASSET Logo - Primary_Reverse.png",
+    "path": "logos/logo-primary-reverse.png",
+    "sha256": "f91b8578a533122642808cbb8a11f70ff1cf0f2e088d890c35992815a4866573"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - achieve_Ivory.png",
+    "path": "icons/icon-achieve-ivory.png",
+    "sha256": "2f6f000757cc2129b52a64648d85cc5c59e7644cd2231db4bfe2fbe79c1887b0"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - achieve_Teal.png",
+    "path": "icons/icon-achieve-teal.png",
+    "sha256": "69e59172743bcdf477e96db4b5f7e20ac48f3de455a6c2b0545497761cda8ae5"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - activate_Ivory.png",
+    "path": "icons/icon-activate-ivory.png",
+    "sha256": "32b1f05dc3391f427a323de8eeb35860b55abce59585955a5f9602f1ee7813f3"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - activate_Teal.png",
+    "path": "icons/icon-activate-teal.png",
+    "sha256": "eecd45564fd85860e149e593fde4340db30e3ae922d673a0f3929921922067a6"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - challenge_Ivory.png",
+    "path": "icons/icon-challenge-ivory.png",
+    "sha256": "fd858bfa54ea8c73500eabd18fa9d990afa75c01b740fc913eb2459acac16f24"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - challenge_Teal.png",
+    "path": "icons/icon-challenge-teal.png",
+    "sha256": "220c68297af4f579dd0584b942a5824ace4d6489a21e85c057482862d22d3450"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - compete_Ivory.png",
+    "path": "icons/icon-compete-ivory.png",
+    "sha256": "a873af4810a0f970a61d8527921fe8d96a8a65bc86847a9d42497aeedf60ea07"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - compete_Teal.png",
+    "path": "icons/icon-compete-teal.png",
+    "sha256": "1e18f2e6efcf25215f3769de875f3cc53c35cce3514c478973a6c63f88adfde0"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - dialogue_Ivory.png",
+    "path": "icons/icon-dialogue-ivory.png",
+    "sha256": "b7794f134e745cc57470f82f6ec861e312f6147542bfd85739feed590daa4e52"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - dialogue_Teal.png",
+    "path": "icons/icon-dialogue-teal.png",
+    "sha256": "b10bc223e09023f00338a9b84c9f8696b78495cfa921526c32b9683f6e7043e8"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - gather_Ivory.png",
+    "path": "icons/icon-gather-ivory.png",
+    "sha256": "dc821a4f263647e29976dcb1e63ee29b73d9275ba032e5bd24ab544b12fcaa34"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - gather_Teal.png",
+    "path": "icons/icon-gather-teal.png",
+    "sha256": "3cdd50de8514ef7a2b101fd4b14ce6249eb2b5602e57c0a3f534144acc30b552"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - packages_Ivory.png",
+    "path": "icons/icon-packages-ivory.png",
+    "sha256": "6b8900dfe974dbf5d2f0a7404df18f58a71e48bc8d010f362c8cffe3cb233b7c"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - packages_Teal.png",
+    "path": "icons/icon-packages-teal.png",
+    "sha256": "ddff88940bc611717f90f6f8590dcb71f4f416558a1f6136466b8858845e2158"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - play_Ivory.png",
+    "path": "icons/icon-play-ivory.png",
+    "sha256": "65bb65f96aea16a64d11fee28a1169ef593b8280ee2d54d87156b8d9fd42df96"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - play_Teal.png",
+    "path": "icons/icon-play-teal.png",
+    "sha256": "b6b182176168744d5873c2af1e3d70fc0d1b3e1a59ee76c4388b332bb51364ca"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - think_Ivory.png",
+    "path": "icons/icon-think-ivory.png",
+    "sha256": "ab7015aba7472a2fbf848d990f596f30e0b69a7f06fac40b212519009280b0db"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Icon - think_Teal.png",
+    "path": "icons/icon-think-teal.png",
+    "sha256": "920aa6765d1dcfc04f0cb8c43e5dd1db19c483c6c7ca00446935b0a1d5d92c93"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Status - available.png",
+    "path": "icons/status-available.png",
+    "sha256": "d4c4e23d6978e84200fad5b98f20775ea1f40112fdae2f0b1ffb97c47df2643f"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Status - done.png",
+    "path": "icons/status-done.png",
+    "sha256": "10a70cd2df6394670d804c4d4367bba627218f6a729950f04ba9a0fa1d9030b2"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Status - new.png",
+    "path": "icons/status-new.png",
+    "sha256": "815c5c68831a3eafd0022979581603f536974ba91378cceab857ce6492658f38"
+  },
+  {
+    "source": "04_PNG/Icons/4x/ASSET Status - soon.png",
+    "path": "icons/status-soon.png",
+    "sha256": "77605d43ce03199108617bf15a98f08d5f6cb5e7c02b71256aa21cf83b2dfac0"
+  },
+  {
+    "source": "04_PNG/Patterns/2x/ASSET Die Cluster.png",
+    "path": "patterns/die-cluster.png",
+    "sha256": "92c164466d27ad8e5eb035c7b359b932ed80d5d5bab516dde0e347b1fee5b6b8"
+  },
+  {
+    "source": "04_PNG/Patterns/2x/ASSET Pattern - Diamond Lattice.png",
+    "path": "patterns/pattern-diamond-lattice.png",
+    "sha256": "2bdcdc0b0981da4b0bcdb1cb34903ff63b223c4d983d93e40b4115c7ebf68e65"
+  },
+  {
+    "source": "04_PNG/Patterns/2x/ASSET Pattern - Dice Trail Field.png",
+    "path": "patterns/pattern-dice-trail-field.png",
+    "sha256": "f8c5b3e226c24c48fc4bfe5f5aa674aeaab41e661a4266ae9c583a46fea53b02"
+  },
+  {
+    "source": "04_PNG/Patterns/2x/ASSET Pattern - Dice Trail.png",
+    "path": "patterns/pattern-dice-trail.png",
+    "sha256": "2f3252b33b0ddd71ab9bb132a02f3f3d6afcf270dab898576c48db5436c8393e"
+  },
+  {
+    "source": "04_PNG/Patterns/2x/ASSET Pattern - Sadu Band Teal.png",
+    "path": "patterns/pattern-sadu-band-teal.png",
+    "sha256": "7975921a8ea5d50c5b6896fb9b95070fbb0ce74dbd72d50f3f646f652531e497"
+  },
+  {
+    "source": "04_PNG/Patterns/2x/ASSET Pattern - Sadu Band.png",
+    "path": "patterns/pattern-sadu-band.png",
+    "sha256": "12bd1024606e64d67a8274a2e898489525da4af86694a6e90f9109adf0bd2f45"
+  }
+]

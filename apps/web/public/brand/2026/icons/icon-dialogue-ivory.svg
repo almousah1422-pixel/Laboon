@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_04_Icons_الأيقونات" data-name="04 Icons | الأيقونات" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 96">
+  <defs>
+    <symbol id="Icon_-_dialogue_-_Ivory" data-name="Icon - dialogue - Ivory" viewBox="0 0 96 96">
+      <g>
+        <rect id="Icon_frame_96_invisible_" data-name="Icon frame 96 (invisible)" width="96" height="96" style="fill: none;"/>
+        <rect x="10" y="12" width="54" height="38" rx="11" ry="11" style="fill: none; stroke: #f3ede1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"/>
+        <polyline points="22 50 20 62 34 50" style="fill: none; stroke: #f3ede1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"/>
+        <rect x="34" y="44" width="52" height="36" rx="11" ry="11" style="fill: #d9f36a; stroke: #f3ede1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"/>
+        <polyline points="74 80 78 90 64 80" style="fill: none; stroke: #f3ede1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6px;"/>
+        <circle cx="25" cy="31" r="3.5" style="fill: #f3ede1;"/>
+        <circle cx="37" cy="31" r="3.5" style="fill: #f3ede1;"/>
+        <circle cx="49" cy="31" r="3.5" style="fill: #f3ede1;"/>
+      </g>
+    </symbol>
+  </defs>
+  <g id="ASSET_Icon_-_dialogue_Ivory" data-name="ASSET Icon - dialogue_Ivory">
+    <use id="Icon_-_dialogue_-_Ivory-2" data-name="Icon - dialogue - Ivory" width="96" height="96" xlink:href="#Icon_-_dialogue_-_Ivory"/>
+  </g>
+</svg>
