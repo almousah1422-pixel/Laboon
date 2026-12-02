@@ -18,3 +18,17 @@
 .site-shell[data-platform-chrome] .ds-loading--platform .ds-loading-mark{inline-size:clamp(3.5rem,7.5vw,6rem);block-size:clamp(3.5rem,7.5vw,6rem);object-fit:contain;filter:none}
 @media(max-width:680px){.site-shell[data-platform-chrome] .site-header{padding:.5rem .65rem;min-block-size:5.5rem}.site-shell[data-platform-chrome] .site-header .brand-logo{inline-size:8rem;flex-basis:8rem;block-size:4rem;padding:.3rem}.site-shell[data-platform-chrome] .site-header .brand-tagline{display:none}.site-shell[data-platform-chrome] .site-header .brand-mark{display:none}.site-shell[data-platform-chrome] .site-header .mobile-menu-button{padding:.4rem .6rem}}
 @media(prefers-reduced-motion:reduce){.site-shell[data-platform-chrome] .ds-loading--platform .ds-loading-mark{animation:none}}
+
+/* One platform footer on all routes, isolated from embedded games. */
+.site-shell[data-platform-chrome] .site-footer{position:relative;background:var(--theme-footer-bg);color:var(--theme-footer-text);border-color:var(--sand,#D9C39A);padding-block-end:2.4rem}
+.site-shell[data-platform-chrome] .site-footer::after{content:"";position:absolute;inset-inline:1.25rem;inset-block-end:.65rem;block-size:8px;background:url('/brand/2026/patterns/pattern-sadu-band.svg') center/auto 8px repeat-x}
+.site-shell[data-platform-chrome] .social-icon{color:var(--theme-footer-text);border-color:color-mix(in srgb,var(--theme-footer-text) 60%,transparent)}
+.site-shell[data-platform-chrome] .social-icon:hover{background:var(--theme-footer-text);color:var(--theme-footer-bg)}
+.site-shell[data-platform-chrome] .footer-links a,.site-shell[data-platform-chrome] .footer-rights{font-size:.875rem;color:var(--theme-footer-text)}
+.site-shell[data-platform-chrome] .site-footer{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+.site-shell[data-platform-chrome] .site-footer .brand-logo{display:flex;align-items:center;justify-content:center;inline-size:13rem;block-size:5rem;padding:.35rem .5rem;flex:0 0 13rem;box-sizing:border-box;background:transparent;border:0;border-radius:0;overflow:visible;box-shadow:none}
+.site-shell[data-platform-chrome] .site-footer .brand-logo::after{display:none}
+.site-shell[data-platform-chrome] .site-footer .brand-logo .ds-logo{display:block;inline-size:100%;block-size:100%;min-inline-size:0;min-block-size:0;max-inline-size:100%;max-block-size:100%;object-fit:contain;object-position:center;filter:none}
+.site-shell[data-platform-chrome] .site-footer :focus-visible{outline:3px solid var(--theme-footer-text);outline-offset:4px}
+@media(max-width:680px){.site-shell[data-platform-chrome] .site-footer .brand-logo{inline-size:8rem;flex-basis:8rem;block-size:4rem;padding:.3rem}}
+@media(prefers-reduced-motion:reduce){.site-shell[data-platform-chrome] .site-footer .social-icon{transition:none;transform:none}}

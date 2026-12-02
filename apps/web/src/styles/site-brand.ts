@@ -21,3 +21,4 @@ export function siteBrandVars(input?:SiteTheme){
 }
 export function headerBackground(theme:SiteTheme){return theme.roles.headerBackground.mode==='manual'&&theme.roles.headerBackground.color?theme.roles.headerBackground.color:theme.background;}
 export function officialLogo(background:string){return '/brand/2026/logos/logo-horizontal-'+(contrast(background,siteBrand.ivory)>contrast(background,siteBrand.petrol)?'reverse':'color')+'.svg';}
+export function siteFooterPresentation(theme:SiteTheme,logoUrl:string|null){const vars=siteBrandVars(theme);const background=vars['--theme-footer-bg'];if(theme.roles.footerText.mode==='auto')vars['--theme-footer-text']=contrast(background,siteBrand.petrol)>=contrast(background,siteBrand.ivory)?siteBrand.petrol:siteBrand.ivory;return{vars,logoUrl:logoUrl||officialLogo(background)};}
