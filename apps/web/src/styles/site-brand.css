@@ -88,11 +88,11 @@
 
 /* Only the platform context opts into the centered, text-free loading screen. */
 .site-shell[data-site-brand] .ds-loading--platform{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;gap:0;min-block-size:0;background:var(--color-background);margin:0;padding:0}
-.site-shell[data-site-brand] .ds-loading--platform .ds-loading-mark{inline-size:clamp(4rem,9vw,7rem);block-size:clamp(4rem,9vw,7rem);object-fit:contain;filter:none}
+.site-shell[data-site-brand] .ds-loading--platform .ds-loading-mark{inline-size:clamp(3.5rem,7.5vw,6rem);block-size:clamp(3.5rem,7.5vw,6rem);object-fit:contain;filter:none}
 .site-shell[data-site-brand] .site-header .mobile-menu-button{background:var(--theme-header-bg);color:var(--theme-header-text);border-color:var(--theme-header-text)}
 .site-shell[data-site-brand] .site-header .brand-tagline{color:var(--theme-header-text);border-color:var(--theme-header-text)}
 .site-shell[data-site-brand] .site-header .site-nav a[aria-current=page]{border-color:var(--theme-header-text)}
 .site-shell[data-site-brand] .header-logo-preview{flex-wrap:wrap;gap:1rem;justify-content:space-between;color:inherit}
 .site-shell[data-site-brand] .header-logo-preview nav{color:inherit;font-size:.9rem}
 .site-shell[data-site-brand] .loading-symbol-preview{min-block-size:12rem;display:grid;place-items:center;background:var(--color-background)}
-.site-shell[data-site-brand] .loading-symbol-preview img{inline-size:clamp(4rem,9vw,7rem);block-size:clamp(4rem,9vw,7rem);object-fit:contain;filter:none}
+.site-shell[data-site-brand] .loading-symbol-preview img{inline-size:clamp(3.5rem,7.5vw,6rem);block-size:clamp(3.5rem,7.5vw,6rem);object-fit:contain;filter:none}

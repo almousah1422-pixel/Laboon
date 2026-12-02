@@ -70,4 +70,17 @@ describe('site content callable integration',()=>{
   assert.deepEqual((await call('getAdminSiteContent',manager)).result,current);
  });
 
+ test('all original loading symbols and auto round-trip without altering independent header or logo settings',async()=>{
+  let current=initial;
+  for(const background of ['#123B3A','#F3EDE1','#F27A5E','#D9F36A','#D9C39A']){
+   const editor=await user();await db.doc('adminRoles/'+editor.localId).set({role:'admin',active:true,permissions:['site.manage'],gameIds:[],revision:1});
+   for(const id of ['color','reverse','monoteal','monoivory','monoblack',null]){
+    const loadingLogo=id?{mode:'custom',variant:null,url:'https://laboon-dev-dmm-2026.web.app/brand/2026/logos/logo-compactdie-'+id+'.svg'}:{mode:'auto',variant:null,url:null};
+    const content={...current.content,theme:{...current.content.theme,background,roles:{...current.content.theme.roles,headerBackground:{mode:'manual',color:'#D9F36A'}}},logoUrl:'/brand/2026/logos/logo-primary-reverse.svg',loadingLogo};
+    const saved=await call('updateSiteContent',editor,{content,expectedRevision:current.revision,operationId:randomUUID()});assert.ok(saved.result,JSON.stringify(saved));current=saved.result;
+    assert.deepEqual((await call('getPublicSiteContent')).result.content,content);assert.deepEqual((await call('getAdminSiteContent',editor)).result.content,content);
+   }
+  }
+ });
+
 });
