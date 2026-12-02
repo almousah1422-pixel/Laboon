@@ -8,6 +8,8 @@ import '../../../packages/design-system/tokens.css';
 import '../../../packages/design-system/components.css';
 import './styles/global.css';
 import './styles/site-brand.css';
+import {primeSiteVisuals} from './styles/site-visual-cache';
+primeSiteVisuals(location.pathname);
 
 try {
   for (let index = localStorage.length - 1; index >= 0; index--) {

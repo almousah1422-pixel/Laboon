@@ -5,12 +5,15 @@ export function isGameSurface(path:string){return /^\/(play|sessions)(\/|$)/.tes
 export function siteBrandVars(input?:SiteTheme){
  const theme=input||createDefaultSiteTheme();const vars=siteThemeCssVars(theme);
  if(theme.background===siteBrand.ivory){
-  const defaults:Partial<Record<ThemeRole,string>>={headerBackground:siteBrand.petrol,headerText:siteBrand.ivory,footerBackground:siteBrand.petrol,footerText:siteBrand.ivory,primaryButtonBackground:siteBrand.lime,primaryButtonText:siteBrand.petrol,cardBorder:siteBrand.sand,fieldBorder:siteBrand.petrol,decoration:siteBrand.sand};
+  const defaults:Partial<Record<ThemeRole,string>>={headerBackground:siteBrand.ivory,headerText:siteBrand.petrol,footerBackground:siteBrand.petrol,footerText:siteBrand.ivory,primaryButtonBackground:siteBrand.lime,primaryButtonText:siteBrand.petrol,cardBorder:siteBrand.sand,fieldBorder:siteBrand.petrol,decoration:siteBrand.sand};
   for(const [role,color] of Object.entries(defaults))if(theme.roles[role as ThemeRole].mode==='auto')vars[THEME_ROLE_META[role as ThemeRole].variable]=color;
   // Automatic text follows the actual background, including manual background roles.
   for(const [fg,bg] of [['headerText','headerBackground'],['footerText','footerBackground'],['primaryButtonText','primaryButtonBackground']] as const)if(theme.roles[fg].mode==='auto'){const background=vars[THEME_ROLE_META[bg].variable];vars[THEME_ROLE_META[fg].variable]=contrast(background,siteBrand.petrol)>=contrast(background,siteBrand.ivory)?siteBrand.petrol:siteBrand.ivory;}
   vars['--color-border']=vars['--theme-card-border'];vars['--color-action']=vars['--theme-primary-bg'];vars['--color-action-text']=vars['--theme-primary-text'];
  }
+ // The header always follows the selected site background without rewriting saved manual roles.
+ vars['--theme-header-bg']=theme.background;
+ if(theme.roles.headerText.mode==='auto')vars['--theme-header-text']=contrast(theme.background,siteBrand.petrol)>=contrast(theme.background,siteBrand.ivory)?siteBrand.petrol:siteBrand.ivory;
  vars['--theme-decoration-text']=contrast(vars['--theme-decoration'],siteBrand.petrol)>=contrast(vars['--theme-decoration'],siteBrand.ivory)?siteBrand.petrol:siteBrand.ivory;
  return vars;
 }

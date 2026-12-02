@@ -38,7 +38,7 @@
 .site-shell[data-site-brand] .ds-field input:focus-visible,.site-shell[data-site-brand] textarea:focus-visible,.site-shell[data-site-brand] select:focus-visible{outline-offset:3px}
 .site-shell[data-site-brand] .ds-badge{font-size:.875rem;font-weight:500}
 .site-shell[data-site-brand] .ds-empty__symbol{content:url('/brand/2026/icons/icon-think-teal.svg');padding:.4rem;background:var(--ivory);border-radius:1rem}
-.site-shell[data-site-brand] .ds-brand-symbol,.site-shell[data-site-brand] .ds-loading-mark{content:url('/brand/2026/logos/logo-compactdie-color.svg')}
+.site-shell[data-site-brand] .ds-brand-symbol{content:url('/brand/2026/logos/logo-compactdie-color.svg')}
 .site-shell[data-site-brand] .ds-loading .ds-loading-mark{inline-size:3rem;block-size:3rem}
 .site-shell[data-site-brand] .ds-alert{border-radius:var(--radius-control);border-color:var(--theme-card-border);border-inline-start:4px solid var(--theme-decoration)}
 .site-shell[data-site-brand] .ds-alert--error{border-inline-start-color:var(--coral)}
@@ -65,3 +65,23 @@
 .site-shell[data-site-brand] main[tabindex="-1"]:focus-visible{outline:none}
 .site-shell[data-site-brand] .brand-logo:not(.brand-logo--official){background:var(--ivory);border-radius:.6rem;overflow:hidden}.site-shell[data-site-brand] .site-header :focus-visible{outline-color:var(--theme-header-text)}.site-shell[data-site-brand] .site-footer :focus-visible{outline-color:var(--theme-footer-text)}
 .site-shell[data-site-brand] .brand-logo{display:flex;align-items:center;justify-content:center}.site-shell[data-site-brand] .brand-logo .ds-logo{min-inline-size:0;min-block-size:0;max-inline-size:100%;max-block-size:100%}
+/* Refined header and banner: image pixels and carousel geometry stay unchanged. */
+.site-shell[data-site-brand] .site-header{background:var(--color-background);border-color:color-mix(in srgb,var(--theme-header-text) 18%,var(--color-background));padding-block:1rem;box-shadow:none}
+.site-shell[data-site-brand] .site-header::before,.site-shell[data-site-brand] .site-header::after{display:none;content:none;background:none}
+.site-shell[data-site-brand] .brand-logo{inline-size:13rem;block-size:5rem;padding:.35rem .5rem;flex:0 0 13rem;box-sizing:border-box;background:transparent;border:0;border-radius:0;overflow:visible}
+.site-shell[data-site-brand] .brand-logo:not(.brand-logo--official){background:transparent;border-radius:0;overflow:visible}
+.site-shell[data-site-brand] .brand-logo .ds-logo{display:block;inline-size:100%;block-size:100%;min-inline-size:0;min-block-size:0;max-inline-size:100%;max-block-size:100%;object-fit:contain;object-position:center;filter:none}
+.site-shell[data-site-brand] .banner-bleed,.site-shell[data-site-brand] .banner-track,.site-shell[data-site-brand] .banner-controls,.site-shell[data-site-brand] .banner-slide--with-image,.site-shell[data-site-brand] .banner-slide--with-image .banner-copy,.site-shell[data-site-brand] .banner-button-slot{background-color:var(--color-background);border-color:color-mix(in srgb,var(--theme-text) 18%,var(--color-background));box-shadow:none}
+.site-shell[data-site-brand] .banner-bleed+.home-featured-section{border-color:color-mix(in srgb,var(--theme-text) 18%,var(--color-background))}
+.site-shell[data-site-brand] .ds-loading .ds-loading-mark{inline-size:7.5rem;block-size:4.5rem;object-fit:contain}
+.site-shell[data-site-brand] .logo-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-block:1rem}
+.site-shell[data-site-brand] .logo-choice{display:grid;min-inline-size:0;grid-template-rows:8rem auto;padding:0;border:2px solid var(--theme-card-border);border-radius:1rem;overflow:hidden;background:var(--theme-card-bg);color:var(--theme-card-text);cursor:pointer;font:inherit}
+.site-shell[data-site-brand] .logo-choice[aria-checked=true]{border-color:var(--theme-link);outline:2px solid var(--theme-link);outline-offset:3px}
+.site-shell[data-site-brand] .logo-choice-art{display:flex;align-items:center;justify-content:center;padding:1rem;min-block-size:0}
+.site-shell[data-site-brand] .logo-choice-art img{inline-size:100%;block-size:100%;min-block-size:0;object-fit:contain;filter:none}
+.site-shell[data-site-brand] .logo-choice-caption{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.75rem;font-size:.875rem;border-block-start:1px solid var(--theme-card-border)}
+.site-shell[data-site-brand] .logo-live-preview{display:flex;align-items:center;justify-content:center;min-block-size:9rem;padding:1rem;border:1px solid var(--theme-card-border);border-radius:1rem;margin-block:1.5rem}
+.site-shell[data-site-brand] .theme-preview-logo{inline-size:10rem;block-size:4.5rem;object-fit:contain}
+@media(max-width:680px){.site-shell[data-site-brand] .site-header{padding-block:.5rem;min-block-size:5.5rem}.site-shell[data-site-brand] .brand-logo,.site-shell[data-site-brand] .brand-logo:has(picture){inline-size:8rem;flex-basis:8rem;block-size:4rem;padding:.3rem}.site-shell[data-site-brand] .logo-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.site-shell[data-site-brand] .logo-choice{grid-template-rows:6.5rem auto}.site-shell[data-site-brand] .logo-choice-caption{display:grid;font-size:.875rem}}
+.site-shell[data-site-brand] .site-logo-settings .admin-file small{color:var(--theme-card-text)}
+.site-shell[data-site-brand] .logo-choice[aria-checked=true]{border-color:var(--theme-card-text);outline-color:var(--theme-card-text)}

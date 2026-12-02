@@ -1,7 +1,10 @@
 import type {SiteTheme} from './brand-theme';
 export type HomeSection='hero'|'about'|'banners'|'featured'|'games'|'purchase'|'faq';
+export type SiteLogoVariant='primary-color'|'horizontal-color'|'compactdie-color'|'primary-monoteal'|'primary-reverse'|'horizontal-monoivory';
+export interface SiteLoadingLogo {mode:'auto'|'official'|'custom';variant:SiteLogoVariant|null;url:string|null}
 export interface SiteContent {
   name:string;tagline:string;logoUrl:string|null;
+  loadingLogo?:SiteLoadingLogo;
   heroEyebrow:string;heroTitle:string;heroDescription:string;heroButton:string;
   heroImageUrl:string|null;heroImageVisible:boolean;
   aboutTitle:string;aboutText:string;purchaseText:string;footerText:string;storeUrl:string|null;

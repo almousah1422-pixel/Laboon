@@ -33,8 +33,8 @@ export async function deleteSiteImage(uid:string,secret:unknown,input:unknown){
  if(url.origin!=='https://firebasestorage.googleapis.com'||!url.pathname.startsWith(prefix)||url.searchParams.get('alt')!=='media'||!url.searchParams.get('token'))throw new HttpsError('permission-denied','يمكن حذف الصور التي رفعتها إدارة لعبون فقط.');
  let path:string;try{path=decodeURIComponent(url.pathname.slice(prefix.length));}catch{throw new HttpsError('invalid-argument','رابط الصورة غير صالح.');}
  const safeUid=uid.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(!new RegExp(`^site-assets/${safeUid}/[0-9a-f-]{36}\\.(?:jpg|png|webp)$`).test(path))throw new HttpsError('permission-denied','يمكن حذف الصور التي رفعتها إدارة لعبون فقط.');
- const firestore=getFirestore(),snapshot=await firestore.doc('siteContent/main').get(),content=snapshot.data()?.content as {logoUrl?:unknown;heroImageUrl?:unknown;banners?:Array<{imageUrl?:unknown}>}|undefined;
- const references=[content?.logoUrl,content?.heroImageUrl,...(Array.isArray(content?.banners)?content.banners.map(item=>item?.imageUrl):[])];
+ const firestore=getFirestore(),snapshot=await firestore.doc('siteContent/main').get(),content=snapshot.data()?.content as {logoUrl?:unknown;loadingLogo?:{url?:unknown};heroImageUrl?:unknown;banners?:Array<{imageUrl?:unknown}>}|undefined;
+ const references=[content?.logoUrl,content?.loadingLogo?.url,content?.heroImageUrl,...(Array.isArray(content?.banners)?content.banners.map(item=>item?.imageUrl):[])];
  if(references.some(value=>value===urlText))throw new HttpsError('failed-precondition','لا يمكن حذف صورة ما زالت مستخدمة في الموقع.');
  await bucket.file(path).delete({ignoreNotFound:true});return{deleted:true};
 }

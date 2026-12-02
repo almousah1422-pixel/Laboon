@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ComponentPropsWithRef, type InputHTMLAttributes, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, type ComponentPropsWithRef, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Link, type LinkProps } from 'react-router';
 import { brand } from './brand';
 export type Tone = 'neutral' | 'success' | 'error' | 'info';
@@ -9,8 +9,10 @@ export function Wordmark() {
 export function BrandSymbol({ className = '' }: { className?: string }) {
   return <img className={`ds-brand-symbol ${className}`} src="/brand/laboon-symbol.png" alt="" aria-hidden="true" decoding="async"/>;
 }
+export const LoadingLogoContext=createContext<string|null>(null);
 function LoadingMark({ className = '' }: { className?: string }) {
-  return <img className={`ds-loading-mark ${className}`} src="/brand/laboon-symbol.png" alt="" aria-hidden="true" decoding="async"/>;
+  const platformLogo=useContext(LoadingLogoContext);
+  return <img className={`ds-loading-mark ${className}`} src={platformLogo||"/brand/laboon-symbol.png"} alt="" aria-hidden="true" decoding="async"/>;
 }
 export type BrandIconName = 'add';
 export function BrandIcon({ name, className = '' }: { name: BrandIconName; className?: string }) {
