@@ -64,3 +64,4 @@
 .site-shell[data-site-brand] .subscribe-step-number{color:var(--theme-heading)}
 .site-shell[data-site-brand] main[tabindex="-1"]:focus-visible{outline:none}
 .site-shell[data-site-brand] .brand-logo:not(.brand-logo--official){background:var(--ivory);border-radius:.6rem;overflow:hidden}.site-shell[data-site-brand] .site-header :focus-visible{outline-color:var(--theme-header-text)}.site-shell[data-site-brand] .site-footer :focus-visible{outline-color:var(--theme-footer-text)}
+.site-shell[data-site-brand] .brand-logo{display:flex;align-items:center;justify-content:center}.site-shell[data-site-brand] .brand-logo .ds-logo{min-inline-size:0;min-block-size:0;max-inline-size:100%;max-block-size:100%}
