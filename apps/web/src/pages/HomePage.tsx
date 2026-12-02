@@ -1,21 +1,13 @@
 import {useEffect,useState} from 'react';
-import {Link} from 'react-router';
-import {Alert,BrandSymbol,Button,Card,EmptyState,LinkButton,LoadingState} from '../../../../packages/design-system';
+import {Alert,Button,Card,EmptyState,LinkButton,LoadingState} from '../../../../packages/design-system';
 import {getPublicGame} from '../../../../packages/core/game-registry/service';
 import {authError} from '../../../../packages/core/auth';
 import type {PublicGame} from '../../../../packages/shared-types/games';
-import type {SiteContent} from '../../../../packages/shared-types/site-content';
 import {useSiteContent} from '../app/SiteContentProvider';
 import {BrandMark} from '../components/BrandMarks';
 import {GameCover} from '../components/GameCover';
+import {BannerCarousel} from '../components/BannerCarousel';
 function GameCards({items}:{items:PublicGame[]}){return <div className="subscription-grid">{items.map((game,index)=><Card key={game.id}><BrandMark symbol={([2,3,4,5,6,7,8,1] as const)[index%8]} className="card-brand-mark"/><GameCover src={game.coverImageUrl||game.imageUrl} alt={game.name}/><h3>{game.name}</h3>{game.description&&<p>{game.description}</p>}<div className="actions"><LinkButton to={`/games/${game.id}`}>تفاصيل اللعبة</LinkButton>{game.purchaseUrl&&<a className="ds-button ds-button--secondary" href={game.purchaseUrl} target="_blank" rel="noopener noreferrer">شراء الاشتراك</a>}</div></Card>)}</div>;}
-function BannerCarousel({banners,cornerStyle}:{banners:SiteContent['banners'];cornerStyle:SiteContent['bannerCornerStyle']}){
- const saved=banners.filter(b=>!b.hidden&&(b.title||b.text||b.imageUrl||b.href));const isDefault=saved.length===0;const visible=isDefault?[{title:'جمعتكم أحلى مع لعبون',text:'اكتشفوا ألعابًا تجمعكم وتحوّل كل جلسة إلى لحظة حلوة.',imageUrl:null,href:null,buttonText:'مشاهدة الألعاب',buttonVisible:true}]:saved;const [index,setIndex]=useState(0);const [paused,setPaused]=useState(false);
- useEffect(()=>{setIndex(i=>Math.min(i,Math.max(visible.length-1,0)));},[visible.length]);
- useEffect(()=>{if(visible.length<2||paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=window.setInterval(()=>setIndex(i=>(i+1)%visible.length),5500);return()=>window.clearInterval(timer);},[visible.length,paused]);
- if(!visible.length)return null;const banner=visible[index];const hasCopy=Boolean(banner.title||banner.text||(banner.buttonVisible&&banner.buttonText));const move=(direction:number)=>setIndex(i=>(i+direction+visible.length)%visible.length);
- return <section className={`banner-bleed banner-bleed--${cornerStyle}`} aria-label="إعلانات لعبون" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setPaused(false);}}><div className={`banner-slide${banner.imageUrl?' banner-slide--with-image':''}`} key={index}>{banner.imageUrl&&<img className="banner-image" src={banner.imageUrl} alt="" decoding="async" fetchPriority="high"/>}{!banner.imageUrl&&<div className="banner-shade"/>}{hasCopy&&<div className="banner-copy">{banner.title&&<h2>{banner.title}</h2>}{banner.text&&<p>{banner.text}</p>}{banner.buttonVisible&&banner.buttonText&&banner.href?.startsWith('/')&&<Link className="ds-button ds-button--primary" to={banner.href}>{banner.buttonText}</Link>}{banner.buttonVisible&&banner.buttonText&&banner.href&&!banner.href.startsWith('/')&&<a className="ds-button ds-button--primary" href={banner.href} target="_blank" rel="noopener noreferrer">{banner.buttonText}</a>}{banner.buttonVisible&&banner.buttonText&&!banner.href&&isDefault&&<LinkButton to="/games">{banner.buttonText}</LinkButton>}</div>}</div>{visible.length>1&&<div className="banner-controls"><Button type="button" variant="secondary" aria-label="البنر السابق" onClick={()=>move(-1)}>→</Button><div className="banner-dots" aria-label="اختيار البنر">{visible.map((item,i)=><button key={i} type="button" className="banner-dot" aria-label={item.title||`البنر ${i+1}`} aria-current={i===index?'true':undefined} onClick={()=>setIndex(i)}/>)}</div><Button type="button" variant="secondary" aria-label="البنر التالي" onClick={()=>move(1)}>←</Button></div>}</section>;
-}
 export function HomePage(){
  const {content:c,error,refresh}=useSiteContent();const [featured,setFeatured]=useState<PublicGame[]>([]),[gamesError,setGamesError]=useState(''),[loading,setLoading]=useState(true),[retry,setRetry]=useState(0);
  const ids=JSON.stringify(c?.featuredGameIds||[]);

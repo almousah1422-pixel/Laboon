@@ -155,3 +155,20 @@ html,body,#root{min-block-size:100%;background-color:var(--color-background)}bod
 
 .privacy-block-list{display:grid;gap:1rem}.privacy-block{padding:1rem;border:1px solid var(--theme-card-border);border-radius:.9rem}.privacy-block-editable{min-block-size:4rem;padding:.75rem;border:1px solid var(--theme-field-border);border-radius:.7rem;background:var(--theme-field-bg);color:var(--theme-field-text);line-height:1.8;white-space:pre-wrap;outline-color:var(--theme-link)}.privacy-block-editable:empty::before{content:'اكتب المحتوى هنا';color:var(--theme-muted);pointer-events:none}.privacy-block-editable:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-link) 18%,transparent)}.privacy-list-items{display:grid;gap:.75rem}.privacy-list-item{display:flex;align-items:flex-start;gap:.5rem}.privacy-list-number{min-inline-size:2rem;padding-block:.7rem;text-align:center;font-weight:700}.privacy-list-content{flex:1;min-inline-size:0;display:grid;gap:.35rem}
 
+
+/* Stable carousel geometry: inactive slides still size the shared grid. */
+.banner-track{display:grid;isolation:isolate}
+.banner-track>.banner-slide{grid-area:1/1;min-inline-size:0;visibility:hidden;pointer-events:none}
+.banner-track>.banner-slide[data-active=true]{visibility:visible;pointer-events:auto}
+.banner-track>.banner-slide--with-image{display:grid;grid-template-rows:auto 1fr;align-content:start}
+.banner-track .banner-slide--with-image .banner-image{aspect-ratio:1717/916;inline-size:100%;block-size:auto;min-block-size:0;object-fit:contain}
+.banner-track .banner-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:clamp(1.25rem,3vw,2.5rem)}
+.banner-track .banner-slide--with-image .banner-copy{inline-size:100%;margin:0;padding:.75rem 0 0;background:transparent;justify-content:flex-start}
+.banner-track .banner-copy h2{margin-block:0 .5rem}
+.banner-track .banner-copy>p{margin-block:0 .75rem}
+.banner-button-slot{display:flex;align-items:center;min-block-size:2.75rem;max-inline-size:100%}
+.banner-button-slot .ds-button{min-block-size:2.75rem;padding-block:.5rem;white-space:normal}
+.banner-controls{padding-block:.75rem 0}
+.banner-bleed{padding-block-end:.875rem}
+.banner-bleed+.home-featured-section{border-block-start:1px solid color-mix(in srgb,var(--theme-heading) 24%,transparent);padding-block-start:1.25rem}
+@media(max-width:680px){.banner-track .banner-copy{padding-block:1.5rem}.banner-track .banner-slide--with-image .banner-copy{padding:.5rem 0 0}.banner-bleed{padding-block-end:.75rem}}

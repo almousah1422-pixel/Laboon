@@ -25,3 +25,5 @@ apps/web/public/secret-hitler/
 /firebase.deploy.generated.json
 
 gha-creds-*.json
+
+/functions/seo-shell.html

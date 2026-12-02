@@ -1,4 +1,22 @@
 import {readFileSync} from 'node:fs';
+export function validateDeploymentSelection(mode,selected){
+  if(!['development','production'].includes(mode))throw Error('بيئة نشر غير صالحة');
+  if(selected===undefined)return;
+  if(mode==='production'&&selected!=='hosting')throw Error('الإنتاج يسمح بصفحة ترقبوا على Hosting فقط؛ الإطلاق الكامل يحتاج موافقة مستقلة وتغييرًا مراجعًا.');
+  const services=new Set(['hosting','firestore','storage','functions']);
+  const source=readFileSync(new URL('../functions/src/index.ts',import.meta.url),'utf8');
+  const names=new Set([...source.matchAll(/export const ([A-Za-z][A-Za-z0-9_]*)\s*=/g)].map(x=>x[1]));
+  if(!selected||selected.split(',').some(value=>!services.has(value)&&!(mode==='development'&&/^functions:[A-Za-z][A-Za-z0-9_]*$/.test(value)&&names.has(value.slice(10)))))throw Error('نطاق نشر غير صالح');
+}
+export function pairedSeoDeployment(mode,selected){
+  validateDeploymentSelection(mode,selected);
+  if(mode!=='development'||!selected)return selected;
+  const services=new Set(selected.split(','));
+  // The HTTP service carries the matching Vite shell; deploy it with its assets.
+  if(services.has('hosting')&&!services.has('functions'))services.add('functions:seoRobots');
+  if(services.has('functions:seoRobots')||services.has('functions'))services.add('hosting');
+  return [...services].join(',');
+}
 export function assertDeploymentReady(config){
   if(config.deploymentReady===false)throw Error('النشر مؤجل: تجهيز خدمات البيئة والتحقق من جاهزيتها غير مكتملين.');
 }

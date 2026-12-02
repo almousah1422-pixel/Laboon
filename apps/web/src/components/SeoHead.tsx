@@ -1,3 +1,4 @@
+import {environment} from '../../../../packages/core/firebase';
 import {useEffect} from 'react';
 import {useLocation} from 'react-router';
 import {getPublicSeoSettings} from '../../../../packages/core/seo';
@@ -35,7 +36,7 @@ export function SeoHead(){
   let active=true;
   void (async()=>{
    const privatePath=/^\/(admin|account|my-games|sessions|play|activate|auth)(\/|$)/.test(pathname)
-    ||(pathname.startsWith('/games/')&&pathname.includes('/rooms/'));
+    ||/\/rooms?(\/|$)/.test(pathname);
    const root=document.documentElement;
    root.lang='ar';root.dir='rtl';
    try{
@@ -61,13 +62,13 @@ export function SeoHead(){
     const title=settings.seoEnabled?(entry?.title||settings.title):defaultTitle;
     const description=settings.seoEnabled?(entry?.description||settings.description):defaultDescription;
     const candidate=entry?.canonical&&settings.canonical&&new URL(entry.canonical).origin===new URL(settings.canonical).origin?entry.canonical:null;
-    const currentUrl=settings.seoEnabled&&settings.canonical?(candidate||new URL(entry?.slug||pathname,settings.canonical).href):null;
+    const currentUrl=settings.seoEnabled&&!privatePath&&(!!entry||!!game)&&settings.canonical?(candidate||new URL(entry?.slug||pathname,settings.canonical).href):null;
     document.title=title;
     meta('meta[name="description"]',{name:'description'},description);
     const hidden=pageKey==='home'?'hero':pageKey==='games'?'games':pageKey==='subscribe'?'purchase':pageKey||'';
     const unknownRoute=!pageKey&&!game&&!privatePath;
     const hiddenPage=!!(hidden&&content?.hiddenSections.includes(hidden as never));
-    const canIndex=!privatePath&&!unknownRoute&&!hiddenPage&&(!game||visiblePublicGame)&&entry?.indexable!==false;
+    const canIndex=settings.seoEnabled&&!environment.preventIndexing&&!!settings.canonical&&!privatePath&&!unknownRoute&&!hiddenPage&&(!game||visiblePublicGame)&&entry?.indexable!==false;
     meta('meta[name="robots"]',{name:'robots'},settings.allowIndexing&&canIndex?'index,follow':'noindex,nofollow');
     link('canonical',currentUrl);
     meta('meta[property="og:type"]',{'property':'og:type'},'website');
@@ -79,15 +80,15 @@ export function SeoHead(){
     meta('meta[name="twitter:card"]',{name:'twitter:card'},image?'summary_large_image':'summary');
     meta('meta[name="twitter:title"]',{name:'twitter:title'},title);
     meta('meta[name="twitter:description"]',{name:'twitter:description'},description);
-    if(settings.seoEnabled&&settings.favicon)link('icon',settings.favicon);
+    link('icon',settings.seoEnabled?settings.favicon:null);
     if(settings.seoEnabled&&settings.googleVerification)meta('meta[name="google-site-verification"]',{name:'google-site-verification'},settings.googleVerification);
     else document.head.querySelector('meta[name="google-site-verification"]')?.remove();
     const canonicalBase=settings.seoEnabled&&settings.canonical?settings.canonical:undefined;
-    const graph:any[]=[
+    const graph:any[]=settings.seoEnabled&&!privatePath?[
      {'@type':'Organization','name':settings.siteName,'alternateName':settings.englishName,...(canonicalBase?{url:canonicalBase}:{})},
      {'@type':'WebSite','name':settings.siteName,'alternateName':settings.englishName,...(canonicalBase?{url:canonicalBase}:{})}
-    ];
-    if(game&&visiblePublicGame){
+    ]:[];
+    if(settings.seoEnabled&&game&&visiblePublicGame){
      graph.push({'@type':'SoftwareApplication','name':game.name,'description':description||game.description,'image':entry?.image||game.imageUrl||undefined,'operatingSystem':'Web browser','applicationCategory':'GameApplication'});
      if(currentUrl)graph.push({'@type':'BreadcrumbList','itemListElement':[
       {'@type':'ListItem','position':1,'name':'الرئيسية','item':canonicalBase},
@@ -95,13 +96,21 @@ export function SeoHead(){
       {'@type':'ListItem','position':3,'name':game.name,'item':currentUrl}
      ]});
     }
-    jsonld({'@context':'https://schema.org','@graph':graph});
+    document.querySelectorAll('script[type="application/ld+json"]:not(#laboon-jsonld)').forEach(e=>e.remove());
+    if(graph.length)jsonld({'@context':'https://schema.org','@graph':graph});else document.getElementById('laboon-jsonld')?.remove();
+    const optional=(selector:string,attrs:Record<string,string>,value:string|null)=>{if(value)meta(selector,attrs,value);else document.head.querySelector(selector)?.remove();};
+    optional('meta[property="og:url"]',{property:'og:url'},currentUrl);
+    optional('meta[property="og:image:alt"]',{property:'og:image:alt'},image?(entry?.imageAlt||settings.siteName):null);
+    optional('meta[name="twitter:image"]',{name:'twitter:image'},image);
+    optional('meta[name="twitter:image:alt"]',{name:'twitter:image:alt'},image?(entry?.imageAlt||settings.siteName):null);
+    meta('meta[property="og:locale"]',{property:'og:locale'},settings.language==='ar'?'ar_SA':settings.language);
    }catch{
     if(!active)return;
     document.title=defaultTitle;
     meta('meta[name="description"]',{name:'description'},defaultDescription);
     meta('meta[name="robots"]',{name:'robots'},'noindex,nofollow');
-    link('canonical',null);
+    link('canonical',null);link('icon',null);
+    document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]').forEach(e=>e.remove());
     document.head.querySelector('meta[name="google-site-verification"]')?.remove();
    }
   })();

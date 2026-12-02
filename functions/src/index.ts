@@ -11,6 +11,9 @@ import * as siteImages from './site-image-service';
 import * as gameCovers from './game-cover-service';
 import * as codes from './code-administration-service';
 import * as seo from './seo-service';
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {seoModel,renderSeoHtml} from './seo-render';
 import {gameRegistry} from './generated/game-registry.js';
 import {onRequest} from 'firebase-functions/v2/https';
 import * as secretHitler from './secret-hitler/service';
@@ -70,22 +73,32 @@ export const exportCodeBatch=onCall(options,request=>codes.exportCodeBatch(ident
 export const getPublicSeoSettings=onCall(options,()=>seo.getPublicSeoSettings());
 export const getAdminSeoSettings=onCall(options,request=>seo.getAdminSeoSettings(identity(request),request.data?.sessionSecret));
 export const updateSeoSettings=onCall(options,request=>seo.updateSeoSettings(identity(request),request.data?.sessionSecret,request.data||{}));
+const preventSeoIndexing=()=>process.env.LABOON_PREVENT_INDEXING!=='false'||process.env.GCLOUD_PROJECT==='laboon-dev-dmm-2026';
+async function seoContext(){
+ const {getFirestore}=await import('firebase-admin/firestore');const db=getFirestore();
+ const [doc,siteDoc,...docs]=await db.getAll(db.doc('seoSettings/main'),db.doc('siteContent/main'),...gameRegistry.map(g=>db.doc('games/'+g.id)));
+ return {settings:doc.exists?seo.validateSeoSettings(doc.data()!.settings):seo.defaultSeoSettings,hidden:siteDoc.data()?.content?.hiddenSections||[],games:gameRegistry.map((g,i)=>({id:g.id,name:docs[i].data()?.name||g.defaultName,description:docs[i].data()?.description||'',imageUrl:docs[i].data()?.imageUrl||null,visible:docs[i].data()?.visible===true}))};
+}
 export const seoRobots=onRequest({region},async(req,res)=>{
-  const {getFirestore}=await import('firebase-admin/firestore');const db=getFirestore();const doc=await db.doc('seoSettings/main').get();const settings=doc.exists?seo.validateSeoSettings(doc.data()!.settings):seo.defaultSeoSettings;
-  const lines=['User-agent: *','Allow: /'];if(settings.allowIndexing&&settings.canonical)lines.push(`Sitemap: ${new URL('/sitemap.xml',settings.canonical).href}`);
-  res.set('Content-Type','text/plain; charset=utf-8').set('Cache-Control','public, max-age=60').status(200).send(`${lines.join('\n')}\n`);
+ try{
+  const {settings,hidden,games}=await seoContext();const prevent=preventSeoIndexing();
+  res.set('Cache-Control','no-store');
+  if(req.path==='/robots.txt'){
+   const enabled=settings.seoEnabled&&settings.allowIndexing&&!prevent&&!!settings.canonical;
+   res.type('text/plain').status(200).send('User-agent: *\n'+(enabled?'Allow: /\nSitemap: '+new URL('/sitemap.xml',settings.canonical).href+'\n':'Disallow: /\n'));return;
+  }
+  const shell=await readFile(join(__dirname,'../seo-shell.html'),'utf8');
+  const model=seoModel(settings,req.path,hidden,games,prevent);
+  res.set('X-Robots-Tag',model.indexable?'index, follow':'noindex, nofollow').type('html').status(200).send(renderSeoHtml(shell,settings,req.path,hidden,games,prevent));
+ }catch{res.set('X-Robots-Tag','noindex, nofollow').status(503).send('SEO page temporarily unavailable');}
 });
 export const seoSitemap=onRequest({region},async(req,res)=>{
-  if(req.path!=='/sitemap.xml'){res.status(404).send('Not found');return;}
-  const {getFirestore}=await import('firebase-admin/firestore');const db=getFirestore();const doc=await db.doc('seoSettings/main').get();const settings=doc.exists?seo.validateSeoSettings(doc.data()!.settings):seo.defaultSeoSettings;
-  const origin=settings.canonical;
-  if(!settings.allowIndexing||!origin){res.set('Content-Type','application/xml; charset=utf-8').set('Cache-Control','public, max-age=60').status(200).send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');return;}
-  const site=await db.doc('siteContent/main').get();const hidden=new Set<string>(site.data()?.content?.hiddenSections||[]);const pages=seo.seoPages.keys.filter(key=>settings.allowIndexing&&settings.pages[key].indexable&&!hidden.has(key==='home'?'hero':key==='games'?'games':key==='subscribe'?'purchase':key));
-  const siteHost=new URL(origin).host;const locs=pages.map(key=>settings.pages[key].canonical||new URL(settings.pages[key].slug||seo.seoPages.paths[key],origin).href).filter(loc=>{try{return new URL(loc).host===siteHost;}catch{return false;}});
-  const defs=gameRegistry;const docs=defs.length?await db.getAll(...defs.map(g=>db.doc(`games/${g.id}`))):[];
-  defs.forEach((game,i)=>{const data=docs[i].data();const item=settings.games[game.id];if(data?.visible===true&&!hidden.has('games')&&settings.allowIndexing&&item?.indexable!==false){const path=item?.slug||`/games/${game.id}`;locs.push(item?.canonical||new URL(path,origin).href);}});
-  const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...new Set(locs)].map(loc=>`<url><loc>${String(loc).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</loc></url>`).join('')+'</urlset>';
-  res.set('Content-Type','application/xml; charset=utf-8').set('Cache-Control','public, max-age=300').status(200).send(xml);
+ if(req.path!=='/sitemap.xml'){res.status(404).send('Not found');return;}
+ const {settings,hidden,games}=await seoContext();const prevent=preventSeoIndexing();
+ const paths=[...Object.values(settings.pages).map(e=>e.slug),...games.map(g=>settings.games[g.id]?.slug||'/games/'+g.id)];
+ const locs=paths.map(path=>seoModel(settings,path,hidden,games,prevent)).filter(m=>m.indexable&&m.canonical).map(m=>m.canonical!);
+ const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...new Set(locs)].map(loc=>'<url><loc>'+loc.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</loc></url>').join('')+'</urlset>';
+ res.set('Content-Type','application/xml; charset=utf-8').set('Cache-Control','no-store').status(200).send(xml);
 });
 export const secretHitlerCreateRoom=secretHitler.secretHitlerCreateRoom;
 export const secretHitlerIssueGuestIdentity=secretHitler.secretHitlerIssueGuestIdentity;

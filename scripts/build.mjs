@@ -12,3 +12,8 @@ if(config.preventIndexing){
   await writeFile(`${webDist}/robots.txt`,'User-agent: *\nDisallow: /\n');
 }
 await writeFile(`${webDist}/noindex.html`,html.replace('<meta name="robots" content="index,follow"/>','<meta name="robots" content="noindex,nofollow"/>'));
+
+// A static index.html wins over Hosting rewrites; keep the SPA shell in the SEO service.
+await copyFile(`${webDist}/index.html`,`${root}/functions/seo-shell.html`);
+await (await import('node:fs/promises')).rename(`${webDist}/index.html`,`${webDist}/spa.html`);
+// Keep development's static crawl block: the Functions frontend reserves /robots.txt.
