@@ -8,6 +8,7 @@ import '../../../packages/design-system/tokens.css';
 import '../../../packages/design-system/components.css';
 import './styles/global.css';
 import './styles/site-brand.css';
+import './styles/platform-chrome.css';
 import {primeSiteVisuals} from './styles/site-visual-cache';
 primeSiteVisuals(location.pathname);
 
