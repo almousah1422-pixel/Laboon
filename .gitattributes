@@ -1,2 +1,3 @@
-# Preserve supplied identity files byte-for-byte, including SVG line endings.
-apps/web/public/brand/2026/** -text
+# Preserve supplied SVG and PNG identity assets byte-for-byte.
+apps/web/public/brand/2026/**/*.svg -text
+apps/web/public/brand/2026/**/*.png -text
