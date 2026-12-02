@@ -57,4 +57,17 @@ describe('site content callable integration',()=>{
  });
  test('malformed loading settings remain rejected through the authenticated save endpoint',async()=>{for(const loadingLogo of [{mode:'official',variant:'invented',url:null},{mode:'custom',variant:null,url:'javascript:alert(1)'},{mode:'auto',variant:null,url:null,unexpected:true}])assert.equal((await call('updateSiteContent',manager,update({loadingLogo}))).error?.status,'INVALID_ARGUMENT');});
 
+ test('independent header colors and six logos persist through authenticated save and reload',async()=>{
+  const colors=['#123B3A','#F3EDE1','#F27A5E','#D9F36A','#D9C39A'],variants=['primary-color','horizontal-color','compactdie-color','primary-monoteal','primary-reverse','horizontal-monoivory'];let current=initial;
+  for(const background of colors)for(const header of [null,...colors]){
+   const editor=await user();await db.doc('adminRoles/'+editor.localId).set({role:'admin',active:true,permissions:['site.manage'],gameIds:[],revision:1});
+   for(const variant of variants){
+   const theme={...current.content.theme,background,roles:{...current.content.theme.roles,headerBackground:header?{mode:'manual',color:header}:{mode:'auto',color:null}}};
+   const logoUrl='/brand/2026/logos/logo-'+variant+'.svg';
+   const saved=await call('updateSiteContent',editor,{content:{...current.content,theme,logoUrl},expectedRevision:current.revision,operationId:randomUUID()});assert.ok(saved.result,JSON.stringify(saved));current=saved.result;
+   const publicRead=(await call('getPublicSiteContent')).result.content;assert.deepEqual(publicRead.theme,theme);assert.equal(publicRead.logoUrl,logoUrl);
+  }}
+  assert.deepEqual((await call('getAdminSiteContent',manager)).result,current);
+ });
+
 });

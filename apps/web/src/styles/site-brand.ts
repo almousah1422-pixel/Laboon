@@ -11,10 +11,13 @@ export function siteBrandVars(input?:SiteTheme){
   for(const [fg,bg] of [['headerText','headerBackground'],['footerText','footerBackground'],['primaryButtonText','primaryButtonBackground']] as const)if(theme.roles[fg].mode==='auto'){const background=vars[THEME_ROLE_META[bg].variable];vars[THEME_ROLE_META[fg].variable]=contrast(background,siteBrand.petrol)>=contrast(background,siteBrand.ivory)?siteBrand.petrol:siteBrand.ivory;}
   vars['--color-border']=vars['--theme-card-border'];vars['--color-action']=vars['--theme-primary-bg'];vars['--color-action-text']=vars['--theme-primary-text'];
  }
- // The header always follows the selected site background without rewriting saved manual roles.
- vars['--theme-header-bg']=theme.background;
- if(theme.roles.headerText.mode==='auto')vars['--theme-header-text']=contrast(theme.background,siteBrand.petrol)>=contrast(theme.background,siteBrand.ivory)?siteBrand.petrol:siteBrand.ivory;
+ // Reuse the persisted role: auto follows the site, manual is independent.
+ const header=headerBackground(theme);
+ vars['--theme-header-bg']=header;
+ // Header controls always stay readable; stored advanced text preferences are preserved.
+ vars['--theme-header-text']=contrast(header,siteBrand.petrol)>=contrast(header,siteBrand.ivory)?siteBrand.petrol:siteBrand.ivory;
  vars['--theme-decoration-text']=contrast(vars['--theme-decoration'],siteBrand.petrol)>=contrast(vars['--theme-decoration'],siteBrand.ivory)?siteBrand.petrol:siteBrand.ivory;
  return vars;
 }
+export function headerBackground(theme:SiteTheme){return theme.roles.headerBackground.mode==='manual'&&theme.roles.headerBackground.color?theme.roles.headerBackground.color:theme.background;}
 export function officialLogo(background:string){return '/brand/2026/logos/logo-horizontal-'+(contrast(background,siteBrand.ivory)>contrast(background,siteBrand.petrol)?'reverse':'color')+'.svg';}

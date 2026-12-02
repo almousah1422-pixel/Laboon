@@ -43,7 +43,8 @@ export function EmptyState({ title, children, action }: { title: string; childre
   return <div className="ds-empty"><BrandIcon name="add" className="ds-empty__symbol"/><h2>{title}</h2><p>{children}</p>{action}</div>;
 }
 export function LoadingState({ label = 'جارٍ التحميل…' }: { label?: string }) {
-  return <div className="ds-loading" role="status"><LoadingMark/><span>{label}</span></div>;
+  const platformLogo=useContext(LoadingLogoContext);
+  return <div className={`ds-loading${platformLogo?' ds-loading--platform':''}`} role="status"><LoadingMark/>{!platformLogo&&<span>{label}</span>}</div>;
 }
 export function Dialog({ open, title, children, onClose }: { open: boolean; title: string; children: ReactNode; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
