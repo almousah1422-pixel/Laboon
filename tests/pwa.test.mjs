@@ -16,18 +16,18 @@ function harness({fail=false,keys=[]}={}){
 }
 test('manifest uses Arabic identity, standalone home and portable same-origin URLs',()=>{
  const m=JSON.parse(read('public/manifest.webmanifest'));assert.equal(m.name,'لعبون');assert.equal(m.short_name,'لعبون');assert.equal(m.lang,'ar');assert.equal(m.dir,'rtl');assert.equal(m.display,'standalone');assert.equal(m.start_url,'/');assert.equal(m.scope,'/');assert.equal(m.id,'/');
- for(const purpose of ['any','maskable'])for(const size of [192,512]){const icon=m.icons.find(i=>i.sizes===`${size}x${size}`&&i.purpose===purpose);assert.ok(icon);assert.ok(icon.src.startsWith('/pwa/'));assert.match(icon.src,/\?v=20261203-lime3$/);const png=PNG.sync.read(readFileSync('apps/web/public'+new URL(icon.src,'https://local.test').pathname));assert.equal(png.width,size);assert.equal(png.height,size);if(purpose==='maskable')for(let p=3;p<png.data.length;p+=4)assert.equal(png.data[p],255);}
+ for(const purpose of ['any','maskable'])for(const size of [192,512]){const icon=m.icons.find(i=>i.sizes===`${size}x${size}`&&i.purpose===purpose);assert.ok(icon);assert.ok(icon.src.startsWith('/pwa/'));assert.match(icon.src,/\?v=20261203-lime4$/);const png=PNG.sync.read(readFileSync('apps/web/public'+new URL(icon.src,'https://local.test').pathname));assert.equal(png.width,size);assert.equal(png.height,size);if(purpose==='maskable')for(let p=3;p<png.data.length;p+=4)assert.equal(png.data[p],255);}
  const apple=PNG.sync.read(readFileSync('apps/web/public/pwa/apple-touch-icon.png'));assert.equal(apple.width,180);assert.equal(apple.height,180);
 });
 test('all icon variants use lime artwork on opaque petrol without light margins',()=>{
- for(const name of ['icon-192','icon-512','apple-touch-icon','maskable-192','maskable-512']){const png=PNG.sync.read(readFileSync(`apps/web/public/pwa/${name}.png`));let limeCount=0;for(let p=0;p<png.data.length;p+=4){assert.ok(png.data[p+2]<=106,'No ivory/white pixels');assert.equal(png.data[p+3],255);if(png.data[p]>150)limeCount++;}assert.ok(limeCount>png.width*png.height*.7);assert.deepEqual([...png.data.subarray(0,4)],[18,59,58,255]);}
+ for(const name of ['icon-192','icon-512','apple-touch-icon','maskable-192','maskable-512']){const png=PNG.sync.read(readFileSync(`apps/web/public/pwa/${name}.png`));let limeCount=0;for(let p=0;p<png.data.length;p+=4){assert.ok(png.data[p+2]<=106,'No ivory/white pixels');assert.equal(png.data[p+3],255);if(png.data[p]>150)limeCount++;}assert.ok(limeCount>png.width*png.height*.6);assert.deepEqual([...png.data.subarray(0,4)],[18,59,58,255]);}
 });
-test('full-size official reverse die retains three uncut petrol diamonds in the safe circle',()=>{
+test('official reverse die retains three uncut petrol diamonds and a light petrol margin',()=>{
  for(const name of ['icon-192','icon-512','apple-touch-icon','maskable-192','maskable-512']){
   const png=PNG.sync.read(readFileSync(`apps/web/public/pwa/${name}.png`)),size=png.width,seen=new Set();let diamonds=0;
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){const p=(y*size+x)*4;const i=y*size+x;if(png.data[p]<100&&!seen.has(i)){const component=[],todo=[i];let border=false;seen.add(i);while(todo.length){const j=todo.pop(),jx=j%size,jy=Math.floor(j/size);component.push(j);if(jx===0||jy===0||jx===size-1||jy===size-1)border=true;for(const [nx,ny] of [[jx-1,jy],[jx+1,jy],[jx,jy-1],[jx,jy+1]]){if(nx<0||ny<0||nx>=size||ny>=size)continue;const k=ny*size+nx;if(!seen.has(k)&&png.data[k*4]<100){seen.add(k);todo.push(k);}}}if(!border){diamonds++;assert.ok(component.length>size*size*.01);for(const j of component)assert.ok(Math.hypot(j%size+.5-size/2,Math.floor(j/size)+.5-size/2)<=size*.4);}}}
   assert.equal(diamonds,3,name);
-  for(const [x,y] of [[0,size/2],[size-1,size/2],[size/2,size-1]])assert.ok(png.data[(Math.floor(y)*size+Math.floor(x))*4]>150,'Lime die fills the canvas without added margins');
+  const margin=Math.round(size*.05);for(let y=0;y<size;y++)for(let x=0;x<size;x++){if(x<margin||y<margin||x>=size-margin||y>=size-margin)assert.deepEqual([...png.data.subarray((y*size+x)*4,(y*size+x)*4+4)],[18,59,58,255]);}
  }
 });
 test('installation caches only generic offline page and never takes over active clients',async()=>{
