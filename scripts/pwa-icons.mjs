@@ -5,11 +5,11 @@ const require=createRequire(root+'package.json');
 const {PNG}=require('pngjs');
 const source=PNG.sync.read(readFileSync(root+'apps/web/public/brand/2026/logos/logo-compactdie-reverse.png'));
 const folder=root+'apps/web/public/pwa/';mkdirSync(folder,{recursive:true});
-// Preserve the original artwork with the requested light 5% petrol margin.
+// Preserve the original artwork with the requested light 10% petrol margin.
 // Every icon uses the requested petrol background behind the original lime die.
 // Composite transparent corners only; preserve the original die and diamonds.
 for(const [name,size,opaque] of [['apple-touch-icon',180,true],['icon-192',192,true],['icon-512',512,true],['maskable-192',192,true],['maskable-512',512,true]]){
- const out=new PNG({width:size,height:size});const margin=Math.round(size*.05),side=size-2*margin;
+ const out=new PNG({width:size,height:size});const margin=Math.round(size*.10),side=size-2*margin;
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const p=(y*size+x)*4;
    if(x<margin||y<margin||x>=size-margin||y>=size-margin){out.data.set([18,59,58,255],p);continue;}
