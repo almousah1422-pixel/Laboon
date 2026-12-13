@@ -46,9 +46,21 @@ writeFileSync(deploymentFile,JSON.stringify(deployment,null,2)+'\n');
 // releasing code that depends on a new index; never delete unrelated indexes.
 if(mode==='development'&&services.split(',').includes('firestore')){
  run('node_modules/firebase-tools/lib/bin/firebase.js',['deploy','--config',deploymentFile,'--project',config.projectId,'--only','firestore','--non-interactive']);
- const require=createRequire(import.meta.url),auth=require('firebase-tools/lib/auth'),account=auth.getGlobalDefaultAccount();
- const token=await auth.getAccessToken(account?.tokens?.refresh_token,['https://www.googleapis.com/auth/cloud-platform']);
- await waitForCatalogueIndex(config,async()=>{const response=await fetch('https://firestore.googleapis.com/v1/projects/'+config.projectId+'/databases/(default)/collectionGroups/games/indexes',{headers:{Authorization:'Bearer '+token.access_token}});if(!response.ok)throw Error('Cannot verify catalogue index readiness.');return (await response.json()).indexes||[];});
+ const require=createRequire(import.meta.url);
+ const auth=require('firebase-tools/lib/auth');
+ const account=auth.getGlobalDefaultAccount();
+ const scopes=['https://www.googleapis.com/auth/cloud-platform'];
+ let accessToken;
+ if(process.env.GOOGLE_APPLICATION_CREDENTIALS||!account?.tokens?.refresh_token){
+  const firebaseRequire=createRequire(require.resolve('firebase-tools/package.json'));
+  const {GoogleAuth}=firebaseRequire('google-auth-library');
+  accessToken=await new GoogleAuth({projectId:config.projectId,scopes}).getAccessToken();
+ }else{
+  const token=await auth.getAccessToken(account.tokens.refresh_token,scopes);
+  accessToken=token.access_token;
+ }
+ if(!accessToken)throw Error('Cannot authenticate the catalogue index readiness check.');
+ await waitForCatalogueIndex(config,async()=>{const response=await fetch('https://firestore.googleapis.com/v1/projects/'+config.projectId+'/databases/(default)/collectionGroups/games/indexes',{headers:{Authorization:'Bearer '+accessToken}});if(!response.ok)throw Error('Cannot verify catalogue index readiness.');return (await response.json()).indexes||[];});
 }
 
 // Publish files first while the former SEO service still references preserved hashes.
