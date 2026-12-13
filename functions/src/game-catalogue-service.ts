@@ -1,4 +1,4 @@
-import {getFirestore,type DocumentData} from 'firebase-admin/firestore';
+import {getFirestore,FieldPath,type DocumentData} from 'firebase-admin/firestore';
 import {HttpsError} from 'firebase-functions/v2/https';
 import {accountRecord,validatePlayerSessionInTransaction} from './session-service';
 import {accessInTransaction,assertPermission} from './permission-service';
@@ -15,7 +15,7 @@ const canRead=(access:AccessProfile,id:string)=>access.role==='super-admin'||acc
 function initial(def:GameDefinition){return{name:def.defaultName,description:'',instructions:'',audience:'',imageUrl:null,coverImageUrl:null,purchaseUrl:null,visible:false,enabled:false,order:0,revision:1,registryManaged:true,...Object.fromEntries(['sessionMode','maxMatchMinutes','waitingMinutes','minParticipants','maxParticipants','teamCount'].filter(key=>def.defaultSettings[key]!==undefined).map(key=>[key,def.defaultSettings[key]]))};}
 function presentation(data:DocumentData):GamePresentation{return{name:data.name,description:data.description||'',instructions:data.instructions||'',audience:data.audience||'',imageUrl:data.imageUrl??null,coverImageUrl:data.coverImageUrl??null,purchaseUrl:data.purchaseUrl??null,order:data.order??0,visible:data.visible===true,enabled:data.enabled===true};}
 function managed(def:GameDefinition,data:DocumentData,access:AccessProfile):ManagedGame{return{...presentation(data),id:def.id,version:def.version,type:def.type,playPath:def.playPath,adminPath:def.adminPath,revision:data.revision||1,canEdit:canEdit(access,def.id)};}
-function publicView(def:GameDefinition,data:DocumentData):PublicGame{const p=presentation(data);return{id:def.id,name:p.name,description:p.description,instructions:p.instructions,audience:p.audience,imageUrl:p.imageUrl,coverImageUrl:p.coverImageUrl,purchaseUrl:p.purchaseUrl,enabled:p.enabled,type:def.type};}
+export function publicView(def:GameDefinition,data:DocumentData):PublicGame{const p=presentation(data);return{id:def.id,name:p.name,description:p.description,instructions:p.instructions,audience:p.audience,imageUrl:p.imageUrl,coverImageUrl:p.coverImageUrl,purchaseUrl:p.purchaseUrl,enabled:p.enabled,type:def.type};}
 function text(value:unknown,label:string,max:number,required=false){if(typeof value!=='string'||value.length>max||required&&!value.trim())throw new HttpsError('invalid-argument',`حقل ${label} غير صالح.`);return value.trim();}
 function url(value:unknown){if(value===null||value==='')return null;if(typeof value!=='string'||value.length>2048)throw new HttpsError('invalid-argument','الرابط غير صالح.');try{const parsed=new URL(value);if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw Error();return parsed.href;}catch{throw new HttpsError('invalid-argument','استخدم رابط HTTPS صالحًا دون بيانات دخول.');}}
 function coverUrl(value:unknown,id:string){const valueUrl=url(value);if(valueUrl===null)return null;let parsed:URL,path='';try{parsed=new URL(valueUrl);path=decodeURIComponent(parsed.pathname.slice(parsed.pathname.indexOf('/o/')+3));}catch{throw new HttpsError('invalid-argument','رابط غلاف اللعبة غير صالح.');}const bucket=process.env.LABOON_STORAGE_BUCKET;if(parsed.origin!=='https://firebasestorage.googleapis.com'||!parsed.pathname.startsWith(`/v0/b/${bucket}/o/`)||!path.startsWith(`game-covers/${id}/`)||parsed.searchParams.get('alt')!=='media'||!parsed.searchParams.has('token'))throw new HttpsError('invalid-argument','استخدم غلافًا مرفوعًا إلى مساحة أغلفة اللعبة في لعبون.');return valueUrl;}
@@ -66,11 +66,20 @@ export function createGameCatalogueService(registry:readonly GameDefinition[]){
   }
   async function listPublicGames(input:{cursor?:unknown}):Promise<PublicGamePage>{
     if(input.cursor!==undefined&&input.cursor!==null)gameId(input.cursor);
-    const docs=registry.length?await db.getAll(...registry.map(def=>db.doc(`games/${def.id}`))):[];
-    const visible=registry.flatMap((def,index)=>docs[index].data()?.visible===true?[{def,data:docs[index].data()!}]:[]).sort((a,b)=>(a.data.order||0)-(b.data.order||0)||a.def.id.localeCompare(b.def.id));
-    const cursor=input.cursor as string|undefined;const at=cursor?visible.findIndex(row=>row.def.id===cursor):-1;
-    if(cursor&&at<0)throw new HttpsError('invalid-argument','تغير ترتيب القائمة. أعد تحميل الألعاب.');const page=visible.slice(at+1,at+21);
-    return{items:page.map(({def,data})=>publicView(def,data)),nextCursor:visible.length>at+21?page.at(-1)!.def.id:null};
+    const cursor=input.cursor as string|undefined;
+    let anchor:DocumentData|undefined;
+    if(cursor){if(!definitions.has(cursor))throw new HttpsError('invalid-argument','تغير ترتيب القائمة. أعد تحميل الألعاب.');anchor=(await db.doc('games/'+cursor).get()).data();if(anchor?.visible!==true)throw new HttpsError('invalid-argument','تغير ترتيب القائمة. أعد تحميل الألعاب.');}
+    // Firestore supports at most 30 disjunctions. Query trusted registry partitions,
+    // merge the bounded candidates, and use a single global (order, id) cursor.
+    const groups:GameDefinition[][]=[];for(let at=0;at<registry.length;at+=30)groups.push(registry.slice(at,at+30) as GameDefinition[]);
+    const batches=await Promise.all(groups.map(async group=>{
+      let query=db.collection('games').where(FieldPath.documentId(),'in',group.map(g=>g.id)).where('visible','==',true).orderBy('order').orderBy(FieldPath.documentId()).limit(21);
+      if(cursor)query=query.startAfter(anchor!.order??0,cursor);
+      return (await query.get()).docs.map(doc=>({def:definitions.get(doc.id)!,data:doc.data()}));
+    }));
+    const candidates=batches.flat().sort((a,b)=>(a.data.order??0)-(b.data.order??0)||(a.def.id<b.def.id?-1:a.def.id>b.def.id?1:0));
+    const page=candidates.slice(0,20);
+    return {items:page.map(({def,data})=>publicView(def,data)),nextCursor:candidates.length>20?page.at(-1)!.def.id:null};
   }
   async function getPublicGame(input:{gameId?:unknown}){const def=definition(input.gameId);const data=(await db.doc(`games/${def.id}`).get()).data();if(data?.visible!==true)throw new HttpsError('not-found','اللعبة غير متاحة للعرض.');return publicView(def,data);}
   async function getPlayableGame(uid:string,secret:unknown,input:{gameId?:unknown}){

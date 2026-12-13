@@ -1,0 +1,2 @@
+import type {SeoSettings} from '../../packages/shared-types/seo.js' with {"resolution-mode":"import"};
+export function publicSeoProjection(settings:SeoSettings){return{settings:{...settings,keywords:'',pages:Object.fromEntries(Object.entries(settings.pages).map(([key,value])=>[key,{...value,keywords:''}])),games:Object.fromEntries(Object.entries(settings.games).map(([key,value])=>[key,{...value,keywords:''}]))} as SeoSettings};}

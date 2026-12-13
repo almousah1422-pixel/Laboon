@@ -7,11 +7,13 @@ export interface SiteContent {
   loadingLogo?:SiteLoadingLogo;
   heroEyebrow:string;heroTitle:string;heroDescription:string;heroButton:string;
   heroImageUrl:string|null;heroImageVisible:boolean;
+  /** Public projection only; administrator storage retains original URLs. */
+  heroImageWidth?:number;heroImageHeight?:number;heroImageSrcSet?:string;
   aboutTitle:string;aboutText:string;purchaseText:string;footerText:string;storeUrl:string|null;
   purchaseSteps:{title:string;description:string}[];purchaseInfoTitle:string;purchaseInfoText:string;purchaseInfoVisible:boolean;
   privacyTitle:string;privacyHtml:string;privacyOrganization:string;privacyEmail:string;privacyLastUpdated:string;
   bannerCornerStyle:'rounded'|'square';
-  banners:{title:string;text:string;imageUrl:string|null;href:string|null;buttonText?:string;buttonVisible?:boolean;hidden?:boolean}[];
+  banners:{title:string;text:string;imageUrl:string|null;imageWidth?:number;imageHeight?:number;imageSrcSet?:string;href:string|null;buttonText?:string;buttonVisible?:boolean;hidden?:boolean}[];
   supportLinks:{label:string;url:string|null;hidden?:boolean}[];
   faq:{question:string;answer:string;hidden?:boolean}[];
   featuredGameIds:string[];sections:HomeSection[];

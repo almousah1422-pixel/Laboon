@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {roomInvitationUrl} from '../packages/games/secret-hitler/src/invitation-url.mjs';
+import {roomInvitationUrl} from '../packages/games/al-taghia/src/invitation-url.mjs';
 import {SUBSCRIPTION_GRACE_MS,isVisibleSubscription,nextLocalSubscriptionChange,statusAt} from '../apps/web/src/pages/my-games-policy.mjs';
 
 const origin='https://laboon-3f859.web.app';
@@ -10,7 +10,7 @@ const item=(overrides={})=>({gameId:'game-a',gameName:'لعبة اختبار',st
 test('room QR invitation points directly to the game room route',()=>{
   const url=new URL(roomInvitationUrl('ab23cd',origin));
   assert.equal(url.origin,origin);
-  assert.equal(url.pathname,'/play/secret-hitler');
+  assert.equal(url.pathname,'/play/al-taghia');
   assert.equal(url.searchParams.get('room'),'AB23CD');
 });
 

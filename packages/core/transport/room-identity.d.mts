@@ -1,0 +1,1 @@
+export function createRoomIdentityConnector<T extends {uid:string;isAnonymous:boolean;getIdToken:(forceRefresh?:boolean)=>Promise<string>}>(options:{ready:()=>Promise<void>;user:()=>T|null;needsGuest:(user:T|null)=>boolean;issue:()=>Promise<{uid:string;token:string}>;signIn:(token:string)=>Promise<T>;unauthenticated:()=>Error}):()=>Promise<string>;

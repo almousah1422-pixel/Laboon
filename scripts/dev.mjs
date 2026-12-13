@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const mode=process.argv[2]||'local';
-const gameRoot=resolve(root,'packages/games/secret-hitler');
+const gameRoot=resolve(root,'packages/games/al-taghia');
 await build({root:gameRoot,mode:mode==='local'?'emulator':mode,configLoader:'native'});
 const vite=resolve(root,'node_modules/vite/bin/vite.js');
 const args=[vite,'apps/web','--configLoader','native','--mode',mode==='local'?'emulator':mode,'--host','127.0.0.1'];

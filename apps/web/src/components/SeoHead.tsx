@@ -1,6 +1,6 @@
 import {isGameSurface} from '../styles/site-brand';
 import {environment} from '../../../../packages/core/firebase';
-import {useEffect} from 'react';
+import {useEffect,useState} from 'react';
 import {useLocation} from 'react-router';
 import {getPublicSeoSettings} from '../../../../packages/core/seo';
 import {getPublicGame} from '../../../../packages/core/game-registry/service';
@@ -33,6 +33,9 @@ function jsonld(value:unknown){
 export function SeoHead(){
  const {pathname}=useLocation();
  const {content}=useSiteContent();
+ const hiddenKey=JSON.stringify(content?.hiddenSections||[]);
+ const [seoTick,setSeoTick]=useState(0);
+ useEffect(()=>{const timer=window.setInterval(()=>{if(!document.hidden)setSeoTick(n=>n+1);},60_000);return()=>clearInterval(timer);},[]);
  useEffect(()=>{
   let active=true;
   void (async()=>{
@@ -116,6 +119,6 @@ export function SeoHead(){
    }
   })();
   return()=>{active=false;};
- },[pathname,content]);
+ },[pathname,hiddenKey,seoTick]);
  return null;
 }

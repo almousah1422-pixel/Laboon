@@ -1,10 +1,14 @@
-import { environment, getFirebase, type AuthCredential, type FirebaseError } from '../firebase';
+import {diagnostic,isTransient,safeError} from '../diagnostics';
+import {setSessionVerified} from '../transport/session-verification.mjs';
+import {timed,recordMetric} from '../performance';
+import {createSingleFlight} from '../transport/single-flight.mjs';
+import { environment, getFirebase, getIdentityFirebase, type AuthCredential, type FirebaseError } from '../firebase';
 import type { AccountProfile } from '../../shared-types';
-type Services=Awaited<ReturnType<typeof getFirebase>>;
+type Services=Awaited<ReturnType<typeof getIdentityFirebase>>;
 type FirebaseUser=NonNullable<Services['auth']['currentUser']>;
 type Provider='google'|'apple';
 type StoredSession={uid:string;secret:string;version:string;expiresAt:number};
-export type AuthState={status:'loading'|'guest'|'authenticated'|'revoked'|'error';account:AccountProfile|null;message?:string};
+export type AuthState={status:'loading'|'guest'|'authenticated'|'revoked'|'error';account:AccountProfile|null;message?:string;verificationPending?:boolean};
 const key=`laboon:${environment.projectId}:session`;
 export function authError(error: unknown): string {
   const code=typeof error==='object' && error && 'code' in error?String(error.code):'';
@@ -41,29 +45,35 @@ class AuthController {
   private revision=0;
   private stopSignal:(()=>void)|undefined;
   private expiry:ReturnType<typeof setTimeout>|undefined;
+  private recoveryTimer:ReturnType<typeof setTimeout>|undefined;
+  private recoveryFailures=0;
+  private recoveryInFlight=false;
+  private readonlyReads=createSingleFlight();
   private linkingProof:{uid:string;at:number}|null=null;
   private pendingGoogle:{credential:AuthCredential;email:string}|null=null;
   subscribe=(listener:(state:AuthState)=>void)=>{this.listeners.add(listener);listener(this.state);return()=>{this.listeners.delete(listener);};};
-  private publish(state:AuthState){this.state=state;this.listeners.forEach(fn=>fn(state));}
-  private stop(){this.revision++;this.stopSignal?.();this.stopSignal=undefined;if(this.expiry)clearTimeout(this.expiry);}
+  private publish(state:AuthState){setSessionVerified('session',state.status==='guest'||(state.status==='authenticated'&&!state.verificationPending));this.state=state;this.listeners.forEach(fn=>fn(state));}
+  private stop(){this.revision++;this.stopSignal?.();this.stopSignal=undefined;if(this.expiry)clearTimeout(this.expiry);if(this.recoveryTimer)clearTimeout(this.recoveryTimer);this.recoveryTimer=undefined;}
   async start(){
     if(this.started)return;this.started=true;
     if(!environment.accountsEnabled){this.publish({status:'guest',account:null});return;}
     try{
-      const {auth,authApi}=await getFirebase();
+      const {auth,authApi}=await getIdentityFirebase();
       authApi.onAuthStateChanged(auth,()=>{if(!this.mutating)void this.hydrate();});
       window.addEventListener('storage',event=>{if(event.key===key&&!this.mutating)void this.hydrate();});
+      const wake=()=>{if(!document.hidden)void this.recover();};
+      window.addEventListener('online',wake);window.addEventListener('pageshow',wake);document.addEventListener('visibilitychange',wake);document.addEventListener('resume',wake);
     }catch(error){this.publish({status:'error',account:null,message:authError(error)});}
   }
-  private async call<T>(name:string,data:unknown):Promise<T>{const s=await getFirebase();return(await s.functionsApi.httpsCallable<unknown,T>(s.functions,name)(data)).data;}
+  private async call<T>(name:string,data:unknown):Promise<T>{const run=()=>timed('api.'+name,async()=>{const s=await getIdentityFirebase();await s.ensureAppCheck();return(await s.functionsApi.httpsCallable<unknown,T>(s.functions,name,/^(get|list)/.test(name)?{timeout:24000}:undefined)(data)).data;});return /^(get|list)/.test(name)?this.readonlyReads(name+':'+JSON.stringify(data),run):run();}
   async request<T>(name:string,data:Record<string,unknown>={}):Promise<T>{
     const session=stored();
-    if(this.state.status!=='authenticated'||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
+    if(this.state.status!=='authenticated'||this.state.verificationPending||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
     return this.call<T>(name,{...data,sessionSecret:session.secret});
   }
   async requestWithProgress<T>(name:string,data:Record<string,unknown>,onProgress:(percent:number)=>void):Promise<T>{
     const session=stored();
-    if(this.state.status!=='authenticated'||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
+    if(this.state.status!=='authenticated'||this.state.verificationPending||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
     if(environment.emulators){onProgress(0);const value=await this.request<T>(name,data);onProgress(100);return value;}
     const services=await getFirebase(),user=services.auth.currentUser;
     if(!user||user.uid!==session.uid)throw Error('الجلسة غير فعالة. سجّل الدخول مجددًا.');
@@ -83,38 +93,69 @@ class AuthController {
       xhr.send(body);
     });
   }
+  private armExpiry(session:StoredSession,version:number){
+    this.expiry=setTimeout(()=>{if(version===this.revision){this.stop();diagnostic('session-revoked',{operation:'session'});this.publish({status:'revoked',account:null,message:'انتهت مدة الجلسة. سجّل الدخول مجددًا.'});}},Math.max(0,session.expiresAt-Date.now()));
+  }
+  private retryVerification(error:unknown){
+    const session=stored(),account=this.state.account;
+    this.stop();
+    if(!session||session.expiresAt<=Date.now()){this.publish({status:'revoked',account:null,message:'انتهت مدة الجلسة. سجّل الدخول مجددًا.'});return;}
+    const version=this.revision;
+    diagnostic('session-pending',{operation:'session',...safeError(error)});
+    this.publish({status:account?'authenticated':'error',account,verificationPending:true,message:'جارٍ استعادة التحقق من الجلسة…'});
+    this.armExpiry(session,version);
+    const delay=Math.round(Math.min(30000,1000*2**Math.min(this.recoveryFailures++,5))*(.8+.4*Math.random()));
+    this.recoveryTimer=setTimeout(()=>{this.recoveryTimer=undefined;void this.recover();},delay);
+  }
+  private async recover(){
+    if(this.mutating||this.recoveryInFlight||!this.state.verificationPending)return;
+    if(!navigator.onLine){this.retryVerification({code:'unavailable'});return;}
+    this.recoveryInFlight=true;try{await this.hydrate();}finally{this.recoveryInFlight=false;}
+  }
   private async hydrate(){
-    this.stop();const version=this.revision;
-    const s=await getFirebase();const user=s.auth.currentUser;const session=stored();
-    if(!user||!session||session.uid!==user.uid){this.publish({status:'guest',account:null});return;}
-    if(session.expiresAt<=Date.now()){this.publish({status:'revoked',account:null,message:'انتهت مدة الجلسة. سجّل الدخول مجددًا.'});return;}
+    this.stop();const version=this.revision,pending=this.state.verificationPending;
     try{
-      const account=await this.call<AccountProfile>('getAccount',{sessionSecret:session.secret});
+      const identity=await getIdentityFirebase(),user=identity.auth.currentUser,session=stored();
       if(version!==this.revision)return;
-      this.publish({status:'authenticated',account});
-      this.stopSignal=s.firestoreApi.onSnapshot(s.firestoreApi.doc(s.db,'sessionSignals',user.uid),snapshot=>{
-        if(version!==this.revision)return;
+      if(!user||!session||session.uid!==user.uid){this.publish({status:'guest',account:null});return;}
+      if(session.expiresAt<=Date.now()){this.publish({status:'revoked',account:null,message:'انتهت مدة الجلسة. سجّل الدخول مجددًا.'});return;}
+      if(this.state.account&&this.state.account.uid!==user.uid)this.publish({status:'loading',account:null});
+      this.armExpiry(session,version);
+      this.recoveryTimer=setTimeout(()=>{if(version===this.revision)this.retryVerification({code:'deadline-exceeded'});},10000);
+      const [services,account]=await Promise.all([getFirebase(),this.call<AccountProfile>('getAccount',{sessionSecret:session.secret})]);
+      if(version!==this.revision)return;
+      this.publish({status:'authenticated',account,verificationPending:pending||undefined});
+      this.stopSignal=services.firestoreApi.onSnapshot(services.firestoreApi.doc(services.db,'sessionSignals',user.uid),{includeMetadataChanges:true},snapshot=>{
+        if(version!==this.revision||snapshot.metadata.fromCache)return;
         const signal=snapshot.data();
         if(signal&&(signal.revoked||signal.version!==session.version)){
-          this.stop();this.publish({status:'revoked',account:null,message:signal.reason==='account-disabled'?'تم إيقاف وصول حسابك إلى المنصة. تواصل مع الدعم.':'انتهت جلستك لأن الحساب سُجّل دخوله من مكان آخر، أو أُغلقت الجلسة.'});
+          this.stop();diagnostic('session-revoked',{operation:'session'});
+          this.publish({status:'revoked',account:null,message:signal.reason==='account-disabled'?'تم إيقاف وصول حسابك إلى المنصة. تواصل مع الدعم.':'انتهت جلستك لأن الحساب سُجّل دخوله من مكان آخر، أو أُغلقت الجلسة.'});return;
         }
-      },()=>{if(version===this.revision)this.publish({status:'error',account:null,message:'تعذّر التحقق المستمر من الجلسة. أعد تحميل الصفحة بعد عودة الاتصال.'});});
-      this.expiry=setTimeout(()=>{if(version===this.revision){this.stop();this.publish({status:'revoked',account:null,message:'انتهت مدة الجلسة. سجّل الدخول مجددًا.'});}},Math.max(0,session.expiresAt-Date.now()));
-    }catch(error){if(version===this.revision)this.publish({status:'revoked',account:null,message:authError(error)});}
+        if(this.recoveryTimer)clearTimeout(this.recoveryTimer);this.recoveryTimer=undefined;this.recoveryFailures=0;
+        this.publish({status:'authenticated',account});diagnostic('session-live',{operation:'session'});
+      },error=>{if(version===this.revision)this.retryVerification(error);});
+    }catch(error){
+      if(version!==this.revision)return;
+      if(isTransient(error))this.retryVerification(error);
+      else{this.stop();diagnostic('session-revoked',{operation:'session',...safeError(error)});this.publish({status:'revoked',account:null,message:authError(error)});}
+    }
   }
   private async login(action:(s:Services)=>Promise<FirebaseUser>){
     if(!environment.accountsEnabled)throw Error('خدمة الحسابات غير متاحة حاليًا.');
     if(this.mutating)throw Error('انتظر اكتمال العملية الحالية.');
+    const loginStarted=performance.now();let loginSucceeded=false;
     this.mutating=true;this.stop();this.publish({status:'loading',account:null});
     try{
-      const s=await getFirebase();const user=await action(s);
+      const s=await getIdentityFirebase();await s.ensureAppCheck();const user=await action(s);
       const sessionSecret=secret();const operationId=crypto.randomUUID();
       const result=await this.call<{version:string;expiresAt:number}>('startAccountSession',{secret:sessionSecret,operationId});
       localStorage.setItem(key,JSON.stringify({uid:user.uid,secret:sessionSecret,...result} satisfies StoredSession));
       await this.hydrate();
       if(this.state.status!=='authenticated')throw Error(this.state.message||'تعذّر اعتماد الجلسة.');
+      loginSucceeded=true;
     }catch(error){this.publish({status:'guest',account:null,message:error instanceof GoogleAccountCollision?undefined:authError(error)});throw error;}
-    finally{this.mutating=false;}
+    finally{this.mutating=false;recordMetric("auth.login",performance.now()-loginStarted,loginSucceeded);}
   }
   loginEmail(email:string,password:string){return this.login(async s=>(await s.authApi.signInWithEmailAndPassword(s.auth,email.trim(),password)).user);}
   async register(email:string,password:string,name:string){

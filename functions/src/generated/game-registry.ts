@@ -2,11 +2,11 @@
 import type {GameDefinition} from '../../../packages/shared-types/games.js' with {"resolution-mode":"import"};
 export const gameRegistry:readonly GameDefinition[]=[
   {
-    "id": "secret-hitler",
-    "defaultName": "هتلر السري",
+    "id": "al-taghia",
+    "defaultName": "الطاغية",
     "version": "1.2.0",
-    "playPath": "/play/secret-hitler",
-    "adminPath": "/admin/games/secret-hitler/content",
+    "playPath": "/play/al-taghia",
+    "adminPath": "/admin/games/al-taghia/content",
     "type": "multi-device",
     "capabilities": [
       "room",

@@ -1,0 +1,1 @@
+export function createSingleFlight(){const flights=new Map();return (key,run)=>{if(flights.has(key))return flights.get(key);const promise=Promise.resolve().then(run).finally(()=>{if(flights.get(key)===promise)flights.delete(key);});flights.set(key,promise);return promise;};}

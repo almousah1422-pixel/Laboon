@@ -1,3 +1,4 @@
+import {developmentFontPlugin} from '../../scripts/development-fonts.mjs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { loadConfig } from '../../scripts/environment.mjs';
@@ -13,7 +14,7 @@ function webConfig(mode){
  return config;
 }
 export default defineConfig(({ mode }) => ({
-  plugins: [react()],
+  plugins: [react(),developmentFontPlugin(mode)],
   define: { __LABOON_CONFIG__: JSON.stringify(webConfig(mode)) },
   resolve: { preserveSymlinks: true },
   build: { outDir: 'dist', emptyOutDir: true },

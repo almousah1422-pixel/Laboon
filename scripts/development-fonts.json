@@ -1,0 +1,50 @@
+{
+  "Regular": [
+    {
+      "path": "/fonts/optimized/Regular-arabic-27f63cff861d57cc.woff2",
+      "range": "U+20-7e,U+a9,U+ae,U+b0,U+600-604,U+606-61b,U+61e-6a1,U+6a3-6ff,U+750-77f,U+8a0,U+8a2-8ac,U+8b3,U+8e4-8fe,U+2010,U+2013-2015,U+2018-201a,U+201c-201e,U+2020-2022,U+2026,U+2030,U+2039-203a,U+2044,U+fb51,U+fb53-fb55,U+fb57-fb59,U+fb5b-fb5d,U+fb5f-fb61,U+fb63-fb65,U+fb67-fb69,U+fb6b-fb6d,U+fb6f-fb71,U+fb73-fb75,U+fb77-fb79,U+fb7b-fb7d,U+fb7f-fb81,U+fb83,U+fb85,U+fb87,U+fb89,U+fb8b,U+fb8d,U+fb8f-fb91,U+fb93-fb95,U+fb97-fb99,U+fb9b-fb9d,U+fb9f,U+fba1,U+fba5,U+fba7-fba9,U+fbab-fbad,U+fbaf,U+fbb1-fbc1,U+fbd4-fbd6,U+fbd8,U+fbda,U+fbdc,U+fbdf,U+fbe1,U+fbe3,U+fbe5-fbe9,U+fbfd-fbff,U+fc03-fc04,U+fc09-fc0a,U+fc0f-fc10,U+fc13-fc14,U+fc31-fc32,U+fc35-fc36,U+fc3d-fc3e,U+fc42-fc44,U+fc4f-fc50,U+fc59-fc5d,U+fc64-fc65,U+fc67-fc6b,U+fc6d-fc71,U+fc73-fc77,U+fc79-fc7b,U+fc83-fc84,U+fc8a-fc8b,U+fc8d-fc92,U+fc94-fc96,U+fccc,U+fcd9,U+fcf2-fcf4,U+fcfb-fcfe,U+fd05-fd08,U+fd0d-fd10,U+fd17-fd1a,U+fd21-fd24,U+fd29-fd2c,U+fd3c-fd3f,U+fdf1-fdf2,U+fdf4,U+fdfa-fdfd,U+fe70-fe74,U+fe76-fefc",
+      "bytes": 52376
+    },
+    {
+      "path": "/fonts/optimized/Regular-other-e6b25ae78dcb1d61.woff2",
+      "range": "U+0,U+d,U+a0-a8,U+aa-ad,U+af,U+b1-ff,U+110,U+131-133,U+135,U+140-142,U+152-153,U+160-161,U+178,U+17d-17e,U+192,U+237,U+2bb-2bc,U+2c6-2c7,U+2d8-2dd,U+300-304,U+307-308,U+30a-30c,U+315,U+327-328,U+3c0,U+e3f,U+1e9e,U+2070,U+2074-2079,U+2080-2089,U+20a1,U+20a4,U+20a6,U+20a8-20ae,U+20b1-20b2,U+20b4-20b5,U+20b8-20ba,U+20bd,U+20bf,U+2113,U+2116,U+2122,U+2126,U+212e,U+2150-2151,U+2153-215e,U+2190-2199,U+21a9-21aa,U+21b0-21b3,U+21b6-21b7,U+21ba-21bb,U+21c4,U+21c6,U+2202,U+2206,U+220f,U+2211-2212,U+2215,U+221a,U+221e,U+222b,U+2248,U+2260,U+2264-2265,U+25ca,U+25cc,U+2713,U+274c,U+2b0e-2b11,U+ece0,U+efcc,U+fb01-fb02",
+      "bytes": 18740
+    }
+  ],
+  "Medium": [
+    {
+      "path": "/fonts/optimized/Medium-arabic-217dd0ecc08d3667.woff2",
+      "range": "U+20-7e,U+a9,U+ae,U+b0,U+600-604,U+606-61b,U+61e-6a1,U+6a3-6ff,U+750-77f,U+8a0,U+8a2-8ac,U+8b3,U+8e4-8fe,U+2010,U+2013-2015,U+2018-201a,U+201c-201e,U+2020-2022,U+2026,U+2030,U+2039-203a,U+2044,U+fb51,U+fb53-fb55,U+fb57-fb59,U+fb5b-fb5d,U+fb5f-fb61,U+fb63-fb65,U+fb67-fb69,U+fb6b-fb6d,U+fb6f-fb71,U+fb73-fb75,U+fb77-fb79,U+fb7b-fb7d,U+fb7f-fb81,U+fb83,U+fb85,U+fb87,U+fb89,U+fb8b,U+fb8d,U+fb8f-fb91,U+fb93-fb95,U+fb97-fb99,U+fb9b-fb9d,U+fb9f,U+fba1,U+fba5,U+fba7-fba9,U+fbab-fbad,U+fbaf,U+fbb1-fbc1,U+fbd4-fbd6,U+fbd8,U+fbda,U+fbdc,U+fbdf,U+fbe1,U+fbe3,U+fbe5-fbe9,U+fbfd-fbff,U+fc03-fc04,U+fc09-fc0a,U+fc0f-fc10,U+fc13-fc14,U+fc31-fc32,U+fc35-fc36,U+fc3d-fc3e,U+fc42-fc44,U+fc4f-fc50,U+fc59-fc5d,U+fc64-fc65,U+fc67-fc6b,U+fc6d-fc71,U+fc73-fc77,U+fc79-fc7b,U+fc83-fc84,U+fc8a-fc8b,U+fc8d-fc92,U+fc94-fc96,U+fccc,U+fcd9,U+fcf2-fcf4,U+fcfb-fcfe,U+fd05-fd08,U+fd0d-fd10,U+fd17-fd1a,U+fd21-fd24,U+fd29-fd2c,U+fd3c-fd3f,U+fdf1-fdf2,U+fdf4,U+fdfa-fdfd,U+fe70-fe74,U+fe76-fefc",
+      "bytes": 55988
+    },
+    {
+      "path": "/fonts/optimized/Medium-other-15f87adf5bd27f5c.woff2",
+      "range": "U+0,U+d,U+a0-a8,U+aa-ad,U+af,U+b1-ff,U+110,U+131-133,U+135,U+140-142,U+152-153,U+160-161,U+178,U+17d-17e,U+192,U+237,U+2bb-2bc,U+2c6-2c7,U+2d8-2dd,U+300-304,U+307-308,U+30a-30c,U+315,U+327-328,U+3c0,U+e3f,U+1e9e,U+2070,U+2074-2079,U+2080-2089,U+20a1,U+20a4,U+20a6,U+20a8-20ae,U+20b1-20b2,U+20b4-20b5,U+20b8-20ba,U+20bd,U+20bf,U+2113,U+2116,U+2122,U+2126,U+212e,U+2150-2151,U+2153-215e,U+2190-2199,U+21a9-21aa,U+21b0-21b3,U+21b6-21b7,U+21ba-21bb,U+21c4,U+21c6,U+2202,U+2206,U+220f,U+2211-2212,U+2215,U+221a,U+221e,U+222b,U+2248,U+2260,U+2264-2265,U+25ca,U+25cc,U+2713,U+274c,U+2b0e-2b11,U+ece0,U+efcc,U+fb01-fb02",
+      "bytes": 19396
+    }
+  ],
+  "SemiBold": [
+    {
+      "path": "/fonts/optimized/SemiBold-arabic-803e124b0b43c057.woff2",
+      "range": "U+20-7e,U+a9,U+ae,U+b0,U+600-604,U+606-61b,U+61e-6a1,U+6a3-6ff,U+750-77f,U+8a0,U+8a2-8ac,U+8b3,U+8e4-8fe,U+2010,U+2013-2015,U+2018-201a,U+201c-201e,U+2020-2022,U+2026,U+2030,U+2039-203a,U+2044,U+fb51,U+fb53-fb55,U+fb57-fb59,U+fb5b-fb5d,U+fb5f-fb61,U+fb63-fb65,U+fb67-fb69,U+fb6b-fb6d,U+fb6f-fb71,U+fb73-fb75,U+fb77-fb79,U+fb7b-fb7d,U+fb7f-fb81,U+fb83,U+fb85,U+fb87,U+fb89,U+fb8b,U+fb8d,U+fb8f-fb91,U+fb93-fb95,U+fb97-fb99,U+fb9b-fb9d,U+fb9f,U+fba1,U+fba5,U+fba7-fba9,U+fbab-fbad,U+fbaf,U+fbb1-fbc1,U+fbd4-fbd6,U+fbd8,U+fbda,U+fbdc,U+fbdf,U+fbe1,U+fbe3,U+fbe5-fbe9,U+fbfd-fbff,U+fc03-fc04,U+fc09-fc0a,U+fc0f-fc10,U+fc13-fc14,U+fc31-fc32,U+fc35-fc36,U+fc3d-fc3e,U+fc42-fc44,U+fc4f-fc50,U+fc59-fc5d,U+fc64-fc65,U+fc67-fc6b,U+fc6d-fc71,U+fc73-fc77,U+fc79-fc7b,U+fc83-fc84,U+fc8a-fc8b,U+fc8d-fc92,U+fc94-fc96,U+fccc,U+fcd9,U+fcf2-fcf4,U+fcfb-fcfe,U+fd05-fd08,U+fd0d-fd10,U+fd17-fd1a,U+fd21-fd24,U+fd29-fd2c,U+fd3c-fd3f,U+fdf1-fdf2,U+fdf4,U+fdfa-fdfd,U+fe70-fe74,U+fe76-fefc",
+      "bytes": 56444
+    },
+    {
+      "path": "/fonts/optimized/SemiBold-other-1a0d162048e7206d.woff2",
+      "range": "U+0,U+d,U+a0-a8,U+aa-ad,U+af,U+b1-ff,U+110,U+131-133,U+135,U+140-142,U+152-153,U+160-161,U+178,U+17d-17e,U+192,U+237,U+2bb-2bc,U+2c6-2c7,U+2d8-2dd,U+300-304,U+307-308,U+30a-30c,U+315,U+327-328,U+3c0,U+e3f,U+1e9e,U+2070,U+2074-2079,U+2080-2089,U+20a1,U+20a4,U+20a6,U+20a8-20ae,U+20b1-20b2,U+20b4-20b5,U+20b8-20ba,U+20bd,U+20bf,U+2113,U+2116,U+2122,U+2126,U+212e,U+2150-2151,U+2153-215e,U+2190-2199,U+21a9-21aa,U+21b0-21b3,U+21b6-21b7,U+21ba-21bb,U+21c4,U+21c6,U+2202,U+2206,U+220f,U+2211-2212,U+2215,U+221a,U+221e,U+222b,U+2248,U+2260,U+2264-2265,U+25ca,U+25cc,U+2713,U+274c,U+2b0e-2b11,U+ece0,U+efcc,U+fb01-fb02",
+      "bytes": 19468
+    }
+  ],
+  "Bold": [
+    {
+      "path": "/fonts/optimized/Bold-arabic-f4a45eaa6548669c.woff2",
+      "range": "U+20-7e,U+a9,U+ae,U+b0,U+600-604,U+606-61b,U+61e-6a1,U+6a3-6ff,U+750-77f,U+8a0,U+8a2-8ac,U+8b3,U+8e4-8fe,U+2010,U+2013-2015,U+2018-201a,U+201c-201e,U+2020-2022,U+2026,U+2030,U+2039-203a,U+2044,U+fb51,U+fb53-fb55,U+fb57-fb59,U+fb5b-fb5d,U+fb5f-fb61,U+fb63-fb65,U+fb67-fb69,U+fb6b-fb6d,U+fb6f-fb71,U+fb73-fb75,U+fb77-fb79,U+fb7b-fb7d,U+fb7f-fb81,U+fb83,U+fb85,U+fb87,U+fb89,U+fb8b,U+fb8d,U+fb8f-fb91,U+fb93-fb95,U+fb97-fb99,U+fb9b-fb9d,U+fb9f,U+fba1,U+fba5,U+fba7-fba9,U+fbab-fbad,U+fbaf,U+fbb1-fbc1,U+fbd4-fbd6,U+fbd8,U+fbda,U+fbdc,U+fbdf,U+fbe1,U+fbe3,U+fbe5-fbe9,U+fbfd-fbff,U+fc03-fc04,U+fc09-fc0a,U+fc0f-fc10,U+fc13-fc14,U+fc31-fc32,U+fc35-fc36,U+fc3d-fc3e,U+fc42-fc44,U+fc4f-fc50,U+fc59-fc5d,U+fc64-fc65,U+fc67-fc6b,U+fc6d-fc71,U+fc73-fc77,U+fc79-fc7b,U+fc83-fc84,U+fc8a-fc8b,U+fc8d-fc92,U+fc94-fc96,U+fccc,U+fcd9,U+fcf2-fcf4,U+fcfb-fcfe,U+fd05-fd08,U+fd0d-fd10,U+fd17-fd1a,U+fd21-fd24,U+fd29-fd2c,U+fd3c-fd3f,U+fdf1-fdf2,U+fdf4,U+fdfa-fdfd,U+fe70-fe74,U+fe76-fefc",
+      "bytes": 54084
+    },
+    {
+      "path": "/fonts/optimized/Bold-other-1f8b3dc2eed5d84e.woff2",
+      "range": "U+0,U+d,U+a0-a8,U+aa-ad,U+af,U+b1-ff,U+110,U+131-133,U+135,U+140-142,U+152-153,U+160-161,U+178,U+17d-17e,U+192,U+237,U+2bb-2bc,U+2c6-2c7,U+2d8-2dd,U+300-304,U+307-308,U+30a-30c,U+315,U+327-328,U+3c0,U+e3f,U+1e9e,U+2070,U+2074-2079,U+2080-2089,U+20a1,U+20a4,U+20a6,U+20a8-20ae,U+20b1-20b2,U+20b4-20b5,U+20b8-20ba,U+20bd,U+20bf,U+2113,U+2116,U+2122,U+2126,U+212e,U+2150-2151,U+2153-215e,U+2190-2199,U+21a9-21aa,U+21b0-21b3,U+21b6-21b7,U+21ba-21bb,U+21c4,U+21c6,U+2202,U+2206,U+220f,U+2211-2212,U+2215,U+221a,U+221e,U+222b,U+2248,U+2260,U+2264-2265,U+25ca,U+25cc,U+2713,U+274c,U+2b0e-2b11,U+ece0,U+efcc,U+fb01-fb02",
+      "bytes": 18956
+    }
+  ]
+}

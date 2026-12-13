@@ -49,7 +49,7 @@ test('activation removes only obsolete Laboon offline caches',async()=>{
 });
 test('install metadata keeps zoom and loading settings intact; production config stays unchanged',()=>{
  const html=read('index.html');assert.match(html,/rel="manifest"/);assert.match(html,/rel="apple-touch-icon"/);assert.match(html,/apple-mobile-web-app-title" content="لعبون"/);assert.match(html,/viewport-fit=cover/);assert.doesNotMatch(html,/user-scalable|maximum-scale/);
- const config=deploymentConfig(loadConfig('development'));assert.ok(config.hosting.headers.some(h=>h.headers.some(v=>v.key==='Cache-Control'&&v.value==='no-store')));
+ const config=deploymentConfig(loadConfig('development'));assert.ok(config.hosting.headers.some(h=>h.source==='/assets/**'&&h.headers.some(v=>v.key==='Cache-Control'&&v.value.includes('immutable'))));assert.ok(config.hosting.headers.some(h=>h.source==='/sw.js'&&h.headers.some(v=>v.key==='Cache-Control'&&v.value.includes('no-cache'))));assert.ok(!config.hosting.headers.some(h=>h.source==='**'&&h.headers.some(v=>v.key==='Cache-Control')));
  const prod=deploymentConfig(loadConfig('production'));assert.equal(prod.hosting.public,'apps/coming-soon/dist');assert.ok(!JSON.stringify(prod).includes('Service-Worker-Allowed'));
  assert.match(read('src/layouts/SiteLayout.tsx'),/loadingLogoUrl\(content\?content.loadingLogo:cached.loadingLogo/);
 });

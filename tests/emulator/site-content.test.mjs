@@ -27,7 +27,7 @@ describe('site content callable integration',()=>{
   const patch=Object.fromEntries(['name','tagline','heroEyebrow','heroTitle','heroDescription','heroButton','aboutTitle','aboutText','purchaseText','footerText'].map(key=>[key,'']));
   Object.assign(patch,{sections:[...initial.content.sections].reverse(),hiddenSections:['hero','games','about','footer'],banners:[{title:'',text:'نص مخفي محفوظ',imageUrl:null,href:null,hidden:true}],faq:[{question:'',answer:'',hidden:true}],supportLinks:[{label:'',url:'https://example.test/support',hidden:true}]});
   const saved=await call('updateSiteContent',manager,update(patch));assert.ok(saved.result,JSON.stringify(saved));const publicContent=(await call('getPublicSiteContent')).result.content;
-  assert.deepEqual(publicContent,{...saved.result.content,aboutTitle:'',aboutText:'',banners:[],faq:[],supportLinks:[]});
+  assert.deepEqual(publicContent,{...saved.result.content,aboutTitle:'',aboutText:'',heroImageVisible:false,heroImageUrl:null,banners:[],faq:[],supportLinks:[]});
   const administrative=(await call('getAdminSiteContent',manager)).result.content;
   assert.deepEqual(administrative,saved.result.content,'Hidden entries remain available to the administrator');
   assert.equal(administrative.banners[0].text,'نص مخفي محفوظ');

@@ -1,0 +1,7 @@
+import {recordMetric,timed} from '../performance';
+const cache=new Map<string,{until:number;value:unknown}>();const flights=new Map<string,Promise<unknown>>();
+let generation=0;let bootstrapDisabled=false;
+export function invalidatePublic(){generation++;bootstrapDisabled=true;cache.clear();flights.clear();}
+export function publicValue<T>(key:string,load:()=>Promise<T>,ttl=30_000):Promise<T>{const saved=cache.get(key);if(saved&&saved.until>Date.now()){recordMetric('public.cacheHit',0);return Promise.resolve(saved.value as T);}const flight=flights.get(key);if(flight){recordMetric('public.deduplicated',0);return flight as Promise<T>;}const current=generation;const promise=timed('public.'+key.split(':')[0],load).then(value=>{if(current===generation)cache.set(key,{until:Date.now()+ttl,value});return value;}).finally(()=>{if(flights.get(key)===promise)flights.delete(key);});flights.set(key,promise);return promise;}
+export function peekPublicValue<T>(key:string):T|undefined{const saved=cache.get(key);return saved&&saved.until>Date.now()?saved.value as T:undefined;}
+export function bootstrapValue<T>(key:'content'|'seo'|'games'|'catalogue',maxAge=30_000):T|undefined{if(bootstrapDisabled||typeof document==='undefined')return;try{const script=document.getElementById('laboon-public-bootstrap');if(!script)return;const value=JSON.parse(script.textContent||'null');if(value&&Date.now()-value.generatedAt<maxAge)return value[key] as T;}catch{}return;}

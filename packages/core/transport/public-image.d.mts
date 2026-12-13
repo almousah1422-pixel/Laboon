@@ -1,0 +1,1 @@
+export function createPublicImageResolver(project:string,manifest:Record<string,Array<{path:string;width:number;height:number;bytes:number}>>,digest?:(value:string)=>Promise<string>):(src:string)=>Promise<{src:string;srcSet?:string}>;

@@ -20,10 +20,12 @@ firebase-adminsdk*.json
 *.local.json
 .local/
 tmp/
-apps/web/public/secret-hitler/
+apps/web/public/al-taghia/
 
 /firebase.deploy.generated.json
 
 gha-creds-*.json
 
 /functions/seo-shell.html
+
+/functions/public-home/

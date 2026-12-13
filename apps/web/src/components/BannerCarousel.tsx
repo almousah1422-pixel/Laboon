@@ -3,7 +3,7 @@ import {Link} from 'react-router';
 import {Button,LinkButton} from '../../../../packages/design-system';
 import type {SiteContent} from '../../../../packages/shared-types/site-content';
 
-export function BannerCarousel({banners,cornerStyle}:{banners:SiteContent['banners'];cornerStyle:SiteContent['bannerCornerStyle']}){
+export function BannerCarousel({banners,cornerStyle,priority='auto'}:{priority?:'high'|'low'|'auto';banners:SiteContent['banners'];cornerStyle:SiteContent['bannerCornerStyle']}){
  const saved=banners.filter(b=>!b.hidden&&(b.title||b.text||b.imageUrl||b.href));
  const isDefault=saved.length===0;
  const visible=isDefault?[{title:'جمعتكم أحلى مع لعبون',text:'اكتشفوا ألعابًا تجمعكم وتحوّل كل جلسة إلى لحظة حلوة.',imageUrl:null,href:null,buttonText:'مشاهدة الألعاب',buttonVisible:true}]:saved;
@@ -15,7 +15,7 @@ export function BannerCarousel({banners,cornerStyle}:{banners:SiteContent['banne
  return <section className={`banner-bleed banner-bleed--${cornerStyle}`} aria-label="إعلانات لعبون" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setPaused(false);}}>
   {/* Overlapping grid items reserve the tallest slide, including wrapped copy. */}
   <div className="banner-track">{visible.map((banner,i)=><div className={`banner-slide${banner.imageUrl?' banner-slide--with-image':''}`} key={i} data-active={i===activeIndex} aria-hidden={i!==activeIndex} inert={i!==activeIndex}>
-   {banner.imageUrl?<img className="banner-image" src={banner.imageUrl} alt="" decoding="async" fetchPriority={i===0?'high':'auto'}/>:<div className="banner-shade"/>}
+   {banner.imageUrl?<img className="banner-image" src={banner.imageUrl} srcSet={'imageSrcSet' in banner?banner.imageSrcSet:undefined} width={'imageWidth' in banner?banner.imageWidth:undefined} height={'imageHeight' in banner?banner.imageHeight:undefined} sizes="(max-width:680px) calc(100vw - 32px), calc(100vw - 64px)" alt="" decoding="async" loading={i===activeIndex?'eager':'lazy'} fetchPriority={i===0?priority:'low'}/>:<div className="banner-shade"/>}
    <div className="banner-copy">
     {banner.title&&<h2>{banner.title}</h2>}{banner.text&&<p>{banner.text}</p>}
     <div className="banner-button-slot">

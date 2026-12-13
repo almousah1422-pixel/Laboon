@@ -1,3 +1,4 @@
+import {diagnostic} from '../../../../packages/core/diagnostics';
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router';
 import { Alert, Button, Card, Dialog, LinkButton, LoadingState, TextField } from '../../../../packages/design-system';
@@ -7,8 +8,8 @@ import { useAuth } from '../app/AuthProvider';
 import {useAccountAccess} from '../app/useAccountAccess';
 function safeContinuePath(value:string|null){return value&&/^\/games\/[a-z0-9][a-z0-9-]{0,62}\/rooms\/join\?inviteCode=[a-fA-F0-9]{32}$/.test(value)?value:null;}
 function SignedInDestination({continueTo}:{continueTo:string|null}){
-  const {access,error}=useAccountAccess();
-  if(error)return <section className="page"><Alert tone="error">{error}</Alert><Button onClick={()=>window.location.reload()}>إعادة المحاولة</Button></section>;
+  const {access,error,retry}=useAccountAccess();
+  if(error)return <section className="page"><Alert tone="error">{error}</Alert><Button onClick={()=>{diagnostic('retry-click',{operation:'access'});retry();}}>إعادة المحاولة</Button></section>;
   if(!access)return <section className="page"><LoadingState label="جارٍ فتح حسابك…"/></section>;
   return <Navigate to={continueTo||(access.role==='player'?'/my-games':'/admin')} replace/>;
 }

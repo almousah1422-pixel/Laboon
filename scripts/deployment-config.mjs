@@ -34,7 +34,21 @@ export function deploymentConfig(config){
     // Includes old compatibility entry URLs and game files. New navigations
     // always consult Hosting; sensitive data is never handled by the worker.
     value.hosting.headers??=[];
-    value.hosting.headers.push({source:'**',headers:[{key:'Cache-Control',value:'no-store'}]});
+    const cache=(source,value)=>value && ({source,headers:[{key:'Cache-Control',value}]});
+    value.hosting.headers.push(
+      cache('/optimized/**','public, max-age=31536000, immutable'),
+      cache('/assets/**','public, max-age=31536000, immutable'),
+      cache('/al-taghia/assets/**','public, max-age=31536000, immutable'),
+      cache('/fonts/**','public, max-age=3600, must-revalidate'),
+      cache('/fonts/optimized/**','public, max-age=31536000, immutable'),
+      cache('/pwa/**','public, max-age=3600, must-revalidate'),
+      cache('/brand/**','public, max-age=3600, must-revalidate'),
+      cache('/icons/**','public, max-age=3600, must-revalidate'),
+      cache('/al-taghia/portraits.png','public, max-age=3600, must-revalidate'),
+      cache('**/*.html','no-cache, max-age=0, must-revalidate'),
+      cache('/manifest.webmanifest','no-cache, max-age=0, must-revalidate'),
+      cache('/sw.js','no-cache, max-age=0, must-revalidate')
+    );
     value.hosting.headers.push({source:'/sw.js',headers:[{key:'Service-Worker-Allowed',value:'/'}]});
   }
   return value;

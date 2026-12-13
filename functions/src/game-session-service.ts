@@ -55,7 +55,12 @@ async function context(tx:Transaction,id:string,uid:string,secret:unknown){
 export async function createGameSession(uid:string,secret:unknown,input:{gameId?:unknown;operationId?:unknown},expectedMode?:'direct'|'room'):Promise<GameSessionView>{
   gameId(input.gameId);operationId(input.operationId);const game=input.gameId;const id=digest(`${uid}:${game}:${input.operationId}`);
   await enforceRequestLimit(uid,secret,'session-create',12);
-  return db.runTransaction(async tx=>{
+  return db.runTransaction(tx=>createGameSessionInTransaction(tx,uid,secret,input,expectedMode));
+}
+// Internal only: compose the debit and the engine transition in a single commit.
+// Call after all engine reads, before any engine writes. Not a callable endpoint.
+export async function createGameSessionInTransaction(tx:Transaction,uid:string,secret:unknown,input:{gameId?:unknown;operationId?:unknown},expectedMode?:'direct'|'room'):Promise<GameSessionView>{
+    gameId(input.gameId);operationId(input.operationId);const game=input.gameId;const id=digest(`${uid}:${game}:${input.operationId}`);
     const identity=await validatePlayerSessionInTransaction(tx,uid,secret);const now=Date.now();
     const [existing,lock,gameDoc,subscription,privateData]=await tx.getAll(sessionRef(id),lockRef(uid,game),db.doc(`games/${game}`),subscriptionRef(uid,game),secretRef(id));
     if(existing.exists){if(expectedMode&&(existing.data()!.mode||'direct')!==expectedMode)throw new HttpsError('failed-precondition','استخدم مسار التشغيل المناسب لهذه اللعبة.');const participants=await joinedMembers(tx,id);return toView(id,expire(tx,id,existing.data()!,lock,now),uid,now,participants,privateData.data()?.inviteCode);}
@@ -76,7 +81,6 @@ export async function createGameSession(uid:string,secret:unknown,input:{gameId?
     if(consumption){tx.set(subscriptionRef(uid,game),consumption.record);tx.create(db.doc(`subscriptionEvents/consume-${id}`),{action:'attempt.consumed',uid,gameId:game,grantId:consumption.grantId,consumed:consumption.consumed,matchId:id,createdAt:now});}
     tx.create(db.doc(`auditLogs/session-created-${id}`),{action:'game-session.created',actorUid:uid,sessionId:id,gameId:game,mode:settings.mode,createdAt:now});
     return toView(id,data,uid,now,[host],inviteCode);
-  });
 }
 export async function getGameSession(uid:string,secret:unknown,input:{sessionId?:unknown}):Promise<GameSessionView>{
   validateGameSessionId(input.sessionId);const id=input.sessionId;await accountRecord(uid);
@@ -180,4 +184,21 @@ export async function requireActiveGameSessionInTransaction(tx:Transaction,uid:s
   const [session,member]=await tx.getAll(sessionRef(id),memberRef(id,uid));const data=session.data();requireMember(data,member.data(),uid);
   if(effectiveStatus(data!,Date.now())!=='active'||ownerOnly&&data!.uid!==uid)throw new HttpsError(ownerOnly&&data!.uid!==uid?'permission-denied':'failed-precondition','المباراة ليست نشطة أو لا تملك صلاحية هذه العملية.');
   return {...summary(id,data!,uid,Date.now()),gameDataRetention:gameDataPolicy(data!.gameDataRetention)};
+}
+
+// Trusted engine adapter; no client can select an owner or bypass membership here.
+// Read first, then invoke the returned mutation after all other transaction reads.
+export async function prepareEngineSessionFinish(tx:Transaction,id:string,ownerUid:string,game:string){
+  validateGameSessionId(id);
+  const [snapshot,lock]=await tx.getAll(sessionRef(id),lockRef(ownerUid,game));const data=snapshot.data();
+  if(!data||data.uid!==ownerUid||data.gameId!==game)throw new HttpsError('failed-precondition','جلسة المحرك غير متطابقة.');
+  return (completed:boolean,now:number)=>{
+    if(live(data.status)){
+      const status=data.expiresAt<=now?'expired':completed?'completed':'closed';
+      tx.update(snapshot.ref,{status,revision:(data.revision||0)+1,updatedAt:now,finishedAt:now});
+      tx.create(db.doc(`auditLogs/session-finished-${id}`),{action:`game-session.${status}`,actorUid:'game-engine',sessionId:id,createdAt:now});
+    }
+    // Reconcile a legacy terminal session that retained its own lock. Never clear a newer match.
+    if(lock.data()?.matchId===id)tx.delete(lock.ref);
+  };
 }

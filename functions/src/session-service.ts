@@ -56,14 +56,15 @@ export async function startSession(uid: string, authTime: number, input: { secre
 }
 
 // For mutations, call within the SAME transaction as the protected write.
+function validatedSession(data:FirebaseFirestore.DocumentData|undefined,user:FirebaseFirestore.DocumentData|undefined,digest:string){
+  if (!data || data.revoked || !sameHash(data.secretHash,digest) || data.expiresAt.toMillis()<=Date.now()) throw new HttpsError('unauthenticated','انتهت جلستك أو سُجّل الدخول من جهاز آخر.');
+  if (user?.disabled) throw new HttpsError('permission-denied','الحساب موقوف.');
+  return {version:data.version as string,expiresAt:data.expiresAt.toMillis() as number,savedName:user?.displayName || ''};
+}
 export async function validateSessionInTransaction(tx: Transaction, uid: string, secret: unknown) {
   validateSecret(secret);
-  const digest = hash(secret);
-  const [session,user] = await Promise.all([tx.get(db.doc(`accountSessions/${uid}`)),tx.get(db.doc(`users/${uid}`))]);
-  const data=session.data();
-  if (!data || data.revoked || !sameHash(data.secretHash,digest) || data.expiresAt.toMillis()<=Date.now()) throw new HttpsError('unauthenticated','انتهت جلستك أو سُجّل الدخول من جهاز آخر.');
-  if (user.data()?.disabled) throw new HttpsError('permission-denied','الحساب موقوف.');
-  return {version:data.version as string,expiresAt:data.expiresAt.toMillis() as number,savedName:user.data()?.displayName || ''};
+  const [session,user]=await tx.getAll(db.doc('accountSessions/'+uid),db.doc('users/'+uid));
+  return validatedSession(session.data(),user.data(),hash(secret));
 }
 // Every protected operation must call this on the server. UI/storage are not authority.
 export async function requireSession(uid: string, secret: unknown) {
@@ -99,8 +100,9 @@ export async function endSession(uid: string, secret: unknown) {
 }
 
 export async function validatePlayerSessionInTransaction(tx:Transaction,uid:string,secret:unknown){
-  const session=await validateSessionInTransaction(tx,uid,secret);
-  const role=(await tx.get(db.doc(`adminRoles/${uid}`))).data();
-  if(role?.active&&role.role==='super-admin')throw new HttpsError('permission-denied','حساب المدير الرئيسي مخصص للإدارة. استخدم حساب لاعب مستقل للعب وتفعيل الأكواد.');
-  return session;
+  validateSecret(secret);
+  const [session,user,role]=await tx.getAll(db.doc('accountSessions/'+uid),db.doc('users/'+uid),db.doc('adminRoles/'+uid));
+  const identity=validatedSession(session.data(),user.data(),hash(secret));
+  if(role.data()?.active&&role.data()?.role==='super-admin')throw new HttpsError('permission-denied','حساب المدير الرئيسي مخصص للإدارة. استخدم حساب لاعب مستقل للعب وتفعيل الأكواد.');
+  return identity;
 }

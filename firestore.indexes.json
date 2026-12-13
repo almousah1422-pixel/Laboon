@@ -197,6 +197,20 @@
           "order": "DESCENDING"
         }
       ]
+    },
+    {
+      "collectionGroup": "games",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "visible",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "order",
+          "order": "ASCENDING"
+        }
+      ]
     }
   ],
   "fieldOverrides": [
@@ -213,7 +227,7 @@
       "ttl": true
     },
     {
-      "collectionGroup": "secretHitlerServer",
+      "collectionGroup": "alTaghiaServer",
       "fieldPath": "expiresAt",
       "indexes": [
         {
@@ -221,6 +235,16 @@
           "queryScope": "COLLECTION_GROUP"
         }
       ]
+    },
+    {
+      "collectionGroup": "alTaghiaServer",
+      "fieldPath": "game",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "alTaghiaServer",
+      "fieldPath": "seatUids",
+      "indexes": []
     }
   ]
 }
