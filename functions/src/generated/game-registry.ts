@@ -44,8 +44,9 @@ const definitions:readonly GameDefinition[]=[
       "sessionState": "discard-on-end",
       "results": "discard-on-end"
     },
-    "localOnly": true
+    "developmentOnly": true
   }
 ];
-const local=process.env.FUNCTIONS_EMULATOR==='true'&&process.env.GCLOUD_PROJECT==='demo-laboon-local';
-export const gameRegistry=definitions.filter(game=>!game.localOnly||local);
+const project=process.env.GCLOUD_PROJECT;
+const development=project==='laboon-dev-dmm-2026'||(project==='demo-laboon-local'&&process.env.FUNCTIONS_EMULATOR==='true');
+export const gameRegistry=definitions.filter(game=>!game.developmentOnly||development);

@@ -10,8 +10,8 @@ import {gameBase} from '../public/paths.js';
 import {apply,createMatch,publicMatch,current,expire,validateQuestion,cardDefaults,norm,clone} from './engine.mjs';
 import {parseWorkbook,workbook} from './excel.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-export function createRuntime({store, resolvePrincipal, lifecycle}){
- const db=store.db,clients=new Map(),previews=new Map();let queue=Promise.resolve();
+export function createRuntime({store, resolvePrincipal, lifecycle, cloud=false}){
+ const db=store.db,clients=new Map(),previews=store.previews??new Map();let queue=Promise.resolve();
  migrateClassifications(db);
  const token=()=>randomBytes(32).toString('base64url');const safe=(a,b)=>typeof a==='string'&&typeof b==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
  const admin=u=>{if(u?.role!=='admin')throw Error('صلاحية المدير مطلوبة')};const auth=u=>{if(!u)throw Error('سجّل الدخول من لعبون بحساب يملك صلاحية اللعبة')};
@@ -30,13 +30,14 @@ export function createRuntime({store, resolvePrincipal, lifecycle}){
   let timer=setTimeout(verify,30_000);
   res.once('close',()=>clearTimeout(timer));
  }
- const individuals=individualRoutes({db,store,send,body,gameBase,lifecycle,monitorHost,enqueue:fn=>{queue=queue.then(fn,fn).catch(console.error)}});
+ const individuals=individualRoutes({db,store,send,body,gameBase,lifecycle,monitorHost,cloud,enqueue:fn=>{queue=queue.then(fn,fn).catch(console.error)}});
  function handle(req,res,url,origin,scope){
   const run=async()=>{const rollback=req.method==='POST'?clone(db):null;try{
    const p=decodeURIComponent(url.pathname);
    const u=p.startsWith('/api/')||p==='/admin'?await resolvePrincipal(req,scope,p):null;res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
    res.setHeader('X-Robots-Tag','noindex, nofollow');
    if(req.method!=='GET'&&req.headers.origin!==origin)return send(res,403,{error:'مصدر الطلب غير مسموح'});
+   if(cloud&&p.endsWith('/events'))return send(res,404,{error:'المسار غير موجود'});
    if(await individuals.route(req,res,p,url,u,origin))return;
    if(p==='/api/health')return send(res,200,{ok:true,storage:store.mode,serverTime:Date.now()});
    if(p==='/api/me')return send(res,200,{user:u});
@@ -91,7 +92,7 @@ export function createRuntime({store, resolvePrincipal, lifecycle}){
      return send(res,200,{closed:true});
     }
    }
-   if(p==='/api/assets'&&req.method==='POST'){auth(u);const image=await body(req,true);if(image.length>2*1024*1024)throw Error('الحد الأقصى للصورة 2 ميغابايت');const png=image.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),jpg=image[0]===255&&image[1]===216&&image[2]===255;if(!png&&!jpg)throw Error('صور PNG وJPEG فقط');const name='upload-'+createHash('sha256').update(image).digest('hex')+(png?'.png':'.jpg');await fs.writeFile(path.join(store.uploads,name),image);return send(res,200,{image:'/assets/'+name})}
+   if(p==='/api/assets'&&req.method==='POST'){auth(u);const image=await body(req,true);if(image.length>2*1024*1024)throw Error('الحد الأقصى للصورة 2 ميغابايت');const png=image.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),jpg=image[0]===255&&image[1]===216&&image[2]===255;if(!png&&!jpg)throw Error('صور PNG وJPEG فقط');const name='upload-'+createHash('sha256').update(image).digest('hex')+(png?'.png':'.jpg');if(store.writeAsset)await store.writeAsset(name,image);else await fs.writeFile(path.join(store.uploads,name),image);return send(res,200,{image:'/assets/'+name})}
    if(p==='/api/category'&&req.method==='POST'){
     auth(u);const b=await body(req),old=b.id&&db.categories.find(c=>c.id===b.id);if(old&&!canEdit(u,old))throw Error('لا تملك صلاحية تعديل الفئة');if(!b.name?.trim()||b.name.length>70)throw Error('اسم الفئة مطلوب وأقصاه 70 حرفًا');if(b.kind&&b.kind!=='normal')throw Error('لم يعد هناك بنك مستقل للأسئلة الفاصلة');if(b.image&&!/^\/assets\/[\w-]+\.(svg|png|jpg)$/.test(b.image))throw Error('استخدم رمزًا محليًا أو صورة مرفوعة');
     const c={id:old?.id||randomUUID(),name:b.name.trim(),description:String(b.description||'').slice(0,300),image:b.image||'/assets/category-1.svg',type:old?.type||(u.role==='admin'?'official':'private'),owner:old?.owner||u.owner,status:['visible','hidden'].includes(b.status)?b.status:'visible',kind:'normal',demo:old?.demo||false};
@@ -125,7 +126,7 @@ export function createRuntime({store, resolvePrincipal, lifecycle}){
    }
    if(p.startsWith('/api/'))return send(res,404,{error:'المسار غير موجود'});
    if(req.method!=='GET')return send(res,405,{error:'الطريقة غير مسموحة'});
-   if(p==='/admin'&&u?.role!=='admin')return send(res,403,{error:'صلاحية مدير اللعبة مطلوبة'});
+   if(p==='/admin'&&!cloud&&u?.role!=='admin')return send(res,403,{error:'صلاحية مدير اللعبة مطلوبة'});
    const page=p==='/admin'?'admin.html':p==='/individual'?'individual.html':p==='/'||p==='/display'?'index.html':null;
    const asset=/^\/assets\/(upload-[a-f0-9]{64}\.(?:png|jpg))$/.exec(p);
    const rel=page||p.slice(1);
@@ -133,18 +134,18 @@ export function createRuntime({store, resolvePrincipal, lifecycle}){
    const ext=path.extname(rel);
    if(!page&&(ext==='.html'||!mime[ext]||!/^\w[\w/.-]*$/.test(rel)||rel.split('/').some(part=>part==='..'||part==='.')))return send(res,404,{error:'المسار غير موجود'});
    const shipped=path.join(root,'public',rel);
-   const data=asset?await fs.readFile(path.join(store.uploads,asset[1])).catch(error=>{
-    if(error.code!=='ENOENT')throw error;
+   const data=asset?await (store.readAsset?store.readAsset(asset[1]):fs.readFile(path.join(store.uploads,asset[1]))).catch(error=>{
+    if(error.code!=='ENOENT'&&error.code!==404)throw error;
     return fs.readFile(shipped);
    }):await fs.readFile(shipped);
+   if(cloud&&page)return send(res,200,data.toString('utf8').replace('<html ','<html data-runtime="firebase" '),mime[ext]);
    return send(res,200,data,mime[ext]);
-  }catch(e){if(rollback){for(const key of Object.keys(db))delete db[key];Object.assign(db,rollback)}if(!res.headersSent)send(res,e.code==='ENOENT'?404:400,{error:e.message});else res.end()}};
+  }catch(e){if(cloud&&e.statusCode>=500)throw e;if(rollback){for(const key of Object.keys(db))delete db[key];Object.assign(db,rollback)}if(!res.headersSent)send(res,e.code==='ENOENT'?404:400,{error:e.message});else res.end()}};
   // All mutations, reads and timeouts are serialized; a single server owns the room.
-  queue=queue.then(run,run);
+  return queue=queue.then(run,run);
  }
  const idleRoomMs=72*60*60_000;
- const tick=setInterval(()=>{
-  queue=queue.then(()=>{
+ function advance(){
    const now=Date.now();
    for(const m of Object.values(db.rooms)){
     if(m.platformMatch?.expiresAt<=now||(now-m.updatedAt>idleRoomMs&&m.phase!=='running')){
@@ -161,8 +162,8 @@ export function createRuntime({store, resolvePrincipal, lifecycle}){
     }
    }
    for(const [id,preview]of previews)if(preview.expires<now)previews.delete(id);
-  }).catch(console.error);
- },200);
- const heartbeat=setInterval(()=>{individuals.heartbeat();for(const set of clients.values())for(const c of set)c.res.write(': heartbeat\n\n')},15000);
- return {handle,close(){clearInterval(tick);clearInterval(heartbeat);individuals.close();for(const set of clients.values())for(const c of set)c.res.end();}};
+ }
+ const tick=cloud?undefined:setInterval(()=>{queue=queue.then(advance).catch(console.error)},200);
+ const heartbeat=cloud?undefined:setInterval(()=>{individuals.heartbeat();for(const set of clients.values())for(const c of set)c.res.write(': heartbeat\n\n')},15000);
+ return {handle,advance,close(){clearInterval(tick);clearInterval(heartbeat);individuals.close();for(const set of clients.values())for(const c of set)c.res.end();}};
 }

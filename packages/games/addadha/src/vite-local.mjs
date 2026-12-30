@@ -106,6 +106,7 @@ export function addadhaLocalPlugin(config, {
           }
           const origin = 'http://' + request.headers.host;
           const url = new URL(origin + (request.url || '/'));
+          if(!/^\/[a-zA-Z0-9._/-]*$/.test(url.pathname))return json(response,404,{error:'المسار غير موجود.'});
           const scope = url.pathname === '/admin' || url.pathname.startsWith('/admin/api/') ||
             url.pathname === '/admin/session' ? 'admin' : 'play';
           if (url.pathname === '/session' || url.pathname === '/admin/session') {

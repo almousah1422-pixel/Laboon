@@ -96,6 +96,10 @@ async function seoContext(path?:string){
 let shellPromise:Promise<string>|undefined;
 let homeCssPromise:Promise<string>|undefined;
 export const seoRobots=onRequest({region},async(req,res)=>{
+ if(req.path==='/__addadha'||req.path.startsWith('/__addadha/')){
+  const {handleAddadha}=await import('./addadha-http.js');
+  await handleAddadha(req,res,local);return;
+ }
  try{
   const {settings,content,publicGames,cataloguePage,hidden,games}=await seoContext(req.path);const prevent=preventSeoIndexing();
   res.set('Cache-Control','no-store');

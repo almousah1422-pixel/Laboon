@@ -26,6 +26,6 @@
     "capabilities": ["teams", "room", "multi-device", "shared-screen"],
     "defaultSettings": {"sessionMode": "direct", "maxMatchMinutes": 240},
     "dataRetention": {"sessionState": "discard-on-end", "results": "discard-on-end"},
-    "localOnly": true
+    "developmentOnly": true
   }
 ]

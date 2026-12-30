@@ -84,6 +84,17 @@ class AuthController {
     const result=await response.json().catch(()=>null);
     if(!response.ok||result?.ok!==true)throw Error(result?.error||'تعذّر فتح عدّدها.');
   }
+  async addadhaDevelopmentHeaders():Promise<Record<string,string>>{
+    if(environment.projectId!=='laboon-dev-dmm-2026'||environment.emulators)throw Error('هذه ليست بيئة عدّدها التطويرية.');
+    const session=stored();
+    if(this.state.status!=='authenticated'||this.state.verificationPending||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
+    const services=await getIdentityFirebase();
+    const user=services.auth.currentUser;
+    if(!user||user.uid!==session.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
+    const [token,appCheck]=await Promise.all([user.getIdToken(),services.getAppCheckToken()]);
+    if(!appCheck)throw Error('تعذّر اعتماد الطلب في لعبون.');
+    return {Authorization:`Bearer ${token}`,'X-Laboon-Session':session.secret,'X-Firebase-AppCheck':appCheck.token};
+  }
   async requestWithProgress<T>(name:string,data:Record<string,unknown>,onProgress:(percent:number)=>void):Promise<T>{
     const session=stored();
     if(this.state.status!=='authenticated'||this.state.verificationPending||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');

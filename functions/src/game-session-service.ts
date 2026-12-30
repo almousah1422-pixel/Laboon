@@ -137,10 +137,15 @@ export async function assignGameSessionTeam(uid:string,secret:unknown,input:{ses
   });
 }
 export async function finishGameSession(uid:string,secret:unknown,input:{sessionId?:unknown;action?:unknown}):Promise<GameSessionView>{
+  validateGameSessionId(input.sessionId);
+  if(!['complete','close'].includes(String(input.action)))throw new HttpsError('invalid-argument','اختر إكمال المباراة أو إغلاقها.');
+  await enforceRequestLimit(uid,secret,'session-change',60);
+  return db.runTransaction(tx=>finishGameSessionInTransaction(tx,uid,secret,input));
+}
+export async function finishGameSessionInTransaction(tx:Transaction,uid:string,secret:unknown,input:{sessionId?:unknown;action?:unknown}):Promise<GameSessionView>{
   validateGameSessionId(input.sessionId);const id=input.sessionId;
   if(!['complete','close'].includes(String(input.action)))throw new HttpsError('invalid-argument','اختر إكمال المباراة أو إغلاقها.');
-  const target=input.action==='complete'?'completed':'closed';await enforceRequestLimit(uid,secret,'session-change',60);
-  return db.runTransaction(async tx=>{
+  const target=input.action==='complete'?'completed':'closed';
     const state=await context(tx,id,uid,secret);const data=state.data;const now=Date.now();
     if(data.uid!==uid)throw new HttpsError('permission-denied','إغلاق المباراة لصاحبها فقط.');
     if(data.status===target)return toView(id,data,uid,now,state.participants,state.inviteCode);
@@ -148,7 +153,6 @@ export async function finishGameSession(uid:string,secret:unknown,input:{session
     const next={...data,status:target,revision:data.revision+1,updatedAt:now};tx.update(sessionRef(id),{status:target,revision:next.revision,updatedAt:now,finishedAt:now});
     if(state.lock.data()?.matchId===id)tx.delete(state.lock.ref);
     tx.create(db.doc(`auditLogs/session-finished-${id}`),{action:`game-session.${target}`,actorUid:uid,sessionId:id,createdAt:now});return toView(id,next,uid,now,state.participants,state.inviteCode);
-  });
 }
 export async function leaveGameRoom(uid:string,secret:unknown,input:{sessionId?:unknown}):Promise<{left:true}>{
   validateGameSessionId(input.sessionId);const id=input.sessionId;await enforceRequestLimit(uid,secret,'session-change',60);

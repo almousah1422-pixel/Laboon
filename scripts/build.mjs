@@ -5,6 +5,7 @@ import { loadConfig, root } from './environment.mjs';
 import {createHash} from 'node:crypto';
 const mode = process.argv[2];
 const config=loadConfig(mode);
+if(mode==='development'||mode==='local')await import('./prepare-addadha.mjs');
 const retain=retainBuildAssets(root,mode);
 await build({ root: `${root}/packages/games/al-taghia`, mode: mode === 'local' ? 'emulator' : mode, configLoader: 'native' });
 // The game initializes dynamic Firebase chunks on entry. Start these public files

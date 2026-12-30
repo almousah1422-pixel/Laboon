@@ -24,7 +24,7 @@
     "test:subscriptions": "node --test --experimental-test-isolation=none tests/emulator/subscriptions.test.mjs",
     "test:sessions": "node --test --experimental-test-isolation=none tests/emulator/game-sessions.test.mjs",
     "test:games": "node --test --experimental-test-isolation=none tests/emulator/game-catalogue.test.mjs",
-    "test:addadha": "node --test tests/emulator/addadha.test.mjs",
+    "test:addadha": "node --test --test-concurrency=1 tests/emulator/addadha.test.mjs tests/emulator/addadha-firebase.test.mjs",
     "local:services": "npm run build --workspace functions && node scripts/local-services.mjs",
     "deploy:development": "node scripts/deploy.mjs development",
     "deploy:production": "node scripts/deploy.mjs production",

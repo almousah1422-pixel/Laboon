@@ -23,6 +23,7 @@ const policy=await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-laboon
 if(!policy.ok)throw Error('Cannot apply local explicit-account-linking policy.');
 const express=require('express');
 const app=express();
+app.use('/__addadha',express.raw({type:()=>true,limit:'5mb',verify:(req,_res,buffer)=>{req.rawBody=buffer;}}));
 app.use(express.json({limit:'32kb'}));
 const handlers={...require('../functions/lib/index.js')};
 if(fixture){
@@ -34,6 +35,7 @@ if(fixture){
   console.log('TEST CATALOGUE FIXTURE ENABLED, DEMO LOCAL ONLY. Not a commercial registry.');
 }
 for(const [name,handler] of Object.entries(handlers)) app.all(`/demo-laboon-local/europe-west1/${name}`,handler);
+app.all(/^\/__addadha(?:\/|$)/,handlers.seoRobots);
 const server=app.listen(5001,'127.0.0.1',()=>console.log('Official Auth emulator :9099; local callable handlers :5001. DEMO ONLY. Storage not started.'));
 async function stop(){server.close();await auth.stop();process.exit(0);}
 process.on('SIGINT',stop);process.on('SIGTERM',stop);
