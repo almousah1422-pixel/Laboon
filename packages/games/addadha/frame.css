@@ -1,0 +1,11 @@
+.addadha-frame {
+  display: block;
+  width: 100%;
+  height: min(82dvh, 65rem);
+  border: 0;
+}
+
+.game-display:fullscreen .addadha-frame,
+.game-display--fallback .addadha-frame {
+  height: calc(100dvh - 3.5rem);
+}

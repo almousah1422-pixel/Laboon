@@ -1,0 +1,2 @@
+/* Presentation shell only. Admin mounting and authentication are unchanged. */
+body[data-admin-shell]{background:var(--color-cream);color:var(--color-ink)}

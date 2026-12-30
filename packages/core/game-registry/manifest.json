@@ -15,5 +15,17 @@
       "sessionState": "discard-on-end",
       "results": "discard-on-end"
     }
+  },
+  {
+    "id": "addadha",
+    "defaultName": "عدّدها",
+    "version": "0.12.3",
+    "playPath": "/play/addadha",
+    "adminPath": "/admin/games/addadha/content",
+    "type": "multi-device",
+    "capabilities": ["teams", "room", "multi-device", "shared-screen"],
+    "defaultSettings": {"sessionMode": "direct", "maxMatchMinutes": 240},
+    "dataRetention": {"sessionState": "discard-on-end", "results": "discard-on-end"},
+    "localOnly": true
   }
 ]

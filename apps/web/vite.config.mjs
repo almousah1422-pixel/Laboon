@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { loadConfig } from '../../scripts/environment.mjs';
 import {prepareGameRegistry} from '../../scripts/game-registry.mjs';
+import {addadhaLocalPlugin} from '../../packages/games/addadha/src/vite-local.mjs';
 prepareGameRegistry();
 function webConfig(mode){
  const config=loadConfig(mode==='emulator'?'local':mode);
@@ -14,9 +15,12 @@ function webConfig(mode){
  return config;
 }
 export default defineConfig(({ mode }) => ({
-  plugins: [react(),developmentFontPlugin(mode)],
+  plugins: [react(),developmentFontPlugin(mode),mode==='emulator'&&addadhaLocalPlugin(webConfig(mode))],
   define: { __LABOON_CONFIG__: JSON.stringify(webConfig(mode)) },
   resolve: { preserveSymlinks: true },
   build: { outDir: 'dist', emptyOutDir: true },
-  server: { strictPort: true }
+  server: {
+    strictPort: true,
+    fs: {deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.local/**','**/tmp/**','**/addadha/content/**','**/addadha/src/**','**/addadha/public/**']}
+  }
 }));

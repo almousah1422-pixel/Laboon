@@ -71,6 +71,19 @@ class AuthController {
     if(this.state.status!=='authenticated'||this.state.verificationPending||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
     return this.call<T>(name,{...data,sessionSecret:session.secret});
   }
+  async openLocalAddadha(scope:'play'|'admin',signal:AbortSignal):Promise<void>{
+    if(!environment.emulators||environment.projectId!=='demo-laboon-local')throw Error('تجربة عدّدها متاحة محليًا.');
+    const session=stored();
+    if(this.state.status!=='authenticated'||this.state.verificationPending||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
+    const {auth}=await getIdentityFirebase();
+    const user=auth.currentUser;
+    if(!user||user.uid!==session.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');
+    const idToken=await user.getIdToken();
+    const path=scope==='admin'?'/__addadha/admin/session':'/__addadha/session';
+    const response=await fetch(path,{method:'POST',headers:{Authorization:`Bearer ${idToken}`,'X-Laboon-Session':session.secret},signal});
+    const result=await response.json().catch(()=>null);
+    if(!response.ok||result?.ok!==true)throw Error(result?.error||'تعذّر فتح عدّدها.');
+  }
   async requestWithProgress<T>(name:string,data:Record<string,unknown>,onProgress:(percent:number)=>void):Promise<T>{
     const session=stored();
     if(this.state.status!=='authenticated'||this.state.verificationPending||!session||session.uid!==this.state.account?.uid)throw Error('سجّل الدخول بجلسة فعالة أولًا.');

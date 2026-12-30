@@ -24,6 +24,7 @@
     "test:subscriptions": "node --test --experimental-test-isolation=none tests/emulator/subscriptions.test.mjs",
     "test:sessions": "node --test --experimental-test-isolation=none tests/emulator/game-sessions.test.mjs",
     "test:games": "node --test --experimental-test-isolation=none tests/emulator/game-catalogue.test.mjs",
+    "test:addadha": "node --test tests/emulator/addadha.test.mjs",
     "local:services": "npm run build --workspace functions && node scripts/local-services.mjs",
     "deploy:development": "node scripts/deploy.mjs development",
     "deploy:production": "node scripts/deploy.mjs production",
@@ -39,6 +40,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.2",
     "firebase-tools": "15.34.1",
+    "qrcode": "1.5.4",
     "typescript": "7.0.2",
     "vite": "8.3.5",
     "express": "4.22.3"
