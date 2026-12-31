@@ -20,6 +20,13 @@ service cloud.firestore {
         allow create, update, delete: if false;
       }
     }
+    // An exact, random capability is handed out only after the game HTTP route
+    // authorizes the viewer. These signals contain a revision and expiry only.
+    match /addadhaRoomSignals/{capability} {
+      allow get: if capability.matches('^[0-9a-f]{64}$')
+        && (resource == null || resource.data.readUntil > request.time.toMillis());
+      allow list, create, update, delete: if false;
+    }
     // Sensitive data is accessed through Functions with server session validation.
     match /{document=**} { allow read, write: if false; }
   }

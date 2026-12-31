@@ -8,9 +8,9 @@ import type {Response} from 'express';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {gunzipSync,gzipSync} from 'node:zlib';
 import {catalogue} from './game-catalogue-service';
 import {createGameSessionInTransaction,finishGameSessionInTransaction,getGameSession} from './game-session-service';
+import {deleteRoom,ensureRoomsSeparated,historyRef,joinLimitRef,ownerRef,pack,record,roomFrom,roomRef,transitionDue,unpack,writeRoom,type Limit,type PlatformMatch,type State} from './addadha-room-store';
 
 const development='laboon-dev-dmm-2026';
 const originDevelopment='https://'+development+'.web.app';
@@ -18,16 +18,12 @@ const origins=[originDevelopment,'https://'+development+'.firebaseapp.com'];
 const base='/__addadha';
 const directory=join(__dirname,'../addadha-runtime');
 const maxInput=5*1024*1024;
-const maxCompressedState=850_000;
 type Scope='play'|'admin';
 type Identity={uid:string;secret:string};
 type Principal={role:'owner'|'admin';owner:string;activeMatch?:string};
-type PlatformMatch={sessionId:string;expiresAt:number};
-type Room={owner:string;platformMatch?:PlatformMatch};
-type State={db:{rooms:Record<string,Room>};previews:[string,{expires:number}][];limits:[string,{start:number}][];joinLimits:[string,{start:number}][]};
 type Store={
   db:State['db']; mode:string; save():Promise<void>;
-  previews:Map<string,{expires:number}>; limits:Map<string,{start:number}>; joinLimits:Map<string,{start:number}>;
+  previews:Map<string,{expires:number}>; limits:Map<string,Limit>; joinLimits:Map<string,Limit>;
   readAsset(name:string):Promise<Buffer>; writeAsset(name:string,image:Buffer):Promise<void>;
 };
 type GameRequest={method:string;headers:Request['headers'];socket:{remoteAddress:string};[Symbol.asyncIterator]():AsyncGenerator<Buffer>};
@@ -40,6 +36,11 @@ class BufferedResponse{
   setHeader(name:string,value:string){this.headers[name]=value;}
   writeHead(status:number,headers:Record<string,string>){this.status=status;Object.assign(this.headers,headers);this.headersSent=true;}
   end(body:string|Buffer=''){this.body=body;}
+  includeSignal(roomId:string,signal:string){
+    if(this.status>=400||typeof this.body!=='string'||!this.headers['Content-Type']?.startsWith('application/json'))return;
+    const data=JSON.parse(this.body);
+    if(data.id===roomId&&Number.isSafeInteger(data.revision))this.body=JSON.stringify({...data,signal});
+  }
   send(res:Response){
     for(const [key,value] of Object.entries(this.headers))res.setHeader(key,value);
     res.status(this.status).send(this.body);
@@ -68,6 +69,16 @@ function initialState(){
   return initialPromise??=readFile(join(directory,'content/bank.json'),'utf8')
     .then(body=>({db:{...JSON.parse(body),history:{},requests:[],rooms:{}},previews:[],limits:[],joinLimits:[]}))
     .catch(error=>{initialPromise=undefined;throw error;});
+}
+
+function needsCatalogue(path:string,creating:boolean,operation:string|undefined,method:string,rawBody:Buffer|undefined){
+  if(creating)return true;
+  if(operation==='start'||operation==='next'||operation==='reset')return method==='POST';
+  if(operation==='action'&&method==='POST'){
+    try{return ['next','undo'].includes(JSON.parse(rawBody?.toString()??'').type);}
+    catch{return false;}
+  }
+  return !/^\/api\/(?:me|rooms|individual)(?:\/|$)/.test(path);
 }
 
 async function identityFor(req:Request,local:boolean):Promise<Identity|null>{
@@ -156,15 +167,60 @@ export async function handleAddadha(req:Request,res:Response,local:boolean):Prom
     const module=await runtimeModule();
     const identity=api?await identityFor(req,local):null;
     const db=getFirestore();
+    if(api)await ensureRoomsSeparated(db);
+    const path=route.pathname;
+    const roomPath=/^\/api\/(rooms|individual)\/([\w-]{1,128})(?:\/(\w+))?$/.exec(path);
+    const roomId=roomPath?.[2];
+    const operation=roomPath?.[3];
+    const creating=req.method==='POST'&&(path==='/api/rooms'||path==='/api/individual');
+    const useCatalogue=api&&needsCatalogue(path,creating,operation,req.method,req.rawBody);
+    const joining=req.method==='POST'&&roomPath?.[1]==='individual'&&operation==='join';
     const stateRef=db.doc('addadhaBeta/state');
-    async function execute(tx?:Transaction){
-      const saved=api?(tx?await tx.get(stateRef):await stateRef.get()).get('compressed') as Buffer|undefined:undefined;
-      const state:State=saved?JSON.parse(gunzipSync(saved).toString()):structuredClone(await initialState());
+    // Bank reads for game actions are read-only. Edits use their own transaction.
+    const editsCatalogue=req.method==='POST'&&useCatalogue&&!roomId&&!creating;
+    if(roomId&&req.method==='GET'&&!operation){
+      const snapshot=roomFrom(await roomRef(db,roomId).get());
+      if(snapshot&&transitionDue(snapshot.room)){
+        const response=await db.runTransaction(tx=>execute(tx));
+        response.send(res);
+        return;
+      }
+      const response=await execute(undefined,snapshot,true);
+      response.send(res);
+      return;
+    }
+    async function execute(tx?:Transaction,loaded?:ReturnType<typeof roomFrom>,alreadyRead=false){
+      const owner=identity&&api&&!roomId?ownerRef(db,identity.uid):null;
+      const ownedId=owner?(tx?await tx.get(owner):await owner.get()).get('roomId') as string|undefined:undefined;
+      const targetId=roomId??ownedId;
+      const ref=targetId?roomRef(db,targetId):null;
+      const previous=alreadyRead?loaded:ref?roomFrom(tx?await tx.get(ref):await ref.get()):undefined;
+      const before=previous?structuredClone(previous):undefined;
+      const bank=useCatalogue?(editsCatalogue&&tx?await tx.get(stateRef):await stateRef.get()).get('compressed') as Buffer|undefined:undefined;
+      const state:State=useCatalogue?(bank?unpack<State>(bank):structuredClone(await initialState())):
+        {db:{rooms:{},history:{},categories:[]},previews:[],limits:[],joinLimits:[]};
+      state.db.rooms=previous?{[previous.room.id]:previous.room}:{};
+      const historyOwner=useCatalogue&&(creating||roomId)?previous?.room.owner??identity?.uid:undefined;
+      const historyDoc=historyOwner?historyRef(db,historyOwner):null;
+      const historyData=historyDoc?(tx?await tx.get(historyDoc):await historyDoc.get()).get('compressed') as Buffer|undefined:undefined;
+      const oldHistory=historyOwner?historyData?unpack<Record<string,number>>(historyData):state.db.history[historyOwner]:undefined;
+      if(historyOwner&&oldHistory)state.db.history={[historyOwner]:structuredClone(oldHistory)};
+      const joinDoc=joining&&tx?joinLimitRef(db,request.socket.remoteAddress):null;
+      const oldJoin=joinDoc&&tx?(await tx.get(joinDoc)).data() as Limit|undefined:undefined;
+      if(useCatalogue&&!roomId&&!creating&&identity){
+        const joined=await db.collection('addadhaRooms').where('individualAccounts','array-contains',identity.uid).get();
+        for(const document of joined.docs){
+          if(document.id!==targetId){
+            const membership=roomFrom(document);
+            if(membership)state.db.rooms[document.id]=membership.room;
+          }
+        }
+      }
       const now=Date.now();
       const store:Store={db:state.db,mode:'Firebase',async save(){},
         previews:new Map(state.previews),
-        limits:new Map(state.limits.filter(([,value])=>now-value.start<60_000)),
-        joinLimits:new Map(state.joinLimits.filter(([,value])=>now-value.start<60_000)),
+        limits:new Map(before?.limits.filter(([,value])=>now-value.start<60_000)),
+        joinLimits:new Map(oldJoin?[[request.socket.remoteAddress,{...oldJoin}]]:[]),
         ...assetStore(local),
       };
       let touchedPlatform=false;
@@ -193,15 +249,29 @@ export async function handleAddadha(req:Request,res:Response,local:boolean):Prom
         },
       });
       const response=new BufferedResponse();
-      if(api)runtime.advance();
-      await runtime.handle(request,response,route,origin,scope);
-      runtime.close();
+      if(api&&(!roomId||tx))runtime.advance();
+      const expired=!!before&&!state.db.rooms[before.room.id];
+      try{await runtime.handle(request,response,route,origin,scope);}finally{runtime.close();}
       if(tx&&response.status>=400&&touchedPlatform)throw new RejectedMutation(response);
+      let current=targetId?state.db.rooms[targetId]:undefined;
+      if(creating&&response.status<400)current=Object.values(state.db.rooms).find(room=>room.id!==targetId);
+      const sameRoom=before&&before.room.id===current?.id?before:undefined;
+      const rotateSignal=sameRoom&&current?.revision!==sameRoom.room.revision&&(operation==='remove'||operation==='leave');
+      const limits=[...store.limits];
+      const saved=current?(sameRoom&&!rotateSignal?{...sameRoom,room:current,limits}:record(current,limits)):undefined;
+      if(tx&&before&&(expired||response.status<400&&!current))deleteRoom(tx,db,before,!saved);
       if(tx&&response.status<400){
-        const next=gzipSync(JSON.stringify({db:store.db,previews:[...store.previews],limits:[...store.limits],joinLimits:[...store.joinLimits]}));
-        if(next.length>maxCompressedState)throw Error('Addadha beta storage capacity exceeded.');
-        if(!saved||!saved.equals(next))tx.set(stateRef,{compressed:next});
+        if(saved&&JSON.stringify(saved)!==JSON.stringify(before))writeRoom(tx,db,saved,sameRoom);
+        const history=historyOwner?store.db.history[historyOwner]:undefined;
+        if(historyDoc&&history&&JSON.stringify(history)!==JSON.stringify(oldHistory))tx.set(historyDoc,{compressed:pack(history)});
+        const joinLimit=store.joinLimits.get(request.socket.remoteAddress);
+        if(joinDoc&&joinLimit&&JSON.stringify(joinLimit)!==JSON.stringify(oldJoin))tx.set(joinDoc,joinLimit);
+        if(editsCatalogue){
+          const next=pack({db:{...store.db,rooms:{}},previews:[...store.previews],limits:[],joinLimits:[]});
+          if(!bank||!bank.equals(next))tx.set(stateRef,{compressed:next,roomsVersion:1},{merge:true});
+        }
       }
+      if(saved)response.includeSignal(saved.room.id,saved.signal);
       return response;
     }
     const response=await (req.method==='POST'?db.runTransaction(tx=>execute(tx)):execute());

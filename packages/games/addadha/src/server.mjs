@@ -20,6 +20,7 @@ export function createRuntime({store, resolvePrincipal, lifecycle, cloud=false})
  async function body(req,raw=false,limit=5*1024*1024){let bytes=0,parts=[];for await(const b of req){bytes+=b.length;if(bytes>limit)throw Error('حجم الطلب يتجاوز الحد');parts.push(b)}const b=Buffer.concat(parts);return raw?b:JSON.parse(b.toString()||'{}')}
  function projection(m,judge){return judge?{...publicMatch(m),privateQuestion:current(m),privateHint:m.privateHint||'',ledger:m.ledger,canUndo:!!m.undo.length}:publicMatch(m)}
  function publish(m){for(const c of clients.get(m.id)||[]){c.res.write(`data: ${JSON.stringify(projection(m,c.judge))}\n\n`)}}
+ function closeTeam(id){for(const c of clients.get(id)||[]){c.res.write('event: closed\ndata: {}\n\n');c.res.end()}clients.delete(id)}
  function mark(m){markShownQuestion(db,m.owner,current(m),m.shownAt)}
  function monitorHost(req,res,scope,url,owner){
   const verify=async()=>{
@@ -34,7 +35,9 @@ export function createRuntime({store, resolvePrincipal, lifecycle, cloud=false})
  function handle(req,res,url,origin,scope){
   const run=async()=>{const rollback=req.method==='POST'?clone(db):null;try{
    const p=decodeURIComponent(url.pathname);
-   const u=p.startsWith('/api/')||p==='/admin'?await resolvePrincipal(req,scope,p):null;res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
+   const u=p.startsWith('/api/')||p==='/admin'?await resolvePrincipal(req,scope,p):null;
+   const signalOrigin=cloud?(origin.startsWith('http://127.0.0.1:')?' http://127.0.0.1:8080':' https://firestore.googleapis.com'):'';
+   res.setHeader('Content-Security-Policy',`default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; connect-src 'self'${signalOrigin}; object-src 'none'; base-uri 'none'; frame-ancestors 'self'`);
    res.setHeader('X-Robots-Tag','noindex, nofollow');
    if(req.method!=='GET'&&req.headers.origin!==origin)return send(res,403,{error:'مصدر الطلب غير مسموح'});
    if(cloud&&p.endsWith('/events'))return send(res,404,{error:'المسار غير موجود'});
@@ -88,7 +91,7 @@ export function createRuntime({store, resolvePrincipal, lifecycle, cloud=false})
      const b=await body(req);
      if(b.confirm!==true)throw Error('تأكيد الإغلاق مطلوب');
      await lifecycle.finish(req,m.owner,m.platformMatch?.sessionId,m.phase==='finished'?'complete':'close');
-     delete db.rooms[id];for(const c of clients.get(id)||[])c.res.end();clients.delete(id);
+     delete db.rooms[id];closeTeam(id);
      return send(res,200,{closed:true});
     }
    }
@@ -140,7 +143,7 @@ export function createRuntime({store, resolvePrincipal, lifecycle, cloud=false})
    }):await fs.readFile(shipped);
    if(cloud&&page)return send(res,200,data.toString('utf8').replace('<html ','<html data-runtime="firebase" '),mime[ext]);
    return send(res,200,data,mime[ext]);
-  }catch(e){if(cloud&&e.statusCode>=500)throw e;if(rollback){for(const key of Object.keys(db))delete db[key];Object.assign(db,rollback)}if(!res.headersSent)send(res,e.code==='ENOENT'?404:400,{error:e.message});else res.end()}};
+  }catch(e){if(cloud&&(e.statusCode>=500||Number.isInteger(e.code)))throw e;if(rollback){for(const key of Object.keys(db))delete db[key];Object.assign(db,rollback)}if(!res.headersSent)send(res,e.code==='ENOENT'?404:400,{error:e.message});else res.end()}};
   // All mutations, reads and timeouts are serialized; a single server owns the room.
   return queue=queue.then(run,run);
  }
@@ -149,8 +152,7 @@ export function createRuntime({store, resolvePrincipal, lifecycle, cloud=false})
    const now=Date.now();
    for(const m of Object.values(db.rooms)){
     if(m.platformMatch?.expiresAt<=now||(now-m.updatedAt>idleRoomMs&&m.phase!=='running')){
-     for(const client of clients.get(m.id)||[])client.res.end();
-     clients.delete(m.id);
+     closeTeam(m.id);
      individuals.closeRoom(m.id);
      delete db.rooms[m.id];
      continue;

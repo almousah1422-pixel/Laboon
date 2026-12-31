@@ -32,19 +32,73 @@ export async function gameFetch(path,options={}){
   return fetch(endpoint,{...options,cache:'no-store',redirect:'error',headers:{...options.headers,...headers}});
 }
 
-export function gameObserver(eventUrl,read){
+export function isCurrentRoomState(current,next){
+  return !current||(current.id===next.id&&next.revision>=current.revision);
+}
+
+export function gameObserver(eventUrl,read,initial,{verify=false,subscribe}={}){
   if(!cloud)return new EventSource(eventUrl);
-  let closed=false,timer;
+  let state=initial,closed=false,reading=false,pending=false,live=false,started=false;
+  let retry,deadline,heartbeat,unsubscribe,signal;
+  const runtimeModule='/__addadha/live-sdk.js';
+  const listen=subscribe??(async(...args)=>(await import(/* @vite-ignore */ runtimeModule)).watchRoomSignal(...args));
   const observer={
     onmessage:null,onerror:null,
     failureHandlers:new Map(),
     addEventListener(name,callback){this.failureHandlers.set(name,callback);},
-    close(){closed=true;clearTimeout(timer);},
+    accept(next){
+      if(closed||!isCurrentRoomState(state,next))return false;
+      state=next;
+      clearTimeout(deadline);
+      if(next.phase==='running'&&Number.isFinite(next.deadline)){
+        const remaining=next.deadline-next.serverTime;
+        deadline=setTimeout(refresh,Math.max(100,remaining+80));
+      }
+      if(next.signal&&next.signal!==signal)connect(next.signal);
+      return true;
+    },
+    close(){closed=true;clearTimeout(retry);clearTimeout(deadline);clearInterval(heartbeat);unsubscribe?.();},
   };
-  async function refresh(){
+  function schedule(delay){
+    clearTimeout(retry);
+    retry=setTimeout(()=>{retry=undefined;void refresh();},delay);
+  }
+  function fallback(delay=10_000){
+    if(!closed&&!live)schedule(delay);
+  }
+  async function connect(key){
+    unsubscribe?.();
+    live=false;
+    signal=key;
+    fallback();
+    const receive=update=>{
+      if(closed||key!==signal)return;
+      if(update.fromCache){live=false;fallback();return;}
+      const reconnect=started&&!live;
+      started=true;
+      live=true;
+      clearTimeout(retry);
+      retry=undefined;
+      if(reconnect||update.revision===undefined||update.revision>state.revision)void refresh();
+    };
+    const fail=()=>{
+      if(closed||key!==signal)return;
+      signal=undefined;
+      live=false;
+      fallback();
+    };
     try{
-      const state=await read();
-      if(!closed)observer.onmessage?.({data:JSON.stringify(state)});
+      const stop=await listen(key,receive,fail);
+      if(closed||key!==signal)stop();else unsubscribe=stop;
+    }catch{fail();}
+  }
+  async function refresh(){
+    if(closed)return;
+    if(reading){pending=true;return;}
+    reading=true;
+    try{
+      const next=await read();
+      if(observer.accept(next))observer.onmessage?.({data:JSON.stringify(next)});
     }catch(error){
       if(closed)return;
       if(error.status===404&&observer.failureHandlers.has('closed')){
@@ -58,9 +112,15 @@ export function gameObserver(eventUrl,read){
         return;
       }
       observer.onerror?.(error);
+      schedule(3000);
+    }finally{
+      reading=false;
     }
-    if(!closed)timer=setTimeout(refresh,document.hidden?6000:2000);
+    if(pending){pending=false;void refresh();}
+    else if(!live&&!retry)fallback();
   }
-  timer=setTimeout(refresh,0);
+  observer.accept(initial);
+  if(!initial.signal)fallback(1000);
+  if(verify)heartbeat=setInterval(refresh,30_000);
   return observer;
 }
