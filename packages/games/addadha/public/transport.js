@@ -1,4 +1,4 @@
-export const cloud=document.documentElement.dataset.runtime==='firebase';
+export const cloud=typeof document!=='undefined'&&document.documentElement.dataset.runtime==='firebase';
 let inFlight;
 
 function frameCredentials(){

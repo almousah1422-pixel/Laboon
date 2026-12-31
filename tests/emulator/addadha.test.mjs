@@ -8,6 +8,7 @@ import {createServer} from 'vite';
 import {deleteApp,initializeApp} from 'firebase-admin/app';
 import {getFirestore} from 'firebase-admin/firestore';
 import {addadhaLocalPlugin} from '../../packages/games/addadha/src/vite-local.mjs';
+import {workbook} from '../../packages/games/addadha/src/excel.mjs';
 import {addGrant} from '../../functions/lib/entitlement-policy.js';
 
 const config = {projectId:'demo-laboon-local', emulators:true, functionsRegion:'europe-west1'};
@@ -81,12 +82,16 @@ test('Addadha checks Laboon accounts and synchronizes team display and individua
         Origin:origin,Authorization:'Bearer '+account.idToken,'X-Laboon-Session':account.secret,...patch,
       }});
     }
-    async function api(path,{cookie,body,admin=false,status=200}={}) {
+    async function request(path,{cookie,body,admin=false,raw=false}={}) {
       const response=await fetch(base+(admin?'/admin':'')+'/api'+path,{
         method:body===undefined?'GET':'POST',
-        headers:{Origin:origin,...(cookie?{Cookie:cookie}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},
-        body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(8000),
+        headers:{Origin:origin,...(cookie?{Cookie:cookie}:{}),...(body!==undefined?{'Content-Type':raw?'application/octet-stream':'application/json'}:{})},
+        body:body===undefined?undefined:raw?body:JSON.stringify(body),signal:AbortSignal.timeout(8000),
       });
+      return response;
+    }
+    async function api(path,{status=200,...options}={}) {
+      const response=await request(path,options);
       const data=await response.json();
       assert.equal(response.status,status,`${path} ${JSON.stringify(data)}`);
       return {data,cookie:response.headers.get('set-cookie')?.split(';')[0]};
@@ -127,6 +132,43 @@ test('Addadha checks Laboon accounts and synchronizes team display and individua
     assert.equal(playerCatalog.questions.length,0);
     assert.ok(playerCatalog.playableCategories.some(item=>item.id===category.id));
     const categories=[category.id];
+    const manage=(path,body,options={})=>api(path,{admin:true,cookie:adminCookie,body,...options});
+    const classification=(await manage('/classification',{name:'تصنيف اصطناعي',status:'visible'})).data;
+    await manage('/classification/move',{categoryIds:categories,classificationId:classification.id});
+    assert.equal((await manage('/catalog')).data.categories.find(item=>item.id===category.id).classificationId,classification.id);
+    await manage('/classification/delete',{id:classification.id,confirm:true},{status:400});
+    const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aEwAAAABJRU5ErkJggg==','base64');
+    const {image}=(await manage('/assets',png,{raw:true})).data;
+    const imageResponse=await fetch(base+image);
+    assert.equal(imageResponse.status,200);
+    assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()),png);
+    const template=await request('/excel/template',{admin:true,cookie:adminCookie});
+    assert.equal(template.status,200);
+    assert.match(template.headers.get('content-disposition'),/addadha-template\.xlsx/);
+    const xlsx=await workbook([category],[{id:randomUUID(),categoryId:category.id,text:'سؤال استيراد اصطناعي',
+      difficulty:'متوسط',status:'visible',answers}]);
+    const preview=(await manage('/excel/preview',xlsx,{raw:true})).data;
+    assert.equal(preview.valid.length,1);
+    assert.equal((await manage('/excel/import',{id:preview.id})).data.added,1);
+    const imported=(await manage('/catalog')).data.questions.find(item=>item.text==='سؤال استيراد اصطناعي');
+    await manage('/question',{...imported,status:'hidden'});
+    assert.equal((await manage('/catalog')).data.questions.find(item=>item.id===imported.id).status,'hidden');
+    await manage('/question/delete',{id:imported.id,confirm:true});
+    const card=(await manage('/card',{name:'بطاقة اصطناعية',effect:'double',value:2,enabled:true})).data;
+    await manage('/card',{...card,enabled:false});
+    assert.equal((await manage('/catalog')).data.cards.find(item=>item.id===card.id).enabled,false);
+    await manage('/card/delete',{id:card.id,confirm:true});
+    const playerEdit=(path,body)=>api(path,{cookie:ownerCookie,body});
+    const personal=(await playerEdit('/category',{name:'فئة مجتمع اصطناعية'})).data;
+    for(let index=0;index<3;index++)await playerEdit('/question',{categoryId:personal.id,text:'سؤال مجتمع اصطناعي '+index,answers});
+    const requestId=(await playerEdit('/publish',{id:personal.id})).data.id;
+    await manage('/review',{id:requestId,approve:false,reason:'سبب اختبار اصطناعي'});
+    const approvedId=(await playerEdit('/publish',{id:personal.id})).data.id;
+    await manage('/review',{id:approvedId,approve:true});
+    const community='community-'+personal.id;
+    assert.ok((await manage('/catalog')).data.categories.some(item=>item.id===community));
+    await manage('/community/hide',{id:community,hidden:true});
+    assert.equal((await manage('/catalog')).data.categories.find(item=>item.id===community).status,'hidden');
 
     let team=(await api('/rooms',{cookie:ownerCookie,status:201,body:{categories,
       teams:[{name:'الأول',color:'#942e40'},{name:'الثاني',color:'#347263'}]}})).data;

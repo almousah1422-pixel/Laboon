@@ -1,0 +1,139 @@
+.addadha-admin .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-block-end: var(--space-4);
+  margin-block-end: var(--space-5);
+  border-block-end: 1px solid var(--theme-card-border);
+}
+
+.addadha-admin .tabs .ds-button[aria-current="page"] {
+  color: var(--theme-primary-text);
+  background: var(--theme-primary-bg);
+  border-color: var(--theme-primary-bg);
+}
+
+.addadha-admin .classification-filters,
+.addadha-admin .form-grid,
+.addadha-admin .cards-grid,
+.addadha-admin .answer-edit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr));
+  align-items: end;
+  gap: var(--space-3);
+  margin-block: var(--space-3);
+}
+
+.addadha-admin .content-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--theme-card-border);
+}
+
+.addadha-admin .content-entry > div {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.addadha-admin .content-entry p,
+.addadha-admin .muted { color: var(--theme-muted); }
+
+.addadha-admin .classification-heading,
+.addadha-admin .classification-checkbox,
+.addadha-admin .row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.addadha-admin .badge {
+  display: inline-block;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--theme-card-border);
+  border-radius: var(--radius-pill);
+  font-size: .75rem;
+}
+
+.addadha-admin .panel,
+.addadha-admin .note,
+.addadha-admin .action-card,
+.addadha-admin .empty {
+  margin-block: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--theme-card-border);
+  background: var(--theme-card-bg);
+  color: var(--theme-card-text);
+}
+
+.addadha-admin .action-card { border-block-start: 3px solid var(--theme-decoration); }
+.addadha-admin .identity-icon,
+.addadha-admin img.classification-mark {
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  object-fit: contain;
+}
+.addadha-admin .category-cover-preview {
+  max-inline-size: min(100%,12rem);
+  max-block-size: 8rem;
+  object-fit: contain;
+}
+
+.addadha-admin label:not(.row,.classification-checkbox) {
+  display: grid;
+  gap: var(--space-1);
+}
+.addadha-admin :is(input,select,textarea):not([type="checkbox"]) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--theme-field-border);
+  border-radius: var(--radius-control);
+  background: var(--theme-field-bg);
+  color: var(--theme-field-text);
+  font: inherit;
+}
+.addadha-admin input[type="checkbox"] { accent-color: var(--theme-primary-bg); }
+.addadha-admin textarea { min-block-size: 6rem; resize: vertical; }
+.addadha-admin :is(input,select,textarea,button,a):focus-visible {
+  outline: var(--focus-width) solid var(--theme-heading);
+  outline-offset: var(--focus-offset);
+}
+.addadha-admin button:not(.ds-button) {
+  min-block-size: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control);
+  color: var(--theme-secondary-text);
+  background: var(--theme-secondary-bg);
+  font: inherit;
+  cursor: pointer;
+}
+.addadha-admin button.primary:not(.ds-button) {
+  background: var(--theme-primary-bg);
+  color: var(--theme-primary-text);
+}
+.addadha-admin button:disabled { cursor: not-allowed; border-style: dashed; }
+.addadha-admin button.danger { color: var(--theme-secondary-text); text-decoration: underline; text-decoration-color: var(--theme-primary-bg); }
+.addadha-admin #downloadTemplate { display: inline-block; margin-block: var(--space-2); }
+
+.addadha-admin__dialog {
+  inline-size: min(46rem,calc(100% - 2rem));
+  background: var(--theme-card-bg);
+  color: var(--theme-card-text);
+}
+.addadha-admin__dialog form { display: grid; gap: var(--space-3); }
+.addadha-admin__dialog-actions { display: flex; justify-content: flex-end; }
+.addadha-admin__notice { margin-block-start: var(--space-3); }
+.addadha-admin__notice:empty { margin: 0; }
+
+@media (max-width: 540px) {
+  .addadha-admin .tabs .ds-button { flex: 1 1 8rem; padding-inline: var(--space-2); }
+  .addadha-admin .content-entry > div { flex-basis: 100%; }
+  .addadha-admin__dialog { padding: var(--space-4); }
+}

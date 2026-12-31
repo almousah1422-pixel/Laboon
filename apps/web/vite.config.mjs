@@ -1,10 +1,12 @@
 import {developmentFontPlugin} from '../../scripts/development-fonts.mjs';
-import { defineConfig } from 'vite';
+import {defineConfig,normalizePath} from 'vite';
+import {fileURLToPath} from 'node:url';
 import react from '@vitejs/plugin-react';
 import { loadConfig } from '../../scripts/environment.mjs';
 import {prepareGameRegistry} from '../../scripts/game-registry.mjs';
 import {addadhaLocalPlugin} from '../../packages/games/addadha/src/vite-local.mjs';
 prepareGameRegistry();
+const privateTmp=normalizePath(fileURLToPath(new URL('../../tmp',import.meta.url)));
 function webConfig(mode){
  const config=loadConfig(mode==='emulator'?'local':mode);
  if(config.emulators&&process.env.LABOON_LOCAL_FUNCTIONS_PORT){
@@ -21,6 +23,6 @@ export default defineConfig(({ mode }) => ({
   build: { outDir: 'dist', emptyOutDir: true },
   server: {
     strictPort: true,
-    fs: {deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.local/**','**/tmp/**','**/addadha/content/**','**/addadha/src/**','**/addadha/public/**']}
+    fs: {deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.local/**',privateTmp+'/**','**/addadha/content/**','**/addadha/src/**','**/addadha/public/**/*.html']}
   }
 }));

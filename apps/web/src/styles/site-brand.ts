@@ -1,7 +1,7 @@
 import {createDefaultSiteTheme,siteThemeCssVars,THEME_ROLE_META,contrast,type SiteTheme,type ThemeRole} from '../../../../packages/shared-types/brand-theme.ts';
 // This presentation adapter never changes stored themes or the shared game theme.
 export const siteBrand={petrol:'#123B3A',ivory:'#F3EDE1',sand:'#D9C39A',coral:'#F27A5E',lime:'#D9F36A'} as const;
-export function isGameSurface(path:string){return /^\/(play|sessions)(\/|$)/.test(path)||/\/rooms?(\/|$)/.test(path)||/^\/admin\/games\/[^/]+\/content(?:\/|$)/.test(path);}
+export function isGameSurface(path:string){return /^\/(play|sessions)(\/|$)/.test(path)||/\/rooms?(\/|$)/.test(path)||(/^\/admin\/games\/[^/]+\/content(?:\/|$)/.test(path)&&!/^\/admin\/games\/addadha\/content\/?$/.test(path));}
 export function siteBrandVars(input?:SiteTheme){
  const theme=input||createDefaultSiteTheme();const vars=siteThemeCssVars(theme);
  if(theme.background===siteBrand.ivory){

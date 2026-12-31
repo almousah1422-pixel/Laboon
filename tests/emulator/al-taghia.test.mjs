@@ -21,7 +21,7 @@ test('new identifier supports code issuance, redemption, joining, complete games
  const games=await call('listAdminGames',root);assert.equal(games.items.filter(g=>g.id==='al-taghia').length,1);assert.ok(!games.items.some(g=>g.id==='secret-hitler'));
  const game=games.items.find(g=>g.id==='al-taghia');assert.equal(game.name,'الطاغية');
  await call('updateAdminGame',root,{gameId:'al-taghia',expectedRevision:game.revision,operationId:randomUUID(),presentation:{name:'الطاغية',description:'اختبار محلي',instructions:'',audience:'5–10',imageUrl:null,coverImageUrl:null,purchaseUrl:null,order:0,visible:true,enabled:true}});
- assert.deepEqual((await call('listCodeGames',root)).items.map(g=>g.id),['al-taghia']);
+ assert.deepEqual((await call('listCodeGames',root)).items.map(g=>g.id).sort(),games.items.map(g=>g.id).sort());
  assert.ok((await raw('createCodeBatch',root,{name:'رفض القديم',gameIds:['secret-hitler'],durationDays:30,attempts:1,count:1,activationExpiresAt:null,operationId:randomUUID()})).error);
  const {batchId}=await call('createCodeBatch',root,{name:'الطاغية اختبار',gameIds:['al-taghia'],durationDays:30,attempts:3,count:2,activationExpiresAt:null,operationId:randomUUID()});
  const values=(await call('readCodeBatchValues',root,{batchId})).items;const fixtures=[];
