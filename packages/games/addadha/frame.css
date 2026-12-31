@@ -5,7 +5,15 @@
   border: 0;
 }
 
-.game-display:fullscreen .addadha-frame,
-.game-display--fallback .addadha-frame {
-  height: calc(100dvh - 3.5rem);
+/* The embedded game scrolls inside its own document. Fill the measured space
+   after the toolbar and safe-area padding so the outer panel cannot scroll too. */
+.game-display:is(:fullscreen, :-webkit-full-screen, .game-display--fallback) .game-display__content:has(> .addadha-frame) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.game-display:is(:fullscreen, :-webkit-full-screen, .game-display--fallback) .addadha-frame {
+  height: 100%;
+  min-height: 0;
 }
