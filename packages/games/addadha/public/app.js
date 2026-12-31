@@ -2,7 +2,9 @@ import {cloud,gameFetch,gameObserver} from './transport.js';
 import {categoryPickerHTML,bindCategoryPicker,categorySelectionPlan} from './classification-picker.js';
 import {newRequestId} from './request-id.js';
 import {identityIcon,actionCardIcon,errorMarks} from './identity-ui.js';
+import {gameBase} from './paths.js';
 const $=s=>document.querySelector(s),app=$('#app');
+const homePath=gameBase+'/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(label,action,cls='',disabled=false)=>`<button class="${cls}" data-action="${action}" ${disabled?'disabled':''}>${label}</button>`;
 const defaultNames=['الفريق الأول','الفريق الثاني','الفريق الثالث','الفريق الرابع'];
@@ -23,7 +25,14 @@ function play(type){if(!soundReady)return;audio.pause();audio.src='/__addadha/as
 function unlockAudio(){if(soundReady)return;audio.src='/__addadha/assets/start.wav';audio.volume=0;audio.play().then(()=>{audio.pause();audio.currentTime=0;audio.volume=.35;soundReady=true}).catch(()=>{});}
 document.addEventListener('pointerdown',unlockAudio);document.addEventListener('keydown',unlockAudio);
 async function refreshCatalog(summary=false){catalog=await api('/catalog'+(summary?'?summary=true':''));return catalog}
-let contentManager;async function showMyCategories(){clearControls();source?.close();source=null;room=null;await refreshCatalog();const {createContentManager}=await import('/content-manager.js');contentManager=createContentManager({$,app,esc,btn,toast,modal,api,cardHTML,me,catalog,adminMode:false,refreshCatalog,onHome:()=>{history.replaceState(null,'','/');home()}});contentManager.manage()}
+function goHome(){history.replaceState(null,'',homePath);home()}
+async function showMyCategories(){
+ clearControls();source?.close();source=null;room=null;
+ await refreshCatalog();
+ const {createContentManager}=await import('./content-manager.js');
+ const contentManager=createContentManager({$,app,esc,btn,toast,modal,api,cardHTML,me,catalog,adminMode:false,refreshCatalog,onHome:goHome});
+ contentManager.manage();
+}
 function clearControls(){document.body.classList.remove('judging');$('#judgeControls')?.remove()}
 function mountControls(){const controls=app.querySelector('.controls');if(controls&&controls.parentElement.id!=='judgeControls'){const section=document.createElement('div');section.id='judgeControls';section.setAttribute('aria-label','شريط تحكم الحكم');controls.before(section);section.append(controls)}document.body.classList.toggle('judging',!!controls)}
 
@@ -45,7 +54,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 async function action(type,answer){if(busy||!online)return;busy=true;try{room=await api(`/rooms/${room.id}/action`,{id:newRequestId(),revision:room.revision,type,answer:answer===undefined?undefined:+answer});renderRoom()}catch(e){if(e.message.includes('لا يتوفر سؤال فاصل'))modal('<h2>لا يتوفر سؤال فاصل</h2><p>'+esc(e.message)+'</p>');else throw e}finally{busy=false}}
 function useCard(){const t=room.teams[room.active],c=t.card;modal(`<h2>${esc(c.name)}</h2><p>${esc(c.description)}</p>${c.effect==='freeze'?`<label>المنافس المستهدف<select id="target">${room.teams.filter(x=>x.id!==t.id&&x.errors<x.limit).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label>`:''}${c.effect==='steal'?`<label>الإجابة التي تُسرق نقاطها<select id="ledger">${room.ledger.filter(l=>l.team!==t.id&&!l.stolen&&!l.tie).map(l=>`<option value="${l.id}">${esc(room.teams[+l.team].name)} · ${l.points} نقطة · سؤال ${room.index+1} / سجل ${esc(l.id.slice(0,5))}</option>`).join('')}</select></label>`:''}<div class="actions">${btn('تفعيل البطاقة','confirmCard','primary')}</div>`);bind()}
 function bind(){document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{try{const [a,id,n]=b.dataset.action.split(':');switch(a){
-case 'home':history.replaceState(null,'','/');home();break;
+case 'home':goHome();break;
 case 'setup':setup();break;
 case 'manage':await showMyCategories();break;
 case 'select':{const c=catalog.playableCategories.find(c=>c.id===id);if(!c)return toast('الفئة غير متاحة');if(!selected.includes(id)&&selected.some(other=>catalog.playableCategories.find(x=>x.id===other)?.originId===c.originId))return toast('لا يمكن اختيار الفئة نفسها مرتين');}if(selected.includes(id))selected=selected.filter(x=>x!==id);else if(selected.length<3)selected.push(id);else return toast('اختر ثلاث فئات فقط');setup();break;
@@ -61,5 +70,5 @@ case 'newMatch':await closeRoom();selected=[];inactiveTeamDrafts.clear();teams=[
 
 }}catch(e){toast(e.message)}})}
 async function share(){const data=await api(`/rooms/${room.id}/share`);modal(`<h2>خلّوا الشاشة تجمعكم.</h2><p>افتح الرابط على الشاشة المشتركة. الشاشة للعرض فقط؛ الإجابات المخفية تبقى لدى الحكم.</p><img class="qr" src="${data.qr}" alt="رمز فتح الشاشة المشتركة"><a class="share-url" href="${esc(data.url)}" target="_blank" rel="noopener">${esc(data.url)}</a><p class="muted">${cloud?'افتح الرابط على شاشة العرض.':'في التجربة المحلية، افتح الرابط في نافذة أخرى من هذا الجهاز.'}</p><div class="actions"><button id="copyLink">نسخ الرابط</button></div>`);$('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(data.url);toast('نُسخ الرابط')}catch{toast('حدد الرابط وانسخه يدويًا')}}}
-async function closeRoom(){source?.close();source=null;await api(`/rooms/${room.id}/close`,{confirm:true});room=null;history.replaceState(null,'','/')}
+async function closeRoom(){source?.close();source=null;await api(`/rooms/${room.id}/close`,{confirm:true});room=null;history.replaceState(null,'',homePath)}
 async function boot(){app.innerHTML='<div class="loading">نجهّز ساحة التحدّي</div>';try{if(display){if(!roomId||!viewKey)throw Error('رابط الشاشة غير مكتمل');await loadRoom(roomId);return}me=await api('/me');if(!me.user)throw Error('افتح عدّدها من ألعابي في حساب لعبون لتشغيل المباراة.');await refreshCatalog(true);const judgeId=params.get('judge');if(judgeId)await loadRoom(judgeId);else home()}catch(e){app.innerHTML=`<div class="panel"><h2>تعذّر فتح الساحة</h2><p>${esc(e.message)}</p><a href="/play/addadha" target="_top">العودة إلى لعبون</a></div>`}}boot();
