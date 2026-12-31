@@ -184,8 +184,12 @@ export async function authorizeActiveGameSession(uid:string,secret:unknown,id:st
 // For game-specific protected writes: call accountRecord before starting the
 // transaction, then use this helper inside the SAME transaction before writes.
 export async function requireActiveGameSessionInTransaction(tx:Transaction,uid:string,secret:unknown,id:string,ownerOnly=false){
-  validateGameSessionId(id);await validatePlayerSessionInTransaction(tx,uid,secret);
-  const [session,member]=await tx.getAll(sessionRef(id),memberRef(id,uid));const data=session.data();requireMember(data,member.data(),uid);
+  validateGameSessionId(id);
+  const [[session,member]]=await Promise.all([
+    ownerOnly?tx.getAll(sessionRef(id)):tx.getAll(sessionRef(id),memberRef(id,uid)),
+    validatePlayerSessionInTransaction(tx,uid,secret),
+  ]);
+  const data=session.data();requireMember(data,member?.data(),uid);
   if(effectiveStatus(data!,Date.now())!=='active'||ownerOnly&&data!.uid!==uid)throw new HttpsError(ownerOnly&&data!.uid!==uid?'permission-denied':'failed-precondition','المباراة ليست نشطة أو لا تملك صلاحية هذه العملية.');
   return {...summary(id,data!,uid,Date.now()),gameDataRetention:gameDataPolicy(data!.gameDataRetention)};
 }

@@ -3,13 +3,15 @@ import {getAuth} from 'firebase-admin/auth';
 import {getFirestore,type Transaction} from 'firebase-admin/firestore';
 import {getStorage} from 'firebase-admin/storage';
 import {logger} from 'firebase-functions';
+import {HttpsError} from 'firebase-functions/v2/https';
 import type {Request} from 'firebase-functions/v2/https';
 import type {Response} from 'express';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {catalogue} from './game-catalogue-service';
-import {createGameSessionInTransaction,finishGameSessionInTransaction,getGameSession} from './game-session-service';
+import {createGameSessionInTransaction,finishGameSessionInTransaction,getGameSession,requireActiveGameSessionInTransaction} from './game-session-service';
+import {accountRecord} from './session-service';
 import {deleteRoom,ensureRoomsSeparated,historyRef,joinLimitRef,ownerRef,pack,record,roomFrom,roomRef,transitionDue,unpack,writeRoom,type Limit,type PlatformMatch,type State} from './addadha-room-store';
 
 const development='laboon-dev-dmm-2026';
@@ -86,12 +88,12 @@ async function identityFor(req:Request,local:boolean):Promise<Identity|null>{
   const secret=req.get('X-Laboon-Session')??'';
   if(!token||!/^[a-f0-9]{64}$/.test(secret))return null;
   try{
-    if(!local){
-      const appCheck=req.get('X-Firebase-AppCheck');
-      if(!appCheck)return null;
-      await getAppCheck().verifyToken(appCheck);
-    }
-    const identity=await getAuth().verifyIdToken(token);
+    const appCheck=req.get('X-Firebase-AppCheck');
+    if(!local&&!appCheck)return null;
+    const [identity]=await Promise.all([
+      getAuth().verifyIdToken(token),
+      local?undefined:getAppCheck().verifyToken(appCheck!),
+    ]);
     return identity.firebase.sign_in_provider==='anonymous'?null:{uid:identity.uid,secret};
   }catch{return null;}
 }
@@ -164,14 +166,14 @@ export async function handleAddadha(req:Request,res:Response,local:boolean):Prom
   const request:GameRequest={method:req.method,headers:req.headers,socket:{remoteAddress:req.ip||req.socket.remoteAddress||'unknown'},
     async *[Symbol.asyncIterator](){if(req.rawBody?.length)yield req.rawBody;}};
   try{
-    const module=await runtimeModule();
-    const identity=api?await identityFor(req,local):null;
-    const db=getFirestore();
-    if(api)await ensureRoomsSeparated(db);
     const path=route.pathname;
     const roomPath=/^\/api\/(rooms|individual)\/([\w-]{1,128})(?:\/(\w+))?$/.exec(path);
     const roomId=roomPath?.[2];
     const operation=roomPath?.[3];
+    const teamAction=req.method==='POST'&&roomPath?.[1]==='rooms'&&operation==='action';
+    const identityPromise=api?identityFor(req,local):Promise.resolve(null);
+    const db=getFirestore();
+    const [module]=await Promise.all([runtimeModule(),api?ensureRoomsSeparated(db):undefined]);
     const creating=req.method==='POST'&&(path==='/api/rooms'||path==='/api/individual');
     const useCatalogue=api&&needsCatalogue(path,creating,operation,req.method,req.rawBody);
     const joining=req.method==='POST'&&roomPath?.[1]==='individual'&&operation==='join';
@@ -190,11 +192,15 @@ export async function handleAddadha(req:Request,res:Response,local:boolean):Prom
       return;
     }
     async function execute(tx?:Transaction,loaded?:ReturnType<typeof roomFrom>,alreadyRead=false){
-      const owner=identity&&api&&!roomId?ownerRef(db,identity.uid):null;
+      const accountOwner=!roomId?(await identityPromise)?.uid:undefined;
+      const owner=accountOwner?ownerRef(db,accountOwner):null;
       const ownedId=owner?(tx?await tx.get(owner):await owner.get()).get('roomId') as string|undefined:undefined;
       const targetId=roomId??ownedId;
       const ref=targetId?roomRef(db,targetId):null;
-      const previous=alreadyRead?loaded:ref?roomFrom(tx?await tx.get(ref):await ref.get()):undefined;
+      const [previous,identity]=await Promise.all([
+        alreadyRead?loaded:ref?(tx?tx.get(ref):ref.get()).then(roomFrom):undefined,
+        identityPromise,
+      ]);
       const before=previous?structuredClone(previous):undefined;
       const bank=useCatalogue?(editsCatalogue&&tx?await tx.get(stateRef):await stateRef.get()).get('compressed') as Buffer|undefined:undefined;
       const state:State=useCatalogue?(bank?unpack<State>(bank):structuredClone(await initialState())):
@@ -230,7 +236,21 @@ export async function handleAddadha(req:Request,res:Response,local:boolean):Prom
         return operation(tx,identity);
       };
       const runtime=module.createRuntime({store,cloud:true,
-        resolvePrincipal:(_req,requestedScope,path)=>principalFor(identity,requestedScope,path,state),
+        async resolvePrincipal(_req,requestedScope,path){
+          const room=targetId?state.db.rooms[targetId]:undefined;
+          const match=room?.platformMatch;
+          if(teamAction&&tx&&identity&&room?.owner===identity.uid&&match){
+            // Check the owner's account session and active match in the move transaction.
+            try{
+              const [session,accountAllowed]=await Promise.all([
+                requireActiveGameSessionInTransaction(tx,identity.uid,identity.secret,match.sessionId,true),
+                accountRecord(identity.uid).then(()=>true,()=>false),
+              ]);
+              return accountAllowed&&session.gameId==='addadha'?{role:'owner',owner:identity.uid,activeMatch:match.sessionId}:null;
+            }catch(error){if(error instanceof HttpsError)return null;throw error;}
+          }
+          return principalFor(identity,requestedScope,path,state);
+        },
         lifecycle:{
           async start(_req,owner,operationId){
             const game=await platform(owner,async(transaction,{uid,secret})=>{

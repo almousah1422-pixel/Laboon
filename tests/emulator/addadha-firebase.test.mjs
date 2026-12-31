@@ -234,6 +234,21 @@ test('Firebase HTTP beta persists state, isolates game roles, and debits attempt
     const timedOut=await guestClient.wait(data=>data.phase==='questionEnd');
     assert.equal(timedOut.endReason,'timeout');
     await guestWatch.wait(timedOut.revision);
+    const move={type:'pause',id:randomUUID(),revision:publicTeam.revision};
+    await route(room+'/action?key='+key,{body:move,status:400});
+    const hostAccount=db.doc('accountSessions/'+host.localId);
+    await hostAccount.update({revoked:true});
+    try{
+      await route(room+'/action',{identity:host,body:move,status:400});
+    }finally{await hostAccount.update({revoked:false});}
+    const teamRoom=(await db.doc('addadhaRooms/'+team.id).get()).get('compressed');
+    const platformMatch=JSON.parse(gunzipSync(teamRoom)).room.platformMatch;
+    const match=db.doc('gameSessions/'+platformMatch.sessionId);
+    await match.update({status:'closed'});
+    try{
+      await route(room+'/action',{identity:host,body:move,status:400});
+    }finally{await match.update({status:'active'});}
+    assert.equal((await route(room+'?key='+key)).data.revision,publicTeam.revision);
     await Promise.all([
       route(individual+'/close',{identity:soloHost,body:{id:randomUUID(),revision:timedOut.revision,confirm:true}}),
       route(room+'/close',{identity:host,body:{confirm:true}}),
