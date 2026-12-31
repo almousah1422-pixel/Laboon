@@ -23,5 +23,20 @@ test('Addadha content administration renders inside the Laboon page and retains 
     assert.equal(isGameSurface('/admin/games/addadha/content'),false);
     assert.equal(isGameSurface('/admin/games/al-taghia/content'),true);
     assert.equal(isGameSurface('/play/addadha'),true);
+
+    const {GameModuleShell}=await server.ssrLoadModule('/src/pages/GameModulePage.tsx');
+    const designSystem=fileURLToPath(new URL('../packages/design-system/index.tsx',import.meta.url)).replaceAll('\\','/');
+    const {LoadingLogoContext,LoadingState}=await server.ssrLoadModule('/@fs/'+designSystem);
+    const sharedLogo='/brand/2026/test-platform-loading.svg';
+    const withSiteLogo=child=>React.createElement(LoadingLogoContext.Provider,{value:sharedLogo},child);
+    function loading({path,admin,content}){
+      return renderToStaticMarkup(withSiteLogo(React.createElement(MemoryRouter,{initialEntries:[path]},
+        React.createElement(GameModuleShell,{admin},content))));
+    }
+    const addadhaLoading=loading({path:'/admin/games/addadha/content',admin:true,content:React.createElement(Admin)});
+    assert.ok(addadhaLoading.includes(sharedLogo),'Addadha content loading must inherit the site loading logo');
+    for(const [path,admin] of [['/admin/games/al-taghia/content',true],['/play/addadha',false]]){
+      assert.ok(!loading({path,admin,content:React.createElement(LoadingState)}).includes(sharedLogo));
+    }
   }finally{await server.close();}
 });
