@@ -59,7 +59,7 @@ type RuntimeModule={createRuntime(options:{
     start(req:GameRequest,owner:string,id:string):Promise<PlatformMatch>;
     finish(req:GameRequest,owner:string,id:string|undefined,action:'close'|'complete'):Promise<void>;
   };
-}):{handle(req:GameRequest,res:BufferedResponse,url:URL,origin:string,scope:Scope):Promise<void>;advance():void;close():void}};
+}):{handle(req:GameRequest,res:BufferedResponse,url:URL,origin:string,scope:Scope):Promise<void>;advance():void;close():void;publicBoard(room:State['db']['rooms'][string]):unknown}};
 
 let modulePromise:Promise<RuntimeModule>|undefined;
 let initialPromise:Promise<State>|undefined;
@@ -281,7 +281,9 @@ export async function handleAddadha(req:Request,res:Response,local:boolean):Prom
       const saved=current?(sameRoom&&!rotateSignal?{...sameRoom,room:current,limits}:record(current,limits)):undefined;
       if(tx&&before&&(expired||response.status<400&&!current))deleteRoom(tx,db,before,!saved);
       if(tx&&response.status<400){
-        if(saved&&JSON.stringify(saved)!==JSON.stringify(before))writeRoom(tx,db,saved,sameRoom);
+        if(saved&&JSON.stringify(saved)!==JSON.stringify(before)){
+          writeRoom(tx,db,saved,sameRoom,saved.room.mode==='individual'?undefined:runtime.publicBoard(saved.room));
+        }
         const history=historyOwner?store.db.history[historyOwner]:undefined;
         if(historyDoc&&history&&JSON.stringify(history)!==JSON.stringify(oldHistory))tx.set(historyDoc,{compressed:pack(history)});
         const joinLimit=store.joinLimits.get(request.socket.remoteAddress);

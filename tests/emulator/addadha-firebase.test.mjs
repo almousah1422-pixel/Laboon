@@ -15,14 +15,22 @@ const origin='http://127.0.0.1:5001';
 const fixtures=new Map();
 const answers=['ألف','باء','جيم'].map((text,index)=>({text,points:30-index*10,aliases:[],hint:''}));
 
-function watchRevision(db,key){
+function watchRevision(db,key,{display=false}={}){
   const revisions=[];
   const waiters=new Set();
   let failure;
   const stop=onSnapshot(doc(db,'addadhaRoomSignals',key),{includeMetadataChanges:true},snapshot=>{
     if(snapshot.metadata.fromCache)return;
     const value=snapshot.data();
-    if(value)assert.deepEqual(Object.keys(value).sort(),['readUntil','revision']);
+    if(value){
+      assert.deepEqual(Object.keys(value).sort(),display?['board','readUntil','revision']:['readUntil','revision']);
+      if(display){
+        const board=JSON.parse(value.board);
+        assert.equal(board.revision,value.revision);
+        for(const property of ['privateQuestion','privateHint','ledger','viewKey','owner','signal'])assert.equal(board[property],undefined);
+        assert.ok(board.question.answers.every(answer=>!answer.hidden||Object.keys(answer).length===1));
+      }
+    }
     revisions.push(value?.revision??null);
     for(const wake of waiters)wake();
   },error=>{failure=error;for(const wake of waiters)wake();});
@@ -40,14 +48,15 @@ function watchRevision(db,key){
   }};
 }
 
-async function observeRoom(db,initial,read){
+async function observeRoom(db,initial,read,display=false){
   globalThis.document={documentElement:{dataset:{runtime:'firebase'}}};
   const {gameObserver}=await import('../../packages/games/addadha/public/transport.js?test=firestore');
   delete globalThis.document;
   const states=[];
-  const observer=gameObserver('/events',read,initial,{subscribe(key,next,fail){
+  const observer=gameObserver('/events',read,initial,{display,subscribe(key,next,fail){
     return onSnapshot(doc(db,'addadhaRoomSignals',key),{includeMetadataChanges:true},snapshot=>{
-      next({revision:snapshot.data()?.revision,fromCache:snapshot.metadata.fromCache});
+      const data=snapshot.data();
+      next({revision:data?.revision,board:data?.board,fromCache:snapshot.metadata.fromCache});
     },fail);
   }});
   let notify;
@@ -170,9 +179,9 @@ test('Firebase HTTP beta persists state, isolates game roles, and debits attempt
     const displayRoom=(await route(room+'?key='+key)).data;
     assert.equal(displayRoom.privateQuestion,undefined);
     assert.equal(displayRoom.signal,privateRoom.data.signal);
-    const screenWatch=watchRevision(viewer,displayRoom.signal);
+    const screenWatch=watchRevision(viewer,displayRoom.signal,{display:true});
     watches.push(screenWatch);
-    const screenClient=await observeRoom(viewer,displayRoom,async()=>(await route(room+'?key='+key)).data);
+    const screenClient=await observeRoom(viewer,displayRoom,async()=>(await route(room+'?key='+key)).data,true);
     watches.push(screenClient);
     await screenWatch.wait(team.revision);
     await assert.rejects(getDocFromServer(doc(viewer,'addadhaRooms',team.id)),{code:'permission-denied'});

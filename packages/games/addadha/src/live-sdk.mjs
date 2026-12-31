@@ -11,6 +11,7 @@ export function watchRoomSignal(key,next,fail){
     if(local)connectFirestoreEmulator(database,'127.0.0.1',8080);
   }
   return onSnapshot(doc(database,'addadhaRoomSignals',key),{includeMetadataChanges:true},snapshot=>{
-    next({revision:snapshot.data()?.revision,fromCache:snapshot.metadata.fromCache});
+    const data=snapshot.data();
+    next({revision:data?.revision,board:data?.board,fromCache:snapshot.metadata.fromCache});
   },fail);
 }

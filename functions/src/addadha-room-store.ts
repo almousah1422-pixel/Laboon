@@ -32,14 +32,17 @@ export const roomFrom=(snap:DocumentSnapshot):StoredRoom|undefined=>snap.exists?
 export const roomExpiry=(room:Room)=>Math.min(room.platformMatch?.expiresAt??Infinity,room.phase==='running'?Infinity:room.updatedAt+72*60*60_000);
 export const transitionDue=(room:Room,now=Date.now())=>roomExpiry(room)<=now||(room.phase==='running'&&room.deadline!==null&&room.deadline<=now);
 
-export function writeRoom(tx:Transaction,db:Firestore,current:StoredRoom,previous?:StoredRoom){
+export function writeRoom(tx:Transaction,db:Firestore,current:StoredRoom,previous?:StoredRoom,publicBoard?:unknown){
   const {room,signal}=current;
   const accounts=[...new Set(room.players?.filter(player=>!player.left&&player.accountOwner).map(player=>player.accountOwner!)??[])];
   tx.set(roomRef(db,room.id),{compressed:pack(current),individualAccounts:accounts});
   if(previous&&previous.signal!==signal)tx.delete(signalRef(db,previous.signal));
   if(!previous||room.revision!==previous.room.revision||previous.signal!==signal){
     const expiry=roomExpiry(room);
-    tx.set(signalRef(db,signal),{revision:room.revision,readUntil:Number.isFinite(expiry)?expiry:room.updatedAt+72*60*60_000});
+    tx.set(signalRef(db,signal),{
+      revision:room.revision,readUntil:Number.isFinite(expiry)?expiry:room.updatedAt+72*60*60_000,
+      ...(publicBoard===undefined?{}:{board:JSON.stringify(publicBoard)}),
+    });
   }
   if(!previous)tx.set(ownerRef(db,room.owner),{roomId:room.id});
 }

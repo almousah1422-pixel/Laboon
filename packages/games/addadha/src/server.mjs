@@ -167,5 +167,5 @@ export function createRuntime({store, resolvePrincipal, lifecycle, cloud=false})
  }
  const tick=cloud?undefined:setInterval(()=>{queue=queue.then(advance).catch(console.error)},200);
  const heartbeat=cloud?undefined:setInterval(()=>{individuals.heartbeat();for(const set of clients.values())for(const c of set)c.res.write(': heartbeat\n\n')},15000);
- return {handle,advance,close(){clearInterval(tick);clearInterval(heartbeat);individuals.close();for(const set of clients.values())for(const c of set)c.res.end();}};
+ return {handle,advance,publicBoard:publicMatch,close(){clearInterval(tick);clearInterval(heartbeat);individuals.close();for(const set of clients.values())for(const c of set)c.res.end();}};
 }
